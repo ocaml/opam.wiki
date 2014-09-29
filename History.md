@@ -5,11 +5,10 @@
 ### opam
 
 The first specification draft of OPAM has been written at the end of
-Jan 2012 by Thomas Gazagnaire from OCamlPro. The specification has been validated by
-Fabrice Le Fessant, from OCamlPro/Inria, Yaron Minsky from Jane-Street
--- who funded the project, and Anil Madhapeddy, from the University of
-Cambridge -- who was mandated by Yaron as an external advisor on the
-project.
+Jan 2012 by Thomas Gazagnaire from OCamlPro. The specification was reviewed by
+Fabrice Le Fessant (OCamlPro/INRIA), Yaron Minsky (Jane Street)
+-- who funded the project, and Anil Madhavapeddy (University of
+Cambridge) -- who needed a source-based package manager to manage libraries emerging from the Mirage OS project.
 
 At about the same time, Frederic Tuong, an intern from Inria, funded
 by the DORM research grant in collaboration with OCamlPro and Irill,
