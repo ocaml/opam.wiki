@@ -4,41 +4,28 @@
 
 ### opam
 
-The first specification draft of OPAM has been written at the end of
-Jan 2012 by Thomas Gazagnaire from OCamlPro. The specification was reviewed by
-Fabrice Le Fessant (OCamlPro/INRIA), Yaron Minsky (Jane Street)
--- who funded the project, and Anil Madhavapeddy (University of
-Cambridge) -- who needed a source-based package manager to manage libraries emerging from the Mirage OS project.
+The first specification draft of OPAM was written at the end of Jan 2012 by Thomas Gazagnaire from OCamlPro. The specification was reviewed by Fabrice Le Fessant (OCamlPro/INRIA), Yaron Minsky (Jane Street) -- who funded the project, and Anil Madhavapeddy (University of Cambridge) -- who needed a source-based package manager to manage libraries emerging from the Mirage OS project.
 
-At about the same time, Frederic Tuong, an intern from Inria, funded
-by the DORM research grant in collaboration with OCamlPro and Irill,
-started to implement [the first version of opam](https://github.com/ocaml/opam/commits/master?page=112)
+At about the same time, Frederic Tuong, an intern from Inria, funded by the DORM research grant in collaboration with OCamlPro and IRILL, started to implement [the first version of OPAM](https://github.com/ocaml/opam/commits/master?page=112)
 (called `ocp-get` at the time) at the end of Feb 2012. He also started to create the
-[first opam packages](https://github.com/ocaml/opam-repository/commits/master?page=200) 
+[first OPAM packages](https://github.com/ocaml/opam-repository/commits/master?page=200) 
 one month later. Frederic and Thomas worked
-closely together in the following months to demonstrate opam at the
-OCaml Worksop 2012 where (almost) everyone were already using it!
-Frederic started a PhD in Oct 2012 so he left the opam team. Roberto Di
-Cosmo and Pietro Abate, from Irill, helped Thomas at the end of 2012
-to properly integrate CUDF and dose in opam to benefit from the latest
-constraint solving tools and be able to automatically use the
-`aspcud` solver if is available.
+closely together in the following months to [demonstrate OPAM](https://www.youtube.com/watch?v=ivLqeRZJTGs) at the
+[OCaml Workshop 2012](http://oud.ocaml.org/2012/) where (almost) everyone was already using it!
+Frederic started a PhD in Oct 2012 and left the OPAM team to focus on his studies. Roberto Di
+Cosmo and Pietro Abate, from IRILL, began helping Thomas at the end of 2012 to properly integrate their [Mancoosi](http://www.mancoosi.org/) tools (such as [CUDF](http://www.mancoosi.org/cudf/) and `dose`) so that OPAM could benefit from modern constraint solving tools and be able to automatically use the
+`aspcud` external solver if is available.
 
-At the end of 2012, Vincent Bernardoff and Guillem Rieu (from
-OCamlPro) worked for a few months on improving the documentation and
-ease of use of opam for new-comers. They created [opam2web](https://github.com/ocaml/opam2web), 
-the tool used to generate https://opam.ocaml.org.
+At the end of 2012, Vincent Bernardoff and Guillem Rieu (from OCamlPro) worked for a few months on improving the documentation and ease of use of OPAM for newcomers. They created [opam2web](https://github.com/ocaml/opam2web), the tool used to generate https://opam.ocaml.org.
 
-The [first beta version of opam](http://www.ocamlpro.com/blog/2013/01/17/opam-beta.html)
+The [first public beta of OPAM](http://www.ocamlpro.com/blog/2013/01/17/opam-beta.html)
  was released in Jan 2013 and few
 months later (in March 2013) [the first official release landed](http://www.ocamlpro.com/blog/2013/03/14/opam-1.0.0.html).
-Few days later, Louis Gesbert -- who joined OCamlPro in Dec 2012,
-pushed [its first commit](https://github.com/ocaml/opam/commit/c56cf5e1e244cee9f707da8b682996bbc5dd31ff)
-to the opam codebase. In Nov 2013, the
-[version 1.1.0](https://opam.ocaml.org/blog/opam-1-1-0-released/)
-of opam was released and Louis became the
-technical lead of opam. Few months later, [opam 1.1.1](https://opam.ocaml.org/blog/opam-1-1-1-released/)
-was released by Louis.
+A few days later, Louis Gesbert -- who joined OCamlPro in Dec 2012,
+pushed [his first commit](https://github.com/ocaml/opam/commit/c56cf5e1e244cee9f707da8b682996bbc5dd31ff)
+to the codebase. In Nov 2013,
+[OPAM 1.1.0](https://opam.ocaml.org/blog/opam-1-1-0-released/) was released and Louis became the
+technical lead. A months later, [opam 1.1.1](https://opam.ocaml.org/blog/opam-1-1-1-released/) with numerous bug fixes.
 
 ### opam-repository
 
