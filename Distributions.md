@@ -13,5 +13,5 @@ This page tracks the state of binary packaging of OPAM on upstream distributions
 | FreeBSD | from source | Vsevolod Stakhov | [aspcud port](http://www.freshports.org/math/aspcud/) | |
 | CentOS | from source | | | | [need spec file](https://github.com/ocaml/opam/issues/409)
 | Fedora | from source | | | |  [need spec file](https://github.com/ocaml/opam/issues/409)
-| OpenBSD | from source |  Christopher Zimmerman | [old port submitted to list](http://openbsd.7691.n7.nabble.com/new-opam-1-0-0-td225057.html) [wip-port](https://github.com/jasperla/openbsd-wip/tree/master/sysutils/opam)
+| OpenBSD | from source |  Christopher Zimmerman | builtin, bison too old for gringo | [old port submitted to list](http://openbsd.7691.n7.nabble.com/new-opam-1-0-0-td225057.html) [wip-port](https://github.com/jasperla/openbsd-wip/tree/master/sysutils/opam)
 | Windows | not supported as of 1.1.1 | | | | 
