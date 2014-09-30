@@ -47,3 +47,5 @@ to the `ocaml` organisation. The [opam
 weather service](http://ows.irill.org/),
 created by Iril and OCamlPro, was announced in
 Apr 2014 and expose quality metrics to the repository quality.
+
+*Notes*: Some significant bumps in opam-repository were adoption by projects: start of the bi-weekly pulls from Jane Street on Core (the biggest one), the Ocsigen and XAPI remotes, and Mirage releases.
