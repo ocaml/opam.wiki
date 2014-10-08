@@ -1,5 +1,5 @@
 > With 1.1.1, OPAM is getting quite stable, and earning a wider and wider
-acceptation from the community. This is just the beginning, and we now have
+acceptance from the community. This is just the beginning, and we now have
 opportunities to build on this success in many directions.
 
 > This document aims to summarise all those directions, and give an overview of their current status. Some belong to the core and are handled by OCamlPro, some others are more platform-related and are being worked on by OCaml Labs and the community. Lots do already have prototypes but need work to be put into production
