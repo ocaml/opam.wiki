@@ -5,7 +5,7 @@ to add it below, and mail <opam-devel@lists.ocaml.org> to let us know.
 The pages/files linked are the ones that give the best overview of the available
 versions.
 
-[This page](Pkgs_org_search) may be used to get an up-to-date overview of
+[This page][Pkgs_org_search] may be used to get an up-to-date overview of
 official packages on most Linux distributions.
 
 ### Official distribution packages
