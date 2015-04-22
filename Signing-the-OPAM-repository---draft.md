@@ -20,7 +20,7 @@ e.g. by allowing ed25519.
 Note that TUF specifies the signing hierarchy and the format to deliver and
 check signatures, but allows a lot of flexibility in how the original files are
 signed: we can have packages automatically signed on the official repository, or
-individually signed by developpers. Or indeed allow both, depending on the
+individually signed by developers. Or indeed allow both, depending on the
 package.
 
 Below, we tried to explain the specifics of our implementation, and mostly the
@@ -49,7 +49,7 @@ keys need to be added).
 
 ### Target keys
 
-These hold the most important role, as they control the siging of the metadata
+These hold the most important role, as they control the signing of the metadata
 on the repository, which is the final objective. They are held by the repository
 maintainers, and directly signed by the root keys. However, rather than using
 them directly, we will only use them to _delegate_ the signing of packages to
@@ -65,12 +65,12 @@ tool, that already gathers the metadata and fills pull-requests to the main
 repository's git.
 
 * The first time a developer runs `opam-publish submit`, a developer key is
-  generated, and stored locally, without encryption. This really avoids most
+  generated, and stored locally, unencrypted. This really avoids most
   overhead for package maintainers, and the repository maintainers can easily
   revoke the key if compromised.
 * Upon `opam-publish submit`, the package is signed using the key, and the
   signature is included in the submission.
-* If the publisher's key isn't registered for this package, we generate an
+* If the publisher's key isn't registered for this package, `opam-publish` generates an
   authorship request: the key and the target delegation for this package is
   added to the repository (without the required signatures yet, of course). This
   may be included in the same pull-request.
@@ -226,7 +226,7 @@ signing roles, with different keys:
 
 - Delegation to unauthentified maintainers
 - Snapshot signing
-- Timestamp singing
+- Timestamp signing
 
 Each depends on the results from the previous one.
 
