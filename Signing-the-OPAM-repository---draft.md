@@ -1,4 +1,4 @@
-# Signing the OPAM repository
+# Signing the OPAM repository (draft)
 
 Like [Python's pip][python-tuf], [Ruby's gems][ruby-tuf] or more recently
 [Haskell's hackage][haskell-tuf], we are going to implement a flavour of The
@@ -171,7 +171,10 @@ size and signature.
 > correct size and checksum.
 
 The compiler definitions don't escape signing, and should have similar checksum
-files including their `.comp`, their `.descr`, 
+files including their `.comp`, their `.descr`, the upstream compiler sources and
+any upstream patches. All the above on package signing applies in the same way
+to compiler signing. Note that this forbids "latest upstream" descriptions like
+`4.03.0+trunk` that targets `https://github.com/ocaml/ocaml/tarball/trunk`.
 
 ## Work and changes involved
 
