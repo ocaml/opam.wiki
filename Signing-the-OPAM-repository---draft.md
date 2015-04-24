@@ -48,6 +48,12 @@ The added cost is very little, since these keys are not often used (only when
 keys are going to expire, were compromised or in the event new top-level target
 keys need to be added).
 
+The initial root keys could be distributed as such:
+- Louis Gesbert, OPAM maintainer, OCamlPro
+- Anil Madhavapeddy, main repository maintainer, OCaml Labs
+- Thomas Gazagnaire, main repository maintainer, OCaml Labs
+- Grégoire Henry, OCamlPro safekeeper
+
 ### Target keys
 
 These hold the most important role, as they control the signing of the metadata
@@ -102,6 +108,8 @@ removed from the scope of the `unauthentified` key.
 > could do the trick instead, but it's not very precise yet. Delegating
 > explicitely to all unauthentified packages isn't possible because we need to
 > be able to add new ones. See [the TUF specification][tuf-spec-priorities].
+> Following their first suggestion, ordering delegations and putting
+> `unauthentified` last could do the trick.
 
 Therefore, an attacker who would manage to compromise the `unauthentified` key
 could create new packages and modify unauthentified ones, but wouldn't be able
