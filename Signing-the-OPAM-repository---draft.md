@@ -32,16 +32,17 @@ file formats -- check out the [TUF specification][tuf-spec] for those.
 
 ### Root keys
 
-The root of trust is stored in a set of root keys. The public keys are to be
-stored in the OPAM source, allowing it to validate the whole trust chain. The
-private keys will be held by the OPAM and repository maintainers, and stored
-securely offline, preferably on unplugged storage: they are only needed
-originally to sign the other keys.
+The root of trust is stored in a set of root keys. In the case of the official
+OPAM OCaml repository (http://opam.ocaml.org), the public keys are to be stored
+in the OPAM source, allowing it to validate the whole trust chain. The private
+keys will be held by the OPAM and repository maintainers, and stored securely
+offline, preferably on unplugged storage: they are only needed originally to
+sign the other keys.
 
 Using several keys and a quorum has some benefits:
 
 - the compromise of a number of root keys less than the quorum is harmless
-- it allows to safely revoke and replace a key
+- it allows to safely revoke and replace a key, even if it was lost
 
 The added cost is very little, since these keys are not often used (only when
 keys are going to expire, were compromised or in the event new top-level target
@@ -52,9 +53,12 @@ keys need to be added).
 These hold the most important role, as they control the signing of the metadata
 on the repository, which is the final objective. They are held by the repository
 maintainers, and directly signed by the root keys. However, rather than using
-them directly, we will only use them to _delegate_ the signing of packages to
+them directly, we will mostly use them to _delegate_ the signing of packages to
 more specific keys -- as such, they should also be stored securely, preferably
-passphrase-protected on the maintainers' personal computers.
+passphrase-protected on the repository maintainers' personal computers. It is
+also possible for the package maintainers to use them directly to sign a
+package, e.g. if a fix is needed and the package's maintainer unavailable
+quickly enough.
 
 ### Delegated developer keys
 
@@ -65,15 +69,15 @@ tool, that already gathers the metadata and fills pull-requests to the main
 repository's git.
 
 * The first time a developer runs `opam-publish submit`, a developer key is
-  generated, and stored locally, unencrypted. This really avoids most
-  overhead for package maintainers, and the repository maintainers can easily
-  revoke the key if compromised.
+  generated, and stored locally, unencrypted. This avoids most overhead for
+  package maintainers, and the repository maintainers can easily revoke the key
+  if compromised.
 * Upon `opam-publish submit`, the package is signed using the key, and the
   signature is included in the submission.
-* If the publisher's key isn't registered for this package, `opam-publish` generates an
-  authorship request: the key and the target delegation for this package is
-  added to the repository (without the required signatures yet, of course). This
-  may be included in the same pull-request.
+* If the publisher's key isn't registered for this package, `opam-publish`
+  generates an authorship request: the key and the target delegation for this
+  package is added to the repository (without the required signatures yet, of
+  course). This may be included in the same pull-request.
 
 When such PRs are merged, we will have unsigned delegations on the repository,
 which makes them invalid as is. Therefore, before serving over HTTP, a bot with
@@ -82,15 +86,15 @@ sign them: it should take care of
 
 - fetching the repository data from git
 - check for such delegations, verify that they don't interfere with authentified
-  delegations, and sign them
+  delegations (or previous unauthentified ones ?), and sign them
 - provide the signatures back to the main repository host (or even to git ?)
 
 It would be cool and provide good isolation to do have this done by a Mirage
 unikernel :)
 
 To give more trust to an author, one of the repository maintainers will have to
-sign its delegation with an offline `authentified` target key. To make sure
-automatic signing doesn't interfere, delegation for this package is explicitely
+sign directly for it using one of the main target keys. To make sure automatic
+signing doesn't interfere, delegation for this package is then explicitely
 removed from the scope of the `unauthentified` key.
 
 > TODO: TUF currently doesn't describe a way to _exclude_ paths from a
@@ -98,6 +102,20 @@ removed from the scope of the `unauthentified` key.
 > could do the trick instead, but it's not very precise yet. Delegating
 > explicitely to all unauthentified packages isn't possible because we need to
 > be able to add new ones. See [the TUF specification][tuf-spec-priorities].
+
+Therefore, an attacker who would manage to compromise the `unauthentified` key
+could create new packages and modify unauthentified ones, but wouldn't be able
+to modify any existing package with a verified author -- this doesn't change
+from what would happen with a bot that directly signs for packages. The point of
+this procedure is that it allows the maintainers to easily promote authors to
+the verified set, and that (supposing the unauthentified key stays safe) you
+can't tamper with a package someone has already claimed ownership of, without a
+manual operation from the repository maintainers.
+
+The idea is that active and widely used packages will have verified maintainers
+quickly, so most installations that don't use brand new or more obscure packages
+(_i.e._ most installations) will be safe even in case of compromise of the
+online `unauthentified` key.
 
 ### Delegated automatic target keys
 
@@ -118,11 +136,14 @@ be done by a unikernel.
 ### Snapshot key
 
 It is also important to guarantee the consistency of metadata, to avoid e.g.
-mix-and-match attacks. After each update, before being published on the HTTP
-server, the size and hashes of all other metadata is put in a snapshot file,
-which is itself signed by the `snapshot` key. This is also useful as an index,
-allowing partial downloads, and thus replaces the `urls.txt` index that
-`opam-admin` generates.
+mix-and-match attacks, or keeping a key revocation from the knowledge of a
+client. After each update, before being published on the HTTP server, the sizes
+and hashes of all TUF metadata files are gathered in a `snapshot` file, that is
+then signed by the `snapshot` key. This also allows the client to download only
+new or changed TUF files.
+
+This doesn't include hashes of final, package files: those are in the target
+files which sign for them.
 
 This could be integrated into opam-admin, or possibly also into a separate
 unikernel holding the `snapshot` key.
@@ -134,13 +155,16 @@ the `snapshot` file, together with the current timestamp. This is re-generated
 frequently, even when there are no changes in the repository: it allows clients
 to have the guarantee they got up-to-date metadata. This is the first file
 downloaded by the client and also avoids re-downloading the `snapshot` file when
-there were no changes.
+there were no changes. Actually, if this is done on the same host, we can
+probably simplify and use the same key for snapshots and timestamps (as they
+suggest in the [hackage TUF proposal][haskell-tuf].
 
 This file protects against attacks that would provide a stale mirror to users,
 containing either older, vulnerable versions of software, or worse, compromised
-keys that have since been revoked. Note that it's not needed to protect against
-roll-back attacks, as all signed files include a strictly increasing version
-number. The client should be configured with a maximum age for this file.
+keys that have since been revoked. Note that it's not strictly needed to protect
+against roll-back attacks, as all signed files also include a strictly
+increasing version number. The client should be configured with a maximum age
+for this file (_e.g._ two days or so).
 
 ## Signing packages
 
@@ -157,14 +181,19 @@ commonly in JSON), and indeed supersedes the checksums in `url`, which could be
 removed. Several checksum algorithms should be supported, and the checksums
 tagged, so that it can be easily extended.
 
+This file is the hinge between TUF and OPAM metadata: it is the only file that
+will be hashed and signed within TUF, and from there on it will be used by OPAM
+to direct and verify downloads. We could have TUF hash for all OPAM files
+without change ; however, the package archive isn't held with the package data,
+so it would still be up to OPAM to secure its download.
+
+> TODO: other good reasons not to hash directly from TUF ?
+
 In all the above, "signing a package" should be understood as "signing the
 checksum file". The downloads should be done with the same precautions as the
 downloads done within TUF scope, _i.e._ stop downloading if going above the
 expected size, and don't perform any operation on the file before checking the
 size and signature.
-
-> TODO: why don't we actually do this within TUF ? Because it should be supplied
-> by the user ? Then what about the authorship requests ?
 
 > TODO: do we want to include the url file at all ? It's consistent but seems
 > superfluous since we don't care about the origin as long as the file has the
@@ -230,6 +259,109 @@ signing roles, with different keys:
 
 Each depends on the results from the previous one.
 
+
+## Some more detailed scenarios
+
+### File layout
+
+All TUF metadata files would reside in a `/tuf` directory at the root of the
+repository (alongside `/compilers` and `/packages`):
+
+```
+repository root /
+|--packages/
+|  |--pkgname/
+|  |  |--pkgname.version1
+|  |  `--pkgname.version2 ...
+|  `--pkgname2/ ...
+|--compilers/
+|  |--version/
+|  |  `--version+patch/ ...
+|  `--version2/ ...
+`--tuf/
+   |--root.json
+   |--targets.json
+   |--snapshot.json
+   |--timestamp.json
+   `--targets/
+      |--initial_unauthentified.json
+      |--verified_author1.json
+      |--verified_author2.json ...
+      |--unauthentified.json
+      `--unauthentified/
+         |--unverified_author.json
+         `--unverified_author2.json ...
+```
+
+The targets files (`/tuf/targets.json`, and any json file delegated to below
+`/tuf/targets`) contain a list of files with their sizes and hashes, as well as
+the "roles" they delegate to, with their keys and their scope. _E.g._
+`/tuf/targets.json`, which is signed by the main targets keys, delegates package
+`pkgname` (_i.e._ directory `/packages/pkgname`) to the `verified_author1` role.
+It also contains (and signs for) the public key(s) for `verified_author1`. Then
+`/tuf/targets/verified_author.json` may contain the hash and sizes of the
+checksum files in `/packages/pkgname/pkgname.*/`, and is itself signed by
+`verified_author1`. This author could even further delegate to roles with json
+files at `/tuf/targets/verified_author1/`.
+
+### `opam init` and `update` scenario
+
+On `init`, the client would first fetch the `/tuf/root.json` file, check its
+signature against its built-in root public keys (or user-supplied, for
+non-official repositories), and register the keys it contains -- including new
+root keys, and implicitely _revoking_ keys that wouldn't appear in `root.json`,
+including root keys.
+
+> TODO: don't we need to check the timestamp (and snapshot) too at init, after
+> loading the `root.json` file but before registering it, so that we don't
+> register an frozen root.json file ?
+
+On subsequent updates:
+ 1. `timestamp.json` is downloaded. We don't know the size but it must be fairly
+    small so we put an upper bound on the size of the download (there are
+    attacks that feed an infinite stream of data to the downloader, stalling and
+    possibly filling the disk and causing problems. Same applies for the initial
+    download of `root.json`). If it's older than a threshold, abort (someone is
+    stalling updates!)
+ 2. The timestamp file informs us whether `snapshot.json` has changed.
+    Re-download it if necessary, check its signature against the known snapshot
+    key.
+ 3. If `root.json` has changed, download and verify it, update the main keys,
+    and start over.
+ 4. Download and verify all new or changed files according to `snapshot.json`.
+    These should usually be mostly targets and delegated targets files.
+ 5. Download and verify all checksum files which have changed checksum.
+ 6. Download and verify all package files (except archives)
+
+Then we have a fully trusted image of the repository on disk. When later a
+package archive is needed, we use the same secured download procedure, knowing
+its size and signed hash -- whether we download it from the OPAM mirror or from
+its upstream.
+
+> TODO: this can be a lot of files to download. We will absolutely need to not
+> reopen the connection for each -- at the moment each download is a separate
+> call to `curl` or `wget` -- but will that be enough ? TUF seems to be intended
+> for partial downloads (only download package `foo`'s data when it's needed)
+> while we always require a whole image of the repository locally. They
+> provision for `custom` fields in target files, that can be used to direct
+> decisions for downloads, but we don't want to include the full OPAM metadata
+> within there. I don't see at the moment another way to limit the number of
+> files to download without breaking security -- like the index.tar.gz we have
+> at the moment, containing the whole contents of `/packages/` and
+> `/compilers/`, and that is used as soon as the number of changed files goes
+> above a threshold. Maybe an index file signed by `snapshot` that is first
+> downloaded, then double-checked for each individual package ?
+>
+> In the [hackage proposal][haskell-tuf], they mention adding the
+> `snapshot.json` and further files to their already existing index tarball, and
+> have the `timestamp.json` file sign for the index instead of for
+> `snapshot.json`. This way, the client downloads `timestamp.json`, then
+> synchronises the whole index, then goes on with verifying hashes and
+> signatures within there (if I understand correctly, they are quite terse about
+> it). This exposes `untar` to an attacker holding the `timestamp` key, but
+> could otherwise fit well within our setup. By having `timestamp` sign for both
+> the index and the snapshot file, both paths could also be made available to
+> the clients.
 
 
 [tuf]: http://theupdateframework.com/
