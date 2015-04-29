@@ -7,11 +7,12 @@ Upgrade Framework ([TUF][tuf]). This is good because:
 - it has been designed by people who [know the stuff][thandy] much better than
   us
 - it is built upon a threat model including many kinds of attacks, and there are
-  some non-obvious ones
+  some non-obvious ones (see the [specification][tuf-spec])
 - it has been thoroughly reviewed
 - following it may help us avoid a lot of mistakes
 - having a compatible implementation will provide us with
-  [existing tests][tuf-tests]
+  [existing tests][tuf-tests] (although striving for compatibility may not be
+  worth it, as it doesn't fill our needs in some areas)
 
 Importantly, it doesn't enforce any specific cryptography, allowing us to go
 with what we have [at the moment][nocrypto] in native OCaml, and evolve later,
@@ -25,8 +26,7 @@ package.
 
 Below, we tried to explain the specifics of our implementation, and mostly the
 user and maintainer-visible changes. It should be understandable without prior
-knowledge of TUF, but doesn't detail the implementation, download backend or
-file formats -- check out the [TUF specification][tuf-spec] for those.
+knowledge of TUF.
 
 ## Trust chain
 
@@ -37,7 +37,7 @@ OPAM OCaml repository (http://opam.ocaml.org), the public keys are to be stored
 in the OPAM source, allowing it to validate the whole trust chain. The private
 keys will be held by the OPAM and repository maintainers, and stored securely
 offline, preferably on unplugged storage: they are only needed originally to
-sign the other keys.
+sign the other keys. These keys are only used to sign the top-level keys.
 
 Using several keys and a quorum has some benefits:
 
@@ -53,104 +53,101 @@ The initial root keys could be distributed as such:
 - Anil Madhavapeddy, main repository maintainer, OCaml Labs
 - Thomas Gazagnaire, main repository maintainer, OCaml Labs
 - Grégoire Henry, OCamlPro safekeeper
+- Someone in the OCaml team ?
 
-### Target keys
+For other repositories, there will be three options:
+- no signatures (backwards compatible ?), _e.g._ for local network repositories.
+  This will probably be the case for any non-http repository (git, rsync...).
+  This should be allowed, but with proper warnings.
+- trust on first use: get the root keys on first access, show their fingerprint,
+  then fully trust them.
+- let the user manually supply the root key(s)
 
-These hold the most important role, as they control the signing of the metadata
-on the repository, which is the final objective. They are held by the repository
-maintainers, and directly signed by the root keys. However, rather than using
-them directly, we will mostly use them to _delegate_ the signing of packages to
-more specific keys -- as such, they should also be stored securely, preferably
-passphrase-protected on the repository maintainers' personal computers. It is
-also possible for the package maintainers to use them directly to sign a
-package, _e.g._ if a fix is needed and the package's maintainer unavailable
-quickly enough.
+### Targets (repository maintainer) keys
+
+These keys are held by the repository maintainers, and directly signed by the
+root keys. They can be used to directly sign packages (`signature` files),
+because repository maintainers may often have to fix dependencies or metadata
+issues without needing to wait for the package maintainer ; but most importantly
+they can sign developer keys and _delegations_ of specific packages to those,
+after their holders have verified the developer's identities.
+
+These keys have a high security potential, and will be needed to:
+- sign delegations -- that may be done in batch every now and then, so not too
+  frequently
+- sign hotfixes -- that may be needed more often
+
+They will probably need to be on the repository maintainers work computers, but
+should be passphrase-protected. Requiring a quorum seems a bit heavy on the
+maintainers: we could require it for delegations, but there is no point if it's
+not required for hotfixes.
 
 ### Delegated developer keys
 
-These are target keys held by individual package maintainers. To avoid as much
-as possible adding tedious steps to submitting or updating OPAM packages, we
-propose to make it almost transparent through the use of the `opam-publish`
-tool, that already gathers the metadata and fills pull-requests to the main
-repository's git.
+These are keys held by individual package maintainers. To make the overhead as
+low as possible when submitting or updating OPAM packages, we propose to make it
+almost transparent through the use of the `opam-publish` tool, that already
+gathers the metadata and fills pull-requests to the main repository's git.
 
-* The first time a developer runs `opam-publish submit`, a developer key is
-  generated, and stored locally, unencrypted. This avoids most overhead for
-  package maintainers, and the repository maintainers can easily revoke the key
-  if compromised.
-* Upon `opam-publish submit`, the package is signed using the key, and the
-  signature is included in the submission.
-* If the publisher's key isn't registered for this package, `opam-publish`
-  generates an authorship request: the key and the target delegation for this
-  package is added to the repository (without the required signatures yet, of
-  course). This may be included in the same pull-request.
+The developer key is automatically generated, stored unencrypted, and the public
+part included when needed in the pull request, together with the new package
+signature, and an authorship request. Authorship requests are automatically
+accepted on the repository in the absence of conflicts, leaving the package
+signed but with unverified authorship ; after a quarantine period or
+verifications, repository maintainers may sign the developer key and delegation
+themselves, securing authorship of this package and giving it a higher level of
+trust; further changes in the delegation of trust for this package will require
+their manual intervention.
 
-When such PRs are merged, we will have unsigned delegations on the repository,
-which makes them invalid as is. Therefore, before serving over HTTP, a bot with
-an `unauthentified` target key will check for such delegations and automatically
-sign them: it should take care of
+### "Unverified" key
 
-- fetching the repository data from git
-- check for such delegations, verify that they don't interfere with authentified
-  delegations (or previous unauthentified ones ?), and sign them
-- provide the signatures back to the main repository host (or even to git ?)
+This is held by a bot that is responsible for automatically accepting
+delegations for new (or not yet delegated) packages. This provides a lower, yet
+reasonably high security level for newer or less mainstream packages, but makes
+it much quicker and easier to accept the new stuff (the repository maintainers
+will just have to merge the pull-request, and can later, after verification, do
+a batch of delegation signing).
 
-It would be cool and provide good isolation to do have this done by a Mirage
-unikernel :)
+The `unverified` key is online, and has lower security than the maintainer keys:
+an attacker could also otherwise get access to the signing bot on the repository
+by passing a malicious PR, or performing a MITM between the repository server
+and GitHub (We'll need to secure the way we fetch from github as much as
+possible: use ssh rather than http, hardcode github's public keys ? Hardcode its
+https certificate on our server ? Forbid forced git updates and only allow a
+certain form of patches on the authorship delegation metadata ?)
 
-To give more trust to an author, one of the repository maintainers will have to
-sign directly for it using one of the main target keys. To make sure automatic
-signing doesn't interfere, delegation for this package is then explicitely
-removed from the scope of the `unauthentified` key.
+A successful attacker would then be able to create new packages and modify
+unauthentified ones, but wouldn't be able to modify any existing package that
+has a verified author. This makes sense because we expect most popular and
+widely used packages to have verified authors quickly, and new or otherwise
+little used packages from unknown authors don't provide the same benefit to an
+attacker. Since all metadata is signed, it's also not possible to add
+dependencies to existing packages and have a malicious one be pulled this way.
 
-> TODO: TUF currently doesn't describe a way to _exclude_ paths from a
-> delegation. There are some plans for handling overlapping delegations, which
-> could do the trick instead, but it's not very precise yet. Delegating
-> explicitely to all unauthentified packages isn't possible because we need to
-> be able to add new ones. See [the TUF specification][tuf-spec-priorities].
-> Following their first suggestion, ordering delegations and putting
-> `unauthentified` last could do the trick.
+> NOTE: the `provides` field -- yet unimplemented, see the document in
+> `opam/doc/design` -- could provide a vector in this case, by advertising a
+> replacement for a popular package.
 
-Therefore, an attacker who would manage to compromise the `unauthentified` key
-could create new packages and modify unauthentified ones, but wouldn't be able
-to modify any existing package with a verified author -- this doesn't change
-from what would happen with a bot that directly signs for packages. The point of
-this procedure is that it allows the maintainers to easily promote authors to
-the verified set, and that (supposing the unauthentified key stays safe) you
-can't tamper with a package someone has already claimed ownership of, without a
-manual operation from the repository maintainers.
+A bot directly signing for unverified packages would actually provide exactly
+the same level of security. The point of going through a developer signature is
+to allow the repository maintainers to easily promote authors to the verified
+set after a quarantine period, and that (supposing the unverified key stays
+safe) you can't tamper with a package someone has already claimed ownership of
+without a manual operation from the repository maintainers.
 
-Note that even without compromising the `unauthentified` key, one could take
-advangate of the delegation bot, to a similar effect: the data on our hosted
-repository takes its source from github, which servers sit accross the web -- we
-need to examine the scenario where an attacker MITMs between the two. We'll also
-need to secure the way we fetch from github as much as possible (use ssh rather
-than http, hardcode github's public keys ? Hardcode its https certificate on our
-server ? Forbid forced git updates and only allow a certain form of patches on
-the authorship delegation metadata ?)
+> TODO: with the latter, how can we do that when legit ? Requiring a switch to a
+> verified package seems a bit weird.
 
-The idea is that active and widely used packages will have verified maintainers
-quickly, so most installations that don't use brand new or more obscure packages
-(_i.e._ most installations) will be safe even in case of compromise of the
-online `unauthentified` key.
-
-### Delegated automatic target keys
+### Initial unverified maintainer key
 
 We'll need to start somewhere, and the current repository isn't signed. This
-shouldn't be too problematic: we can delegate current packages to an
-`initial-unauthentified` key and batch sign them as a start.
+shouldn't be too problematic: we can delegate current packages to a
+`default-unverified` key and batch sign them as a start. It could be used to
+sign all packages without delegation (or, if we want to enforce delegation,
+delegate everything to it explicitely as a start). It should only be needed
+once, so we don't even need to keep the private key once done.
 
-Since we provide automatic addition of new (unauthentified) developer keys, this
-shouldn't be needed, but in the case we want to still allow submission of
-unsigned packages, we'll need a mechanism to automatically sign them
-(guaranteeing at least consistency, if not authorship).
-
-This could be done by one or more online keys, held by a signing bot that will
-be responsible for fetching the repository, signing, and pushing back. This is
-close to the work of the `unauthentified` delegation-signing bot and could also
-be done by a unikernel.
-
-### Snapshot key
+### Snapshot/Timestamp key
 
 It is also important to guarantee the consistency of metadata, to avoid _e.g._
 mix-and-match attacks, or keeping a key revocation from the knowledge of a
@@ -162,26 +159,17 @@ new or changed TUF files.
 This doesn't include hashes of final, package files: those are in the target
 files which sign for them.
 
+TUF also includes a Timestamp key that may be used directly on the hosting
+server to re-sign frequently with a timestamp: this prevents (or at least
+detects) freeze attacks, where a MITM keeps providing an old mirror of the
+repository. This isn't as critical in our case, so signing a timestamp in the
+same process and setting a maximum delay between two runs should be enough.
+
 This could be integrated into opam-admin, or possibly also into a separate
-unikernel holding the `snapshot` key.
-
-### Timestamp key
-
-This final key signs a `timestamp` file that only contains the size and hash of
-the `snapshot` file, together with the current timestamp. This is re-generated
-frequently, even when there are no changes in the repository: it allows clients
-to have the guarantee they got up-to-date metadata. This is the first file
-downloaded by the client and also avoids re-downloading the `snapshot` file when
-there were no changes. Actually, if this is done on the same host, we can
-probably simplify and use the same key for snapshots and timestamps (as they
-suggest in the [hackage TUF proposal][haskell-tuf].
-
-This file protects against attacks that would provide a stale mirror to users,
-containing either older, vulnerable versions of software, or worse, compromised
-keys that have since been revoked. Note that it's not strictly needed to protect
-against roll-back attacks, as all signed files also include a strictly
-increasing version number. The client should be configured with a maximum age
-for this file (_e.g._ two days or so).
+unikernel holding the `snapshot` key. To keep things simple, we could have a
+single unikernel with a single key for the `unverified` delegations and
+`snapshots`. We'll keep the roles separate for flexibility, but may give them
+the same keyid if they have equivalent levels of security.
 
 ## Signing packages
 
@@ -191,109 +179,128 @@ Currently, an "OPAM package" consists of:
 - a `url` file, containing the upstream archive URL and MD5 checksum
 - optionally, some files to be copied over the source in a `files` subdirectory
 
-We will be adding a `checksum` file, containing the size and checksums of
+We will be adding a `signature` file, containing the size and checksums of
 `opam`, `descr`, `url` and any file in `files/`, as well as of the upstream
-archive. This file will follow the OPAM syntax standard (while TUF files are
-commonly in JSON), and indeed supersedes the checksums in `url`, which could be
-removed. Several checksum algorithms should be supported, and the checksums
-tagged, so that it can be easily extended.
+archive. This file will follow the OPAM syntax standard, and supersedes the
+checksums in `url`, which could be removed. Several checksum algorithms should
+be supported, and the checksums tagged, so that it can be easily extended,
+_e.g._:
 
-This file is the hinge between TUF and OPAM metadata: it is the only file that
-will be hashed and signed within TUF, and from there on it will be used by OPAM
-to direct and verify downloads. We could have TUF hash for all OPAM files
-directly without change ; however, the package archive isn't held with the
-package data, so it would still be up to OPAM to secure its download.
+```
+file-version: 1
+checksums: [
+  ["opam" 901 "sha1:7f9bc3cc8a43bd8047656975bec20b578eb7eed9"]
+  ["descr" 448 "sha1:8541f98524d22eeb6dd669f1e9cddef302182333"]
+  ["url" 112 "sha1:0a07dd3208baf4726015d656bc916e00cd33732c"]
+  ["files/ocaml.4.02.patch" 17243 "sha1:b3995688b9fd6f5ebd0dc4669fc113c631340fde"]
+  [archive 908460 "sha1:ec5642fd2faf3ebd9a28f9de85acce0743e53cc2"]
+]
+signatures: [
+  ["f5ebd0dc46" "RSASSA-PSS" "..."]
+]
+```
 
-> TODO: other good reasons to have checksum files and not hash directly from TUF
-> ? Store this data visibly on the main /packages/ part of the git ? encourage
-> maintainers to verify hashes by making it easier ?
+The file list, with their size and any number of hashes are provided, and the
+special "archive" entry corresponds to the upstream tarball. Any download
+(except the first, but it may have an upper bound) should be done with prior
+knowledge of the file size and hash: this avoids infinite-data-stream attacks,
+and verification before any use of the file -- even parsing -- is made.
 
-In all the above, "signing a package" should be understood as "signing the
-checksum file". The downloads should be done with the same precautions as the
-downloads done within TUF scope, _i.e._ stop downloading if going above the
-expected size, and don't perform any operation on the file before checking the
-size and signature.
+The `file-version` field is a strictly increasing integer that provides
+protection against roll-back attacks.
 
-The compiler definitions don't escape signing, and should have similar checksum
-files including their `.comp`, their `.descr`, the upstream compiler sources and
-any upstream patches. All the above on package signing applies in the same way
-to compiler signing. Note that this forbids "latest upstream" descriptions like
-`4.03.0+trunk` that targets `https://github.com/ocaml/ocaml/tarball/trunk`.
+The compiler definitions don't escape signing, and should have similar
+`signature` files including their `.comp`, their `.descr`, the upstream compiler
+sources and any upstream patches. All the above on package signing applies in
+the same way to compiler signing. Note that this forbids "latest upstream"
+descriptions like `4.03.0+trunk` that targets
+`https://github.com/ocaml/ocaml/tarball/trunk` (that would be solved by making
+compilers-as-packages mainstream and using package pinning).
 
 ## Work and changes involved
 
 ### OPAM
 
 Rewrite the default HTTP repository synchronisation module, implementing a TUF
-client, with key management and secure downloads / synchronisation. This should
-be fully transparent, except in the cases of errors of course.
+client with key management and secure downloads / synchronisation. This should
+be fully transparent, except:
+- in the cases of errors, of course
+- when registering a non-official repository
+- for some warnings with features that disable signatures, like source pinning
+  (probably only the first time would be good)
 
 Include the public root keys for the default repository, and implement
-management of updated keys in `~/.opam/repo`. Key management is
-repository-specific, adding a new signed repository should imply giving a public
-root key ?
+management of updated keys in `~/.opam/repo/name`.
 
 Handle the new formats for checksums and non-repackaged archives.
 
 Allow a per-repository security threshold (_e.g._ allow all, allow only signed
-packages, allow only developer-signed packages). It should be easy but explicit
-to add a local network, unsigned repository. Backends other than HTTP won't be
-signed anyway (git, local, rsync...).
+packages, allow only packages signed by any verified key, allow only packages
+signed by their verified maintainer). It should be easy but explicit to add a
+local network, unsigned repository. Backends other than HTTP won't be signed
+anyway (git, local, rsync...).
 
 ### opam-publish
 
-Generate keys, handle locally stored keys, generate `checksum` files, handle
-signing and submitting signatures.
-
-Submit new public keys and authorship requests.
+Generate keys, handle locally stored keys, generate `signature` files, handle
+signing, submit signatures, check ownership, request new ownership, request
+ownership change (which requires repository maintainer intervention).
 
 Manage local keys.
 
 ### opam-admin
 
-The role of the current opam-admin should probably be limited to fetching
-archives. Building the digests is part of the TUF mechanism.
+Most operations on signatures and keys will be implemented as independent
+modules (as to be usable from _e.g._ unikernels working on the repository). We
+should also make them available from `opam-admin`, for testing and manual
+management.
 
-Don't repackage archives anymore (`pkg+opam.tar.gz` files).
+- fetch the archives (but don't repackage as `pkg+opam.tar.gz` anymore)
+- allow all useful operations for repository maintainers:
+  * manage their keys
+  * sign changed packages directly
+  * sign delegations to validated author keys (and their digest)
+  * validate signatures, print reports
+- generate archives for faster downloading of the full repo (like the old
+  `index.tar.gz`) ?
+- generate signed snapshots (same as the snapshot bot, for testing)
+- sign unverified delegations (same as the delegation bot, for testing)
 
-Most signing procedures will be done by independent modules, that should be
-available from opam-admin for easy testing and manual management, but are
-preferably run from stand-alone tools or unikernels.
+### Signing bots
 
-### Additional tools
+If we don't want to have this processed on the publicly visible http host
+serving the repository, we'll need a mechanism to fetch the repository, add
+stuff to it, and submit it back to the main repository server. There are three
+roles:
 
-#### Signing bots
+- Delegation to unverified maintainers (OPAM specific)
+- Snapshot signing (specified in TUF)
+- Timestamp signing (specified in TUF)
 
-We'll need a common mechanism to fetch the repository, add stuff to it, and
-submit it back to the main repository server. There are three distinct automated
-signing roles, with different keys -- although the last two could be merged:
+Each depending on the results from the previous one. We'd probably be good with
+a single mechanism doing the three for now (and using the same key for the three
+roles) ; but should make it so that it can easily be made separate if needed.
 
-- Delegation to unauthentified maintainers
-- Snapshot signing
-- Timestamp signing
+Doing this through mirage unikernels would be cool, and provide good isolation.
+We could imagine running this process regularly:
 
-Each depends on the results from the previous one.
+- [unikernel] fetch changes from the repository's git (GitHub)
+- [unikernel] rebase the previous automatic delegations on top
+- [unikernel] check delegations; sign the ones that are not yet signed and don't
+  conflict with the `unverified` key; commit (amend) (**TODO**: if we do it this
+  way, how can we revoke or change unverified delegations ?)
+- [unikernel] (optional) generate a tarball index for faster download
+- [unikernel] generate and sign the global snapshot file
+- [unikernel] generate and sign the timestamp file
+- [unikernel] commit and push back to a branch on the public-facing http host
+- [http host] double-check signatures (?)
+- [http host] update the package archive mirror by checking the checksums (what
+  to do on bad archives ?)
+- [http host] update web pages, etc.
+- [http host] swap the old and new versions of the repository
 
-If we go the unikernel route, we could imagine:
-- fetching from github to an internal git repository (periodically, or when
-  notified of changes)
-- notify the delegation bot, which fetches from the internal repository, updates
-  its signatures and pushes back to a specific branch
-- notify the snapshot bot from the internal git repo (through a git hook ?) and
-  have it proceed in a similar way
-- notify the timestamp bot to sign the snapshot file, still on the same branch.
-- once it's timestamped, the updated repository may be pushed to the
-  public-facing, https host, which swaps the whole served directory at once.
-
-If this is done periodically, when there are no changes, delegation and snapshot
-bots can be skipped, but timestamp still needs to run. If it's done on pushes,
-timestamp needs to be re-run after a short idle time (10 minutes to 1 hour ?).
-It may be simpler to do the timestamps directly on the http host, on changes and
-periodically (only the timestamp file needs to be swapped in the latter case,
-not the whole repository hierarchy).
-
-It could be a good idea to only run the delegation bot less frequently, _e.g._
-once per day, if that improves security.
+Alternatively, the timestamps could be done directly on the http host and
+re-generated frequently, the unikernel keeping silent when there are no changes.
 
 > TODO: swapping the repository directory doesn't ensure clients aren't in the
 > middle of updating at that point. They can start over in case of
@@ -304,83 +311,146 @@ once per day, if that improves security.
 > always know the hash they are looking for, except for the initial
 > `timestamp.json` download, so that is fine. Such a mechanism could be added
 > afterwards, if we keep a non-prefixed file (or symlink) for the latest
-> version. My feeling is that this should be handled at the server level though.
+> version. My feeling is that this should be handled at the server level though
+> -- transaction like http sessions using irmin ?
+
+### Travis
+
+The testing process run on Travis should double-check the consistency of
+signatures to help repository maintainers out. It would be nice to have it
+report back on the pull-request tracker (there is plenty of information we would
+like to have there already).
+
+Also, it will need a way to assume correct delegation of the tested package,
+while using the signed repository otherwise. We might want to implement the same
+behaviour in here and for git-hosted repositories (which would have no
+unverified delegations, no snapshot, no timestamp, so we would have to assume
+those.)
 
 ## Some more detailed scenarios
 
 ### File layout
 
-All TUF metadata files would reside in a `/tuf` directory at the root of the
-repository (alongside `/compilers` and `/packages`):
-
-> TODO: the "tuf" name may not be self-explanatory for people not knowing about
-> TUF and looking for the first time at the repo.
+* `signature` files are added within individual package version directories
+* a new `/auth` root directory is added, containing all other tuf information
 
 ```
 repository root /
 |--packages/
 |  |--pkgname/
 |  |  |--pkgname.version1
+|  |  |  |--opam
+|  |  |  |--descr
+|  |  |  |--url
+|  |  |  `--signature                  - signed by author1
 |  |  `--pkgname.version2 ...
 |  `--pkgname2/ ...
 |--compilers/
 |  |--version/
-|  |  `--version+patch/ ...
+|  |  |--version+patch/
+|  |  |  |--version+patch.comp
+|  |  |  |--version+patch.descr
+|  |  |  `--version+patch.signature
+|  |  `--version+patch2/ ...
 |  `--version2/ ...
-`--tuf/
-   |--root.json
-   |--targets.json
-   |--snapshot.json
-   |--timestamp.json
-   `--targets/
-      |--initial_unauthentified.json
-      |--verified_author1.json
-      |--verified_author2.json ...
-      |--unauthentified.json
-      `--unauthentified/
-         |--unverified_author.json
-         `--unverified_author2.json ...
+`--auth/
+   |--root
+   |--keys/
+   |  |--author1-email                 - signed by repo maint. once verified
+   |  `--author2-email ...
+   |--delegates/
+   |  |--packages/
+   |  |  |--pkgname                    - signed by repo maint. once verified
+   |  |  `--pkgname2 ...
+   |  |--compilers/ ...
+   |  `--maintainer-id ...             - hashes of maint's verified delegations
+   |--snapshot
+   `--timestamp
 ```
 
-The targets files (`/tuf/targets.json`, and any json file delegated to and
-sitting below `/tuf/targets`) contain a list of files with their sizes and
-hashes, as well as the "roles" they delegate to, with their keys and their
-scope. _E.g._ `/tuf/targets.json`, which is signed by the main targets keys,
-delegates package `pkgname` (_i.e._ directory `/packages/pkgname`) to the
-`verified_author1` role. It also contains (and signs for) the public key(s) for
-`verified_author1`. Then `/tuf/targets/verified_author.json` may contain the
-hash and sizes of the checksum files in `/packages/pkgname/pkgname.*/`, and is
-itself signed by `verified_author1`. This author could even further delegate to
-roles with json files at `/tuf/targets/verified_author1/`.
+We may additionally have `/archives/` on the http-served repository, but it's
+a simple mirror and we already have the signed sizes and hashes.
 
-The chain of delegations must be checked up to the main `targets.json` file
-whenever checking the signature for a file.
+`/auth/root` contains the (new set of) root keys, the repository maintainers
+("targets") keys, the `unverified` delegation key, and the snapshot and
+timestamp keys (the last three being possibly the same). It's signed by the root
+keys. Keys (including root keys) are revoked simply by removing them from the
+set. The file should _still_ be signed by revoked keys, though, to allow update
+of clients lagging behind.
+
+`/auth/keys/author1-email` contains the public key for author1; the email is
+used as keyid for this package maintainer's key. When delegating, there should
+be a warning if it doesn't match the `maintainer` field of the package. Once the
+author is verified, this is signed by repository maintainers.
+
+`/auth/delegates/packages/pkgname` delegates ownership on versions of package
+`pkgname`. The file contains version constraints associated with keyids. It may
+be signed directly by repository maintainers (which is only valid if the key
+itself is also signed), or, by default, will be unsigned on the public git, and
+automatically signed on the http server by the `unverified` key.
+
+`/auth/delegates/maintainer-id` contains hashes of verified delegations by a
+given maintainer; this is to make sure none can be removed without re-signing by
+the related repository maintainer. This is mandatory for all repository
+maintainers.
+
+> TODO: this is needed, but it duplicates signatures within
+> `/auth/delegates/packages/pkgname` files ; do we keep both ? The latter may be
+> enough...
+
+The following files are not part of the public git, they should be generated and
+served on the http repository:
+
+`/auth/snapshot` contains the sizes and hashes of all git-controlled files in
+`/auth`, and of package `signature` files. Signed by the `snapshot` key,
+protects against mix-and-match attacks.
+
+`/auth/timestamp` contains the size and hash of `/auth/snapshot`: used to poll
+for updates, and to securely download `/auth/snapshot`, which may be big: the
+timestamp file itself may have a small upper size bound.
+
+This differs significantly from TUF. This is motivated by a couple reasons:
+- TUF provides a mechanism for delegation, but it's both heavier and not
+  expressive enough for what we wanted -- delegate to packages directly.
+- We split in lots more files, and per-package ones, to fit with and nicely
+  extend the git-based workflow that made the success of OPAM. The original TUF
+  would have big json files signing for a lot of files, and likely to conflict.
+  Both packagers and repository maintainers should be able to safely work
+  concurrently without issue.
+- The file formats are not decided yet, but we are considering using the
+  [opam format][opam-format] rather than json, both for consistency and better
+  readability.
 
 ### `opam init` and `update` scenario
 
-On `init`, the client would first fetch the `/tuf/root.json` file, check its
-signature against its built-in root public keys (or user-supplied, for
-non-official repositories), and register the keys it contains -- including new
-root keys, and implicitely _revoking_ keys that wouldn't appear in `root.json`,
-including root keys (the file may therefore need to be signed by a key it
-revokes, there is no issue with that).
+On `init`, the client would first fetch the `/auth/root.json` file (with a
+medium upper bound), check its signature against its built-in root public keys
+(or user-supplied, if any, for non-official repositories), and register the keys
+it contains -- including new root keys, and revoking keys that wouldn't appear
+anymore.
+
+By "download safely", we mean download with a known size, aborting if it goes
+above (avoiding infinite datastream attacks), and checking against the known
+signed hash before making the file visible to OPAM. Some more precautions may be
+taken, to avoid infinitely-slow-download attacks.
 
 On subsequent updates:
- 1. `timestamp.json` is downloaded. We don't know the size but it must be fairly
-    small so we put an upper bound on the download (there are attacks that feed
-    an infinite stream of data to the client, stalling and possibly filling the
-    disk and causing problems. Same applies for the initial download of
-    `root.json`). If it's older than a threshold, abort (someone is stalling
-    updates!)
+ 1. `timestamp.json` is downloaded (with a small upper size bound) and its
+    signature verified. If it's older than a threshold, abort (someone is
+    stalling updates!)
  2. The timestamp file informs us whether `snapshot.json` has changed.
-    Re-download it if necessary, check its signature against the known snapshot
-    key.
- 3. If `root.json` has changed, download and verify it, update the main keys,
-    and start over.
- 4. Download and verify all new or changed files according to `snapshot.json`.
-    These should usually be mostly targets and delegated targets files.
- 5. Download and verify all checksum files which have changed checksum.
- 6. Download and verify all package files (except archives)
+    Re-download it safely if necessary, check its signature against the known
+    snapshot key.
+ 3. If `root.json` has changed, safely download and verify it, update the main
+    keys, and start over.
+ 4. Safely download all new or changed files according to `snapshot.json`
+    (and remove deleted ones), to get a consistent and verified image of
+    `/auth` and `signature` files.
+ 5. Verify all (changed ?) `signature` files.
+ 6. Safely download all package and compiler files.
+
+Alternatively, replace 4. by "Safely download bundle.tar.gz", and then only do
+the verifications (discarding extra files).
 
 Then we have a fully trusted image of the repository on disk. When later a
 package archive is needed, we use the same secured download procedure, knowing
@@ -412,6 +482,28 @@ its upstream.
 > the index and the snapshot file, both paths could also be made available to
 > the clients.
 
+### `opam-publish` scenario
+
+* The first time a developer runs `opam-publish submit`, a developer key is
+  generated, and stored locally, unencrypted. This avoids most overhead for
+  package maintainers, and the repository maintainers can easily revoke the key
+  if compromised.
+* Upon `opam-publish submit`, the package is signed using the key, and the
+  signature is included in the submission.
+* If the key is not already registered, it is added to
+  `/auth/delegates/keys` within the pull-request, unsigned.
+* If the key is known, and delegation for this package matches, all is good
+* Otherwise, if there is no existing delegation, add an unsigned
+  `/auth/delegates/package-name` with the developer's keyid as maintainer.
+* If there is an existing delegation (signed or not), this will require manual
+  intervention from the repository managers, and the pull-request message should
+  be explicit about it (also the user needs to specify if the PR should contain
+  an addition or a replacement for the delegation). In case of a verified
+  delegation, this needs re-signing by repository maintainers, in case of an
+  unverified one, whether and how to allow it is undecided.
+
+
+
 
 [tuf]: http://theupdateframework.com/
 [python-tuf]: http://www.python.org/dev/peps/pep-0458/
@@ -422,3 +514,4 @@ its upstream.
 [tuf-tests]: https://github.com/theupdateframework/tuf/tree/develop/tests
 [tuf-spec]: https://raw.githubusercontent.com/theupdateframework/tuf/develop/docs/tuf-spec.txt
 [tuf-spec-priorities]: https://github.com/theupdateframework/tuf/blob/e034be2687fa4eacc6c05ffff8a0d8a387eb3d20/docs/tuf-spec.txt#L632
+[opam-format]: https://opam.ocaml.org/doc/Manual.html#Generalfileformat
