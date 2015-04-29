@@ -61,7 +61,7 @@ For other repositories, there will be three options:
   This should be allowed, but with proper warnings.
 - trust on first use: get the root keys on first access, show their fingerprint,
   then fully trust them.
-- let the user manually supply the root key(s)
+- let the user manually supply the root keys
 
 ### Targets (repository maintainer) keys
 
@@ -75,7 +75,8 @@ after their holders have verified the developer's identities.
 These keys have a high security potential, and will be needed to:
 - sign delegations -- that may be done in batch every now and then, so not too
   frequently
-- sign hotfixes -- that may be needed more often
+- sign hotfixes -- that may be needed more often (such as adjusting version
+  constraints)
 
 They will probably need to be on the repository maintainers work computers, but
 should be passphrase-protected. Requiring a quorum seems a bit heavy on the
@@ -111,10 +112,19 @@ a batch of delegation signing).
 The `unverified` key is online, and has lower security than the maintainer keys:
 an attacker could also otherwise get access to the signing bot on the repository
 by passing a malicious PR, or performing a MITM between the repository server
-and GitHub (We'll need to secure the way we fetch from github as much as
-possible: use ssh rather than http, hardcode github's public keys ? Hardcode its
-https certificate on our server ? Forbid forced git updates and only allow a
-certain form of patches on the authorship delegation metadata ?)
+and GitHub.  We'll need to secure the way we fetch from GitHub as much as
+possible: either use ssh (with pre-filled host key), or https with GitHub's
+certificate being hard-coded.  As already common practise in opam-repository,
+we forbid forced git updates.  Once a delegation is in the repository, and has
+been signed by the `unverified` key, it cannot be removed without a signature of
+a repository manager.
+
+> hannes: what do you mean with this? "only allow a certain form of patches on
+> the authorship delegation metadata?"
+
+> hannes says: how to deal with deletions in general:
+> - do we expect packages to be removed from opam-repository?
+> - do we expect package/repo maintainers to be removed from opam-repository?
 
 A successful attacker would then be able to create new packages and modify
 unauthentified ones, but wouldn't be able to modify any existing package that
@@ -123,6 +133,10 @@ widely used packages to have verified authors quickly, and new or otherwise
 little used packages from unknown authors don't provide the same benefit to an
 attacker. Since all metadata is signed, it's also not possible to add
 dependencies to existing packages and have a malicious one be pulled this way.
+
+> hannes says: imagine the unauthentified bot has a linearity condition, and
+> does not accept delegations/public keys to be removed once established.  then
+> an attacker might only introduce new packages. 
 
 > NOTE: the `provides` field -- yet unimplemented, see the document in
 > `opam/doc/design` -- could provide a vector in this case, by advertising a
@@ -144,7 +158,7 @@ We'll need to start somewhere, and the current repository isn't signed. This
 shouldn't be too problematic: we can delegate current packages to a
 `default-unverified` key and batch sign them as a start. It could be used to
 sign all packages without delegation (or, if we want to enforce delegation,
-delegate everything to it explicitely as a start). It should only be needed
+delegate everything to it explicitly as a start). It should only be needed
 once, so we don't even need to keep the private key once done.
 
 ### Snapshot/Timestamp key
@@ -200,6 +214,11 @@ signatures: [
 ]
 ```
 
+> hannes says: I'd like to be explicit here:
+> `[ name: "opam" ; size: 901 ; [ hash: "sha1" ; value: "7f9bc3cc8a43bd8047656975bec20b578eb7eed9" ] ]`
+> and `archive` should be `my-package-0.1.tar.gz`, not something magic!
+> `[ keyid: "f5ebd0dc46" ; sig: "RSASSA-PSS" ; value: "..." ]`
+
 The file list, with their size and any number of hashes are provided, and the
 special "archive" entry corresponds to the upstream tarball. Any download
 (except the first, but it may have an upper bound) should be done with prior
@@ -216,6 +235,8 @@ the same way to compiler signing. Note that this forbids "latest upstream"
 descriptions like `4.03.0+trunk` that targets
 `https://github.com/ocaml/ocaml/tarball/trunk` (that would be solved by making
 compilers-as-packages mainstream and using package pinning).
+
+> hannes says: compiler PR updates can also be automatically by another bot/unikernel
 
 ## Work and changes involved
 
@@ -421,10 +442,21 @@ This differs significantly from TUF. This is motivated by a couple reasons:
   [opam format][opam-format] rather than json, both for consistency and better
   readability.
 
+> hannes says: the main difference is whether to have an individual file for
+> each package name delegation, or a single.  another is whether for each
+> package _name_ and _version_ or for each package _name_ such a delegation exists.
+> an attacker might remove some of those delegations, undetected (if between GitHub
+> and snapshot bot).  but single files do not scale (merge conflicts, etc.).
+> if there is no delegation for a package, only RM are legible to sign that package,
+> thus it doesn't exist.  doesn't sound like a huge attack surface.
+> also: the signing bot has a previous repo, and some linearity condition that
+> it won't remove any packages or delegations (only modify them if properly signed
+> by a RM)
+
 ### `opam init` and `update` scenario
 
-On `init`, the client would first fetch the `/auth/root.json` file (with a
-medium upper bound), check its signature against its built-in root public keys
+On `init`, the client would first fetch the `/auth/root` file (with a
+file size upper bound), check its signature against its built-in root public keys
 (or user-supplied, if any, for non-official repositories), and register the keys
 it contains -- including new root keys, and revoking keys that wouldn't appear
 anymore.
@@ -435,19 +467,22 @@ signed hash before making the file visible to OPAM. Some more precautions may be
 taken, to avoid infinitely-slow-download attacks.
 
 On subsequent updates:
- 1. `timestamp.json` is downloaded (with a small upper size bound) and its
+ 1. `timestamp` is downloaded (with a small upper size bound) and its
     signature verified. If it's older than a threshold, abort (someone is
     stalling updates!)
- 2. The timestamp file informs us whether `snapshot.json` has changed.
+ 2. The timestamp file informs us whether `snapshot` has changed.
     Re-download it safely if necessary, check its signature against the known
     snapshot key.
- 3. If `root.json` has changed, safely download and verify it, update the main
+ 3. If `root` has changed, safely download and verify it, update the main
     keys, and start over.
- 4. Safely download all new or changed files according to `snapshot.json`
+ 4. Safely download all new or changed files according to `snapshot`
     (and remove deleted ones), to get a consistent and verified image of
     `/auth` and `signature` files.
  5. Verify all (changed ?) `signature` files.
  6. Safely download all package and compiler files.
+
+> hannes says: 5/6 need to verify the `opam` files before `opam` uses
+> them for processing.  otherwise unsigned information might be used.
 
 Alternatively, replace 4. by "Safely download bundle.tar.gz", and then only do
 the verifications (discarding extra files).
@@ -482,6 +517,9 @@ its upstream.
 > the index and the snapshot file, both paths could also be made available to
 > the clients.
 
+> hannes says: first stick to the current update mechanism of packages, later we
+> can still improve this!
+
 ### `opam-publish` scenario
 
 * The first time a developer runs `opam-publish submit`, a developer key is
@@ -502,7 +540,11 @@ its upstream.
   delegation, this needs re-signing by repository maintainers, in case of an
   unverified one, whether and how to allow it is undecided.
 
-
+> hannes says: what is crucial to know about a maintainer? maybe that their
+> email address is valid? if so, we could have a email verification system
+> bot that sends an email to the given address, and expects the maintainer
+> to interact with a website... thus the correlation between maintainer email
+> and public key can be proven ([pypi does sth like that](https://pypi.python.org/pypi?:action=register_form))
 
 
 [tuf]: http://theupdateframework.com/
