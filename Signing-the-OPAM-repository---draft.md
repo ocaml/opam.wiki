@@ -112,19 +112,39 @@ a batch of delegation signing).
 The `unverified` key is online, and has lower security than the maintainer keys:
 an attacker could also otherwise get access to the signing bot on the repository
 by passing a malicious PR, or performing a MITM between the repository server
-and GitHub.  We'll need to secure the way we fetch from GitHub as much as
+and GitHub. We'll need to secure the way we fetch from GitHub as much as
 possible: either use ssh (with pre-filled host key), or https with GitHub's
-certificate being hard-coded.  As already common practise in opam-repository,
-we forbid forced git updates.  Once a delegation is in the repository, and has
-been signed by the `unverified` key, it cannot be removed without a signature of
-a repository manager.
+certificate being hard-coded. As already common practice in opam-repository, we
+forbid forced git updates, and additionally check that the submitted patches
+don't remove or replace delegations. Therefore, once a delegation is in the
+repository, and has been signed by the `unverified` key, it cannot be removed
+without a signature of a repository manager.
 
 > hannes: what do you mean with this? "only allow a certain form of patches on
 > the authorship delegation metadata?"
 
+> > Louis: forbid patches that remove alredy signed delegations, for example:
+> it's a bit stronger than just refusing forced pushes.
+
 > hannes says: how to deal with deletions in general:
 > - do we expect packages to be removed from opam-repository?
 > - do we expect package/repo maintainers to be removed from opam-repository?
+
+
+> > Louis: package removal: may happen now and then; should we hold the update
+> if a signed package with a signed maintainer and delegation can't be found ?
+> This would require developers to sign once for all their signatures... I think
+> relying on `snapshot` for that is enough, snapshot itself accepting removes ?
+> That means indeed that an attacker tricking the bot could remove any
+> packages... but otherwise all signing entities need a signed digest of all
+> they signed for (well, like in the original TUF spec I think)
+
+> maintainer removal: I guess that may happen. We would need repository
+> maintainers to have a way of securely allowing the signing bot to accept
+> removals, e.g. for removing a package and its maintainer at once. Just keep an
+> empty, signed delegation file (hey, that should contain the package name,
+> thinking of it, oterhwise -- without an signed digest -- one could just
+> rename a delegation file!) ?
 
 A successful attacker would then be able to create new packages and modify
 unauthentified ones, but wouldn't be able to modify any existing package that
@@ -135,8 +155,12 @@ attacker. Since all metadata is signed, it's also not possible to add
 dependencies to existing packages and have a malicious one be pulled this way.
 
 > hannes says: imagine the unauthentified bot has a linearity condition, and
-> does not accept delegations/public keys to be removed once established.  then
-> an attacker might only introduce new packages. 
+> does not accept delegations/public keys to be removed once established. then
+> an attacker might only introduce new packages.
+
+> > Louis: Yes ! That's what I had in mind above with "a certain form of
+> patches". This is true for a signing-bot MITM, but not for a key compromise,
+> of course.
 
 > NOTE: the `provides` field -- yet unimplemented, see the document in
 > `opam/doc/design` -- could provide a vector in this case, by advertising a
@@ -216,8 +240,27 @@ signatures: [
 
 > hannes says: I'd like to be explicit here:
 > `[ name: "opam" ; size: 901 ; [ hash: "sha1" ; value: "7f9bc3cc8a43bd8047656975bec20b578eb7eed9" ] ]`
+
+> > Louis: hm, but that doesn't fit in opam syntax: we'd be better of with json
+> if we want field names. Or we could use fields and the (completely unused, as
+> of now) top-level sections:
+>
+>     file "opam" {
+>       size: 901
+>       checksums: [ sha1 "7f9bc3cc8a43bd8047656975bec20b578eb7eed9"
+>                    md5 "..." ]
+>     }
+>
+> The alternative being just anonymous lists
+> `["opam" 901 [sha1 "..." md5 "..."]]`.
+
 > and `archive` should be `my-package-0.1.tar.gz`, not something magic!
 > `[ keyid: "f5ebd0dc46" ; sig: "RSASSA-PSS" ; value: "..." ]`
+
+> > Louis: Why ? the file may be mirrored with a different name, we don't really
+> care, and the full URL is already signed... It seems fairly consistent to me
+> since it lives in a different scope as the others: how do we know we shouldn't
+> try to download it from `/packages/foo/foo.1/` if we just put a filename ?
 
 The file list, with their size and any number of hashes are provided, and the
 special "archive" entry corresponds to the upstream tarball. Any download
@@ -330,7 +373,7 @@ re-generated frequently, the unikernel keeping silent when there are no changes.
 > otherwise proposes to serve files prefixed with their hashes, and add the new
 > files while keeping the old ones, garbage collecting now and then: clients
 > always know the hash they are looking for, except for the initial
-> `timestamp.json` download, so that is fine. Such a mechanism could be added
+> `timestamp` download, so that is fine. Such a mechanism could be added
 > afterwards, if we keep a non-prefixed file (or symlink) for the latest
 > version. My feeling is that this should be handled at the server level though
 > -- transaction like http sessions using irmin ?
@@ -443,15 +486,25 @@ This differs significantly from TUF. This is motivated by a couple reasons:
   readability.
 
 > hannes says: the main difference is whether to have an individual file for
-> each package name delegation, or a single.  another is whether for each
-> package _name_ and _version_ or for each package _name_ such a delegation exists.
-> an attacker might remove some of those delegations, undetected (if between GitHub
-> and snapshot bot).  but single files do not scale (merge conflicts, etc.).
-> if there is no delegation for a package, only RM are legible to sign that package,
-> thus it doesn't exist.  doesn't sound like a huge attack surface.
+> each package name delegation, or a single. another is whether for each package
+> _name_ and _version_ or for each package _name_ such a delegation exists. an
+> attacker might remove some of those delegations, undetected (if between GitHub
+> and snapshot bot). but single files do not scale (merge conflicts, etc.). if
+> there is no delegation for a package, only RM are legible to sign that
+> package, thus it doesn't exist. doesn't sound like a huge attack surface.
 > also: the signing bot has a previous repo, and some linearity condition that
-> it won't remove any packages or delegations (only modify them if properly signed
-> by a RM)
+> it won't remove any packages or delegations (only modify them if properly
+> signed by a RM)
+
+> > Louis: Delegation should be for a package name: otherwise, another
+> maintainer could add new versions. I'm not sure I get what you mean about
+> undelegated packages -- the signing bot can sign submitted delegations for
+> them ?
+
+> On single files: if there is one per keyid / maintainer, the conflict issue is
+> limited (although one could want to do a batch of PRs signed with the same
+> key). Multiple files seems much nicer to work with, but I am starting to think
+> they may not be as secure.
 
 ### `opam init` and `update` scenario
 
@@ -483,6 +536,9 @@ On subsequent updates:
 
 > hannes says: 5/6 need to verify the `opam` files before `opam` uses
 > them for processing.  otherwise unsigned information might be used.
+
+> > Louis: yes, 6 uses the signed info from the signature file to safely get the
+> `opam` file and consorts.
 
 Alternatively, replace 4. by "Safely download bundle.tar.gz", and then only do
 the verifications (discarding extra files).
@@ -545,6 +601,14 @@ its upstream.
 > bot that sends an email to the given address, and expects the maintainer
 > to interact with a website... thus the correlation between maintainer email
 > and public key can be proven ([pypi does sth like that](https://pypi.python.org/pypi?:action=register_form))
+
+> > Louis: hm, that could be a nice idea: the signing bot should provide a
+> listing of new automatic delegations, that could be then processed this way,
+> and made available to repository maintainers when they're ready to check and
+> sign for package maintainers.
+
+> Since we already have GitHub accounts, maybe we could also automate some
+> checks on that.
 
 
 [tuf]: http://theupdateframework.com/
