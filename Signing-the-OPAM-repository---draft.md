@@ -254,14 +254,6 @@ signatures: [
 > The alternative being just anonymous lists
 > `["opam" 901 [sha1 "..." md5 "..."]]`.
 
-> and `archive` should be `my-package-0.1.tar.gz`, not something magic!
-> `[ keyid: "f5ebd0dc46" ; sig: "RSASSA-PSS" ; value: "..." ]`
-
-> > Louis: Why ? the file may be mirrored with a different name, we don't really
-> care, and the full URL is already signed... It seems fairly consistent to me
-> since it lives in a different scope as the others: how do we know we shouldn't
-> try to download it from `/packages/foo/foo.1/` if we just put a filename ?
-
 The file list, with their size and any number of hashes are provided, and the
 special "archive" entry corresponds to the upstream tarball. Any download
 (except the first, but it may have an upper bound) should be done with prior
