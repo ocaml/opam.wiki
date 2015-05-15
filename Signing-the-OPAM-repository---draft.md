@@ -36,7 +36,7 @@ Below, we tried to explain the specifics of our implementation, and mostly the
 user and maintainer-visible changes. It should be understandable without prior
 knowledge of TUF.
 
-We are inspired by [Haskells adjustments][haskell-tuf-git] (and
+We are inspired by [Haskell's adjustments][haskell-tuf-git] (and
 [e2e][haskell-tuf-e2e]) to TUF using a git repository for packages. A
 signed repository and signed packages are orthogonal. In this
 proposal, we aim for both, but will describe them independently.
@@ -183,7 +183,7 @@ their manual intervention.
 
 This is held by a bot that is responsible for automatically accepting
 delegations for new (or not yet delegated) packages. This provides a lower, yet
-reasonably security level for newer or less mainstream packages, but makes
+reasonable security level for newer or less mainstream packages, but makes
 it much quicker and easier to accept the new stuff (the repository maintainers
 will just have to merge the pull-request, and can later, after verification, do
 a batch of delegation signing). This unverified key also signs public keys of
@@ -216,9 +216,8 @@ the same keyid if they have equivalent levels of security.
 ### Initial bootstrap
 
 We'll need to start somewhere, and the current repository isn't signed. This
-shouldn't be too problematic: we can delegate current packages to a
-`default-unverified` key and batch sign them as a start. It
-delegate everything to itself explicitly as a start, and signs all the packages.
+shouldn't be too problematic: we can delegate current packages explicitely to a
+`default-unverified` key and batch sign them as a start.
 It is only needed once, so we don't even need to keep the private key.
 
 ## Signing packages
@@ -252,8 +251,8 @@ signatures: [
 The file list, with their size and any number of hashes are provided, and the
 special "archive" entry corresponds to the upstream tarball. Downloads of an
 archive is done with prior knowledge of the file size and hash: this avoids
-infinite-data-stream attacks. Before any file is processed -- even parsing --
-it is verified.
+infinite-data-stream attacks. Before any file is processed -- even before
+parsing -- it is verified.
 
 The compiler definitions don't escape signing, and should have similar
 `signature` files including their `.comp`, their `.descr`, the upstream compiler
@@ -263,8 +262,9 @@ descriptions like `4.03.0+trunk` that targets
 `https://github.com/ocaml/ocaml/tarball/trunk` (that would be solved by making
 compilers-as-packages mainstream and using package pinning).
 
-Similar to currently, a bot downloads the compiler pull requests and
-transforms them into signed PR updates.
+Similarly to what happens currently, a bot downloads the compiler pull requests
+and transforms them into signed PR updates; thus trunk could be signed in a
+similar way, after each update.
 
 ## Signing repository
 
@@ -274,6 +274,12 @@ deletions of packages or maintainer keys (only done if a repository
 maintainer signed a delete-maintainer-XXX containing the maintainers public key,
 or an empty package delegation file).
 
+> Louis: a simpler way to handle this could be to have a repo maintainer sign
+> the commit (or a specific tag), telling the bot to bypass its normal
+> verifications after checking the signature. It's more generic... too much ?
+>
+> Does the bot already trust repository maintainers, or is it orthogonal ?
+
 If the fetched repository is consistent, the commits are pulled in, the tag
 `signed` is deleted, and a new annotated tag `signed` is created. The annotation
 contains:
@@ -282,7 +288,15 @@ timestamp: "201505012342"
 commit: "ffddffddffdd"
 author: "signing bot"
 ```
-and is signed with the signing key.
+
+> Louis: if we don't want to rely on the built-in git GPG signing, we should add
+> the _signature_ of the above directly in the tag annotation right ? This looks
+> like the OPAM syntax, so we'll already have the way to include a signature
+> (turn to canonical form and add a signature field).
+
+> Louis: would there be a point in keeping the older signatures ?
+
+and is signed with the snapshot key.
 
 ## Work and changes involved
 
@@ -337,12 +351,24 @@ management.
 
 If we don't want to have this processed on the publicly visible http host
 serving the repository, we'll need a mechanism to fetch the repository, add
-stuff to it, and submit it back to the main repository server. There are three
+stuff to it, and submit it back to the main repository server. There are two
 roles:
 
-- Delegation to unverified maintainers (OPAM specific)
-- Snapshot signing (specified in TUF)
-- Timestamp signing (specified in TUF)
+- Delegation to unverified maintainers
+- Signing of git commits
+
+> Louis: where should the automatic signatures of delegations sit ? Are they
+> actually needed at all anymore ? They represented a link in the delegation
+> chain from the root keys to the author-signed packages in the TUF framework,
+> but by signing the commit the bot also signs the unverified author's keys and
+> their delegation files: it wouldn't add anything right ?
+
+> The idea was that this was used for verifying linearity, but it's now another
+> step, based on git, that should include it (no changed or deleted delegations
+> without a signature from a repository maintainer)
+
+> If we agree on this, this whole subsection should be replaced by the
+> explanation of the linearity check and the unikernel flow.
 
 Each depending on the results from the previous one. We'd probably be good with
 a single mechanism doing the three for now (and using the same key for the three
@@ -366,6 +392,11 @@ The testing process run on Travis should double-check the consistency of
 signatures to help repository maintainers out. It would be nice to have it
 report back on the pull-request tracker (there is plenty of information we would
 like to have there already).
+
+> same as above: replace following paragraph by "do the same linearity checks as
+> the signing bot" ? (actually, even the client could double-check those,
+> although that's probably not useful or a good idea, e.g. if we need to tweak
+> them on the server)
 
 Also, it will need a way to assume correct delegation of the tested package,
 while using the signed repository otherwise. We might want to implement the same
@@ -412,7 +443,7 @@ repository root /
       `--maintainer-id ...             - hashes of maint's verified delegations
 ```
 
-The signature of the snapshot is contained in the annotated `sign` tag.
+The signature of the snapshot is contained in the annotated `signed` tag.
 
 `/auth/root` contains the (new set of) root keys, the repository maintainers
 ("targets") keys, the `unverified` delegation key, and the snapshot keys (the
@@ -441,6 +472,15 @@ master branch to the `signed` tag, and verifies and registers the keys in
 `auth/root` -- including new root keys, and revoking keys that wouldn't appear
 anymore.
 
+> Louis: on first run, the signed tag can't be checked before we get to
+> `auth/root`, because we don't know the snapshot key yet. I think we should
+> actually read `auth/root` before checking the signature of the tag ? (And
+> only register the new keys if the tag is consistent too, i.e. suppose the new
+> keys, check the tag, and rollback and abort if anything is wrong).
+
+> The `auth/root` file should also have an iteration index to prevent rollbacks
+> anyway.
+
 Then we have a fully trusted image of the repository on disk. When later a
 package archive is needed, we download with the known size as upper limit --
 whether we download it from the OPAM mirror or from its upstream.
@@ -464,6 +504,12 @@ whether we download it from the OPAM mirror or from its upstream.
   an addition or a replacement for the delegation). In case of a verified
   delegation, this needs re-signing by repository maintainers, in case of an
   unverified one, whether and how to allow it is undecided.
+
+> Louis: here, a signature of the commit by repository maintainers could help
+> too, for just replacing an unsigned maintainer with another one, without
+> promoting him to verified. That sounds like a useful mechanism for bypassing
+> the bot's linearity checks, which we'll probably need here and there.
+
 
 > hannes says: what is crucial to know about a maintainer? maybe that their
 > email address is valid? if so, we could have a email verification system
@@ -493,8 +539,9 @@ We claim the security above:
 - Indefinite freeze attacks: the signing bot periodically signs tags, if
   a client does not receive updates for a longer period, it will notice.
 
-- Endless data attacks: we rely on the git protocol and this does not
-  defend against endless data.
+- Endless data attacks: we rely on the git protocol and this does not defend
+  against endless data. Downloading of package archive (of which the origin may
+  be any mirror), though, can be protected.
 
 - Slow retrieval attacks: same as above.
 
@@ -519,6 +566,54 @@ anymore and the signing bot will not sign.
 > replacement for a popular package.
 > hannes says: either packages with `provides` needs repo maintainer signatures,
 > or this feature should be avoided in opam at all.
+
+If the snapshot key is compromised, an attacker would be able to:
+
+- Add arbitrary (non already existing) packages, as above.
+
+- Replace or remove unverified authors, and consequently, packages without
+  verified authors.
+
+- Remove any packages (this could be prevented for verified packages by having
+  authors sign a bundle of their packages, and failing if any one is missing.
+  This would be much more heavy-weight to maintain, though, and doesn't seem
+  worth it).
+
+- Rollback or mix-and-match; mitigated by adding iteration indexes to every
+  signed files, so that we can refuse any rollback to a file older than what has
+  been seen already on the client-side.
+
+- Freeze, by forever re-signing the `signed` tag with an updated timestamp.
+
+Most importantly, he won't be able to tamper with existing packages with
+verified authors: repository maintainers are known from the root file, which is
+required, their `auth/delegates/maintainer-id` files are required and must be
+signed by their keys, and they list all verified delegations: if any is missing
+or invalid, the update is blocked. As seen above, this doesn't prevent deletion
+though.
+
+Since all widely used packages are expected to have verified authors quickly,
+this hudgely reduces the potential of an attack, even with a compromised
+snapshot key.
+
+The attacks above would also require either a MITM between the repository and
+the client, or a compromise of the opam repository: in the latter case, since
+the linearity check can be reproduced from anywhere (and possibly even from the
+opam clients):
+
+- any tamper could be detected very quickly, and measures taken.
+- a freeze would be detected as soon as a package maintainer checks that his
+  package is really online. That currently happens
+  [several times a day][opam-repo-pulse].
+
+The repository would then just have to be reset to before the attack, which git
+makes as easy as it can get, and the holders of the root keys would sign a new
+`/auth/root`, revoking the compromised snapshot key and introducing a new one.
+
+In the time before the signing bot can be put back online with the new snapshot
+key -- _i.e._ the breach has been found and fixed -- a maintainer could manually
+sign time-stamped tags before they expire (_e.g._ once a day) so as not to hold
+updates.
 
 ## Difference to TUF
 
@@ -549,13 +644,13 @@ GitHub already requires some ssh keys to secure the connection. Git enables
 signing of commits and tags using GPG. But we use the TUF proposal, primarily
 because it is a lightweight trust management which has been reviewed within the
 TUF setting, and we can easily build it with libraries available in OCaml. In this
-way we can easily deploy unikernels as signing bot.
+way we can easily deploy unikernels as signing bots.
 
 [tuf]: http://theupdateframework.com/
 [python-tuf]: http://www.python.org/dev/peps/pep-0458/
 [ruby-tuf]: https://corner.squareup.com/2013/12/securing-rubygems-with-tuf-part-1.html
 [haskell-tuf]: http://www.well-typed.com/blog/2015/04/improving-hackage-security/
-[haskell-git-tuf]: https://github.com/commercialhaskell/commercialhaskell/wiki/Git-backed-Hackage-index-signing-and-distribution
+[haskell-tuf-git]: https://github.com/commercialhaskell/commercialhaskell/wiki/Git-backed-Hackage-index-signing-and-distribution
 [haskell-tuf-e2e]: https://github.com/commercialhaskell/commercialhaskell/wiki/Package-signing-detailed-propsal
 [thandy]: http://google-opensource.blogspot.jp/2009/03/thandy-secure-update-for-tor.html
 [nocrypto]: http://opam.ocaml.org/packages/nocrypto/nocrypto.0.3.1/
@@ -563,3 +658,4 @@ way we can easily deploy unikernels as signing bot.
 [tuf-spec]: https://raw.githubusercontent.com/theupdateframework/tuf/develop/docs/tuf-spec.txt
 [tuf-spec-priorities]: https://github.com/theupdateframework/tuf/blob/e034be2687fa4eacc6c05ffff8a0d8a387eb3d20/docs/tuf-spec.txt#L632
 [opam-format]: https://opam.ocaml.org/doc/Manual.html#Generalfileformat
+[opam-repo-pulse]: https://github.com/ocaml/opam-repository/pulse
