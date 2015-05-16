@@ -269,16 +269,11 @@ similar way, after each update.
 ## Signing repository
 
 The repository is periodically signed with a snapshot key. In order to achieve
-this, a current snapshot is fetched, and checked for consistency: no arbitrary
-deletions of packages or maintainer keys (only done if a repository
-maintainer signed a delete-maintainer-XXX containing the maintainers public key,
-or an empty package delegation file).
-
-> Louis: a simpler way to handle this could be to have a repo maintainer sign
-> the commit (or a specific tag), telling the bot to bypass its normal
-> verifications after checking the signature. It's more generic... too much ?
->
-> Does the bot already trust repository maintainers, or is it orthogonal ?
+this, a current snapshot is fetched, and checked for consistency:
+ - the number of packages increased
+ - the number of maintainer keys increased
+ - delegations did not get deleted
+ - if something got deleted, this commit has been (annotated) tagged and signed by a repository maintainer
 
 If the fetched repository is consistent, the commits are pulled in, the tag
 `signed` is deleted, and a new annotated tag `signed` is created. The annotation
@@ -288,15 +283,12 @@ timestamp: "201505012342"
 commit: "ffddffddffdd"
 author: "signing bot"
 ```
+and is signed with the snapshot key.
 
-> Louis: if we don't want to rely on the built-in git GPG signing, we should add
-> the _signature_ of the above directly in the tag annotation right ? This looks
-> like the OPAM syntax, so we'll already have the way to include a signature
-> (turn to canonical form and add a signature field).
+This annotation uses, as everything else in this document, the OPAM syntax.
 
 > Louis: would there be a point in keeping the older signatures ?
-
-and is signed with the snapshot key.
+> hannes: I don't see any point.. if snapshot key is stolen, they can be forged anyways
 
 ## Work and changes involved
 
@@ -370,6 +362,8 @@ roles:
 > If we agree on this, this whole subsection should be replaced by the
 > explanation of the linearity check and the unikernel flow.
 
+> hannes: I agree. no need for unverified/automated signatures of delegations/new maintainer keys
+
 Each depending on the results from the previous one. We'd probably be good with
 a single mechanism doing the three for now (and using the same key for the three
 roles) ; but should make it so that it can easily be made separate if needed.
@@ -439,8 +433,7 @@ repository root /
       |--packages/
       |  |--pkgname                    - signed by repo maint. once verified
       |  `--pkgname2 ...
-      |--compilers/ ...
-      `--maintainer-id ...             - hashes of maint's verified delegations
+      `--compilers/ ...
 ```
 
 The signature of the snapshot is contained in the annotated `signed` tag.
@@ -456,6 +449,8 @@ of clients lagging behind.
 used as keyid for this package maintainer's key. When delegating, there should
 be a warning if it doesn't match the `maintainer` field of the package. Once the
 author is verified, this is signed by repository maintainers.
+
+> hannes: delegations can also very nicely life in `packages/pkgname/delegate` (which I prefer... have files where they belong, not scattered around). `auth` only needs to contain `root` and the maintainer keys (we can also have for single-package maintainers keys in `packages/pkgname/author`)
 
 `/auth/delegates/packages/pkgname` delegates ownership on versions of package
 `pkgname`. The file contains version constraints associated with keyids. It may
@@ -480,6 +475,8 @@ anymore.
 
 > The `auth/root` file should also have an iteration index to prevent rollbacks
 > anyway.
+
+> hannes: agrees with louis!
 
 Then we have a fully trusted image of the repository on disk. When later a
 package archive is needed, we download with the known size as upper limit --
@@ -510,6 +507,7 @@ whether we download it from the OPAM mirror or from its upstream.
 > promoting him to verified. That sounds like a useful mechanism for bypassing
 > the bot's linearity checks, which we'll probably need here and there.
 
+> hannes: `replacing an unsigned maintainer with another one without promoting him to verified` <- I disagree with this scenario and would not enable it.
 
 > hannes says: what is crucial to know about a maintainer? maybe that their
 > email address is valid? if so, we could have a email verification system
@@ -592,6 +590,8 @@ signed by their keys, and they list all verified delegations: if any is missing
 or invalid, the update is blocked. As seen above, this doesn't prevent deletion
 though.
 
+> hannes: i do not understand the last paragraph in the new setting..
+
 Since all widely used packages are expected to have verified authors quickly,
 this hudgely reduces the potential of an attack, even with a compromised
 snapshot key.
@@ -614,6 +614,12 @@ In the time before the signing bot can be put back online with the new snapshot
 key -- _i.e._ the breach has been found and fixed -- a maintainer could manually
 sign time-stamped tags before they expire (_e.g._ once a day) so as not to hold
 updates.
+
+> hannes: security of repo maintainer keys?
+> hannes: what is the trust we put into GitHub (should be marginal)
+> hannes: what is the trust in the link between GitHub and snapshot key?
+> hannes: detailed scenario to setup your own repository
+> hannes: detailed scenario of manually adjusting trust in repo maintainer / authors / ... and adjusting trust levels
 
 ## Difference to TUF
 
