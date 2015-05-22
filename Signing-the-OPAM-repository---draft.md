@@ -115,8 +115,8 @@ The root of trust is stored in a set of root keys. In the case of the official
 OPAM OCaml repository, the public keys are to be stored
 in the OPAM source, allowing it to validate the whole trust chain. The private
 keys will be held by the OPAM and repository maintainers, and stored securely
-offline, preferably on unplugged storage: they are only needed originally to
-sign the other keys. These keys are only used to sign the top-level keys.
+offline, preferably on unplugged storage: these keys are only used to sign the
+top-level keys.
 
 Using several keys and a quorum has some benefits:
 
@@ -136,11 +136,10 @@ The initial root keys could be distributed as such:
 
 For other repositories, there will be three options:
 - no signatures (backwards compatible ?), _e.g._ for local network repositories.
-  This will probably be the case for any non-http repository (git, rsync...).
   This should be allowed, but with proper warnings.
-- trust on first use: get the root keys on first access, show their fingerprint,
-  then fully trust them.
-- let the user manually supply the root keys
+- trust on first use: get the root keys on first access, let the user confirm
+  their fingerprints, then fully trust them.
+- let the user manually supply the root keys.
 
 ### Targets (repository maintainer) keys
 
@@ -156,10 +155,16 @@ These keys have a high security potential, and will be needed to:
   frequently
 - sign hotfixes -- that may be needed more often (such as adjusting version
   constraints)
+- sign removals -- to allow removal of packages (normally, once a package has
+  been added, it can't be changed or removed by another author, even if it had
+  not been manually validated)
 
 They will probably need to be on the repository maintainers work computers, but
-should be passphrase-protected. No quorum is required for delegations and
-hotfixes.
+should be passphrase-protected.
+
+> Louis: would a quorum be suitable for the actions that allow repository
+> maintainers to break the linearity condition ? We probably should get the
+> opinion of the repository maintainers on that.
 
 ### Delegated developer keys
 
@@ -168,50 +173,49 @@ low as possible when submitting or updating OPAM packages, we propose to make it
 almost transparent through the use of the `opam-publish` tool, that already
 gathers the metadata and fills pull-requests to the main repository's git.
 
-The developer key is automatically generated, stored unencrypted (optionally
-encrypted) on the developer's computer, and the public
-part included when needed in the pull request, together with the new package
-signature, and an authorship request. Authorship requests are automatically
-accepted on the repository in the absence of conflicts, leaving the package
-signed but with unverified authorship ; after a quarantine period or
-verifications, repository maintainers may sign the developer key and delegation
-themselves, securing authorship of this package and giving it a higher level of
-trust; further changes in the delegation of trust for this package will require
-their manual intervention.
+The developer key is automatically generated, stored optionally encrypted on the
+developer's computer, and the public part included when needed in the pull
+request, together with a file claiming ownership of the new package, and the
+signature of the package. This claim will be valid as long as no former
+conflicting claim exists on the repository, and until overriden or revoked by a
+repository maintainer, with due credentials. This condition will be validated by
+checking the git history of the repository.
 
-### "Unverified" key
+This leaves the package signed end-to-end, but with unverified authorship. After
+a quarantine period and/or verifications, the repository maintainers may sign
+the developer key and ownership themselves, securing authorship of this package
+and giving it a higher level of trust; further changes in the delegation of
+trust for this package will require their manual intervention.
 
-This is held by a bot that is responsible for automatically accepting
-delegations for new (or not yet delegated) packages. This provides a lower, yet
-reasonable security level for newer or less mainstream packages, but makes
-it much quicker and easier to accept the new stuff (the repository maintainers
-will just have to merge the pull-request, and can later, after verification, do
-a batch of delegation signing). This unverified key also signs public keys of
-new maintainers.
+> Louis: should the claim (a.k.a. delegation) be signed by the author ? It would
+> be nice if the author could further sign a different delegation, adding
+> co-authors, changing key or transferring ownership. Acting deletion of the
+> package could then be done by changing for a delegation to nobody. This would
+> be similar to the way the root keys are updated.
+
+> This would reduce the need for intervention of the repo maintainers when the
+> authors are cooperative, and avoid the need to promote the package to
+> "verified authorship" to act a delegation change.
 
 ### Snapshot/Timestamp key
 
-It is also important to guarantee the consistency of metadata, to avoid _e.g._
-mix-and-match attacks, or keeping a key revocation from the knowledge of a
-client. After each update, before being published on the HTTP server, the sizes
-and hashes of all TUF metadata files are gathered in a `snapshot` file, that is
-then signed by the `snapshot` key. This also allows the client to download only
-new or changed TUF files.
+To automatically guarantee consistency of snapshots, we use a snapshot key, held
+by a specific bot running on the repository servers.
 
-This doesn't include hashes of final, package files: those are in the target
-files which sign for them.
+It is indeed important to guarantee the consistency of metadata, to avoid _e.g._
+mix-and-match and freeze attacks, or keeping a key revocation from the knowledge
+of a client. While TUF achieves this using automatically signed snapshots and
+timestamp files, we use a git repository, so signing a full snapshot is as easy
+as signing a git commit: this will be done by adding an annotated tag, in OPAM
+format, containing a timestamp and signature.
 
-TUF also includes a Timestamp key that may be used directly on the hosting
-server to re-sign frequently with a timestamp: this prevents (or at least
-detects) freeze attacks, where a MITM keeps providing an old mirror of the
-repository. This isn't as critical in our case, so signing a timestamp in the
-same process and setting a maximum delay between two runs should be enough.
+The tag should be re-signed frequently (every hour) with a new timestamp, so
+that clients know not to expect tags older than a threshold (one day) --
+this allows detection of freeze attacks.
 
-This could be integrated into opam-admin, or possibly also into a separate
-unikernel holding the `snapshot` key. To keep things simple, we could have a
-single unikernel with a single key for the `unverified` delegations and
-`snapshots`. We'll keep the roles separate for flexibility, but may give them
-the same keyid if they have equivalent levels of security.
+The bot will also be responsible for verifying the validity of commits between
+two updates, so that no unverified delegations have been removed or replaced
+(without proper signature), for example.
 
 ### Initial bootstrap
 
