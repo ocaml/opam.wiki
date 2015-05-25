@@ -151,6 +151,7 @@ they can sign developer keys and _delegations_ of specific packages to those,
 after their holders have verified the developer's identities.
 
 These keys have a high security potential, and will be needed to:
+- sign developer keys
 - sign delegations -- that may be done in batch every now and then, so not too
   frequently
 - sign hotfixes -- that may be needed more often (such as adjusting version
@@ -165,6 +166,11 @@ should be passphrase-protected.
 > Louis: would a quorum be suitable for the actions that allow repository
 > maintainers to break the linearity condition ? We probably should get the
 > opinion of the repository maintainers on that.
+
+> hannes: I think having a quorum would be very beneficial here, esp for
+> hotfixes (for code review anyways) and removals (or reassigning delegations).
+> the snapshot bot and opam client will have to deal with "things not having
+> quorum yet" (and discard those changes). RM can just sign the annotated tag. 
 
 ### Delegated developer keys
 
@@ -197,6 +203,9 @@ trust for this package will require their manual intervention.
 > authors are cooperative, and avoid the need to promote the package to
 > "verified authorship" to act a delegation change.
 
+> hannes: yes, and this is another incentive to have the delegation within
+> `packages/foo/delegation` instead of `auth/delegates/packages`
+
 ### Snapshot/Timestamp key
 
 To automatically guarantee consistency of snapshots, we use a snapshot key, held
@@ -216,6 +225,9 @@ this allows detection of freeze attacks.
 The bot will also be responsible for verifying the validity of commits between
 two updates, so that no unverified delegations have been removed or replaced
 (without proper signature), for example.
+
+> hannes: in the (now) current setting, the snapshot bot only timestamps (and
+> thus helps to prevent freeze attacks)?
 
 ### Initial bootstrap
 
@@ -270,16 +282,58 @@ Similarly to what happens currently, a bot downloads the compiler pull requests
 and transforms them into signed PR updates; thus trunk could be signed in a
 similar way, after each update.
 
-## Signing repository
+## Linearity conditions
 
-The repository is periodically signed with a snapshot key. In order to achieve
-this, a current snapshot is fetched, and checked for consistency:
+These are checked by the signing bot, as well as the client software itself. Each
+commit can be checked individually (together with its annotated tags, which
+might contain required signatures). The global invariants are:
  - the number of packages increased
  - the number of maintainer keys increased
  - delegations did not get deleted
  - if something got deleted, this commit has been (annotated) tagged and signed by a repository maintainer
 
-If the fetched repository is consistent, the commits are pulled in, the tag
+Each commit is either an addition of a package (including a new release):
+- if a delegation for this package exists, the new release must be signed with
+  the delegated key
+- no delegation: all good
+
+or a modification of an existing one
+- if delegated, check signature
+
+or a removal of a package
+- check annotated tag for RM signatures
+
+or an addition of a delegation
+- must be signed
+
+or a deletion/modification of a delegation
+- commit must be annotated and signed
+
+or an addition of a developer key
+- check signature done by RM (if there is a signature)
+
+or a deletion/modification of a developer key
+- must be signed by RM
+
+or modification of root keys
+- counter increased, at least one valid signature
+
+## Developer keys
+
+What are the interesting properties of such a key?
+- access to the given GitHub account
+- reads mail at the given address
+
+Those properties can be checked automatically (see keybase.io).
+In additioan, a web of trust of keys is established by key signing parties,
+mainly done by RM.
+
+
+## Signing repository
+
+The repository is periodically signed with a snapshot key. In order to achieve
+this, a current snapshot is fetched.
+If it is consistent, the commits are pulled in, the tag
 `signed` is deleted, and a new annotated tag `signed` is created. The annotation
 contains:
 ```
@@ -341,32 +395,15 @@ management.
 - generate archives for faster downloading of the full repo (like the old
   `index.tar.gz`) ?
 - generate signed snapshots (same as the snapshot bot, for testing)
-- sign unverified delegations (same as the delegation bot, for testing)
 
 ### Signing bots
 
-If we don't want to have this processed on the publicly visible http host
+If we don't want to have this processed on the publicly visible host
 serving the repository, we'll need a mechanism to fetch the repository, add
 stuff to it, and submit it back to the main repository server. There are two
 roles:
 
-- Delegation to unverified maintainers
 - Signing of git commits
-
-> Louis: where should the automatic signatures of delegations sit ? Are they
-> actually needed at all anymore ? They represented a link in the delegation
-> chain from the root keys to the author-signed packages in the TUF framework,
-> but by signing the commit the bot also signs the unverified author's keys and
-> their delegation files: it wouldn't add anything right ?
-
-> The idea was that this was used for verifying linearity, but it's now another
-> step, based on git, that should include it (no changed or deleted delegations
-> without a signature from a repository maintainer)
-
-> If we agree on this, this whole subsection should be replaced by the
-> explanation of the linearity check and the unikernel flow.
-
-> hannes: I agree. no need for unverified/automated signatures of delegations/new maintainer keys
 
 Each depending on the results from the previous one. We'd probably be good with
 a single mechanism doing the three for now (and using the same key for the three
@@ -378,9 +415,6 @@ We could imagine running this process regularly:
 - [unikernel] fetch changes from the repository's git (GitHub)
 - [unikernel] check for consistency
 - [unikernel] rebase the previous automatic delegations on top
-- [unikernel] check delegations; sign the ones that are not yet signed and don't
-  conflict with the `unverified` key; commit (amend) (**TODO**: if we do it this
-  way, how can we revoke or change unverified delegations ?)
 - [unikernel] generate and sign the `signed` tag
 - [unikernel] push back to a release branch
 
@@ -391,16 +425,8 @@ signatures to help repository maintainers out. It would be nice to have it
 report back on the pull-request tracker (there is plenty of information we would
 like to have there already).
 
-> same as above: replace following paragraph by "do the same linearity checks as
-> the signing bot" ? (actually, even the client could double-check those,
-> although that's probably not useful or a good idea, e.g. if we need to tweak
-> them on the server)
-
 Also, it will need a way to assume correct delegation of the tested package,
-while using the signed repository otherwise. We might want to implement the same
-behaviour in here and for git-hosted repositories (which would have no
-unverified delegations, no snapshot, no timestamp, so we would have to assume
-those.)
+while using the signed repository otherwise. It should do the same linearity checks as the signing bots.
 
 ## Some more detailed scenarios
 
@@ -443,11 +469,12 @@ repository root /
 The signature of the snapshot is contained in the annotated `signed` tag.
 
 `/auth/root` contains the (new set of) root keys, the repository maintainers
-("targets") keys, the `unverified` delegation key, and the snapshot keys (the
+("targets") keys, and the snapshot keys (the
 last two being possibly the same). It's signed by the root
 keys. Keys (including root keys) are revoked simply by removing them from the
 set. The file should _still_ be signed by revoked keys, though, to allow update
-of clients lagging behind.
+of clients lagging behind. In `auth/root`, a monotonic increasing counter is present
+which is incremented on each change of the key data.
 
 `/auth/keys/author1-email` contains the public key for author1; the email is
 used as keyid for this package maintainer's key. When delegating, there should
@@ -477,14 +504,12 @@ anymore.
 > only register the new keys if the tag is consistent too, i.e. suppose the new
 > keys, check the tag, and rollback and abort if anything is wrong).
 
-> The `auth/root` file should also have an iteration index to prevent rollbacks
-> anyway.
-
-> hannes: agrees with louis!
-
 Then we have a fully trusted image of the repository on disk. When later a
 package archive is needed, we download with the known size as upper limit --
 whether we download it from the OPAM mirror or from its upstream.
+
+On subsequent runs of opam, the same linearity checks are done as by the
+signing bot.
 
 ### `opam-publish` scenario
 
@@ -499,12 +524,11 @@ whether we download it from the OPAM mirror or from its upstream.
 * If the key is known, and delegation for this package matches, all is good
 * Otherwise, if there is no existing delegation, add an unsigned
   `/auth/delegates/package-name` with the developer's keyid as maintainer.
-* If there is an existing delegation (signed or not), this will require manual
+* If there is an existing delegation, this will require manual
   intervention from the repository managers, and the pull-request message should
   be explicit about it (also the user needs to specify if the PR should contain
-  an addition or a replacement for the delegation). In case of a verified
-  delegation, this needs re-signing by repository maintainers, in case of an
-  unverified one, whether and how to allow it is undecided.
+  an addition or a replacement for the delegation). In case of a
+  delegation, this needs re-signing by repository maintainers.
 
 > Louis: here, a signature of the commit by repository maintainers could help
 > too, for just replacing an unsigned maintainer with another one, without
@@ -532,8 +556,7 @@ whether we download it from the OPAM mirror or from its upstream.
 We claim the security above:
 
 - Arbitrary package: if an existing package is not signed, it is not
-  installed. Anybody can submit new unclaimed packages until the signing
-  bot sees a package for the first time.
+  installed. Anybody can submit new unclaimed packages.
 
 - Rollback attacks: if the signing bot detects deletions of packages, it
   refuses to sign.
@@ -557,6 +580,8 @@ We claim the security above:
 
 - Wrong author attack: if the maintainer is not in the delegation, reject.
 
+### GitHub repository
+
 Is the link between GitHub (opam-repository) and the signing bot special?
 If there is a MITM on this link, they can add arbitrary new packages, but
 due to missing signatures only custom universes. No existing package can
@@ -568,6 +593,8 @@ anymore and the signing bot will not sign.
 > replacement for a popular package.
 > hannes says: either packages with `provides` needs repo maintainer signatures,
 > or this feature should be avoided in opam at all.
+
+### Snapshot key
 
 If the snapshot key is compromised, an attacker would be able to:
 
@@ -619,11 +646,22 @@ key -- _i.e._ the breach has been found and fixed -- a maintainer could manually
 sign time-stamped tags before they expire (_e.g._ once a day) so as not to hold
 updates.
 
-> hannes: security of repo maintainer keys?
-> hannes: what is the trust we put into GitHub (should be marginal)
-> hannes: what is the trust in the link between GitHub and snapshot key?
-> hannes: detailed scenario to setup your own repository
-> hannes: detailed scenario of manually adjusting trust in repo maintainer / authors / ... and adjusting trust levels
+### RM keys
+
+Repository maintainers are powerful, they can modify existing opam files and
+sign them (as hotfix), introduce new delegations for packages, etc.).
+
+If a RM key is compromised, the attacker could introduce new packages (or
+releases thereof, or delegate existing packages to someone else (the attacker
+herself)), and introduce new constraints to those new packages (which could
+be compromised).
+
+Since a RM is so powerful (as in the current setup), each such change should
+require a quorum of at least 2. This also means that a second RM must review
+changes introduced by a RM.
+
+### TODO: setup your own trust
+### TODO: setup your own repository
 
 ## Difference to TUF
 
