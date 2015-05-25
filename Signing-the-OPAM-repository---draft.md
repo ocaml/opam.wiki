@@ -141,17 +141,17 @@ For other repositories, there will be three options:
   their fingerprints, then fully trust them.
 - let the user manually supply the root keys.
 
-### Targets (repository maintainer) keys
+### Repository maintainer keys (targets)
 
 These keys are held by the repository maintainers, and directly signed by the
 root keys. They can be used to directly sign packages (`signature` files),
 because repository maintainers may often have to fix dependencies or metadata
 issues without needing to wait for the package maintainer ; but most importantly
-they can sign developer keys and _delegations_ of specific packages to those,
-after their holders have verified the developer's identities.
+they can sign developer keys and _delegations_ of specific packages to those
+(after the repository maintainer has verified the developer's identity).
 
 These keys have a high security potential, and will be needed to:
-- sign developer keys
+- manage developer keys -- add, revoke, modify
 - sign delegations -- that may be done in batch every now and then, so not too
   frequently
 - sign hotfixes -- that may be needed more often (such as adjusting version
@@ -170,7 +170,7 @@ should be passphrase-protected.
 > hannes: I think having a quorum would be very beneficial here, esp for
 > hotfixes (for code review anyways) and removals (or reassigning delegations).
 > the snapshot bot and opam client will have to deal with "things not having
-> quorum yet" (and discard those changes). RM can just sign the annotated tag. 
+> quorum yet" (and discard those changes). RM can just sign the annotated tag.
 
 ### Delegated developer keys
 
@@ -179,19 +179,21 @@ low as possible when submitting or updating OPAM packages, we propose to make it
 almost transparent through the use of the `opam-publish` tool, that already
 gathers the metadata and fills pull-requests to the main repository's git.
 
-The developer key is automatically generated, stored optionally encrypted on the
+The developer key is automatically generated, stored encrypted on the
 developer's computer, and the public part included when needed in the pull
-request, together with a file claiming ownership of the new package, and the
+request, together with a delegation file, which claims ownership of the new package, and the
 signature of the package. This claim will be valid as long as no former
 conflicting claim exists on the repository, and until overriden or revoked by a
 repository maintainer, with due credentials. This condition will be validated by
 checking the git history of the repository.
 
-This leaves the package signed end-to-end, but with unverified authorship. After
-a quarantine period and/or verifications, the repository maintainers may sign
-the developer key and ownership themselves, securing authorship of this package
-and giving it a higher level of trust; further changes in the delegation of
-trust for this package will require their manual intervention.
+This leaves the package signed end-to-end, but with unverified authorship,
+because anybody can open a pull request for a new package, and request
+delegation for it. After a quarantine period and/or verifications, any
+repository maintainer may sign the developer key and delegation, securing
+authorship of this package and giving it a higher level of trust; further
+changes in the delegation of trust for this package will require a signature
+of a repository manager key.
 
 > Louis: should the claim (a.k.a. delegation) be signed by the author ? It would
 > be nice if the author could further sign a different delegation, adding
@@ -282,45 +284,34 @@ Similarly to what happens currently, a bot downloads the compiler pull requests
 and transforms them into signed PR updates; thus trunk could be signed in a
 similar way, after each update.
 
+Another file, `delegation`, lives in `packages/PKGNAME/delegation` and contains
+the keyids which are authoritative to modify this package. An initial delegation
+is submitted in the same PR as the package itself.
+
 ## Linearity conditions
 
 These are checked by the signing bot, as well as the client software itself. Each
 commit can be checked individually (together with its annotated tags, which
-might contain required signatures). The global invariants are:
- - the number of packages increased
- - the number of maintainer keys increased
- - delegations did not get deleted
- - if something got deleted, this commit has been (annotated) tagged and signed by a repository maintainer
+contain required signatures). The invariants are:
+ - new package release is signed (signature file) with the delegated key
+ - entire new package is signed by a valid key (signature, developer key, delegation)
+ - package modification is signed with the delegated key (signature)
+ - package removal commit is signed (annotated tag) by RM
 
-Each commit is either an addition of a package (including a new release):
-- if a delegation for this package exists, the new release must be signed with
-  the delegated key
-- no delegation: all good
+ - new delegation signed (delegation file) by developer key or RM
+ - modify delegation signed (delegation file) by developer key or RM
 
-or a modification of an existing one
-- if delegated, check signature
+ - new developer key is signed by itself, optional RM
+ - remove/revoke developer key is signed (annotated tag) by RM
 
-or a removal of a package
-- check annotated tag for RM signatures
+ - new, modify, revoke RM, new, modify, revoke snapshot: modification of root, signed by quorum of root keys
 
-or an addition of a delegation
-- must be signed
-
-or a deletion/modification of a delegation
-- commit must be annotated and signed
-
-or an addition of a developer key
-- check signature done by RM (if there is a signature)
-
-or a deletion/modification of a developer key
-- must be signed by RM
-
-or modification of root keys
-- counter increased, at least one valid signature
+Those conditions can be checked on a per-commit basis, while some commits
+might be withhold for additional (quorum) signing of other RMs.
 
 ## Developer keys
 
-What are the interesting properties of such a key?
+What are the interesting properties of such a key (see how [pypi does it](https://pypi.python.org/pypi?:action=register_form))?
 - access to the given GitHub account
 - reads mail at the given address
 
@@ -328,6 +319,9 @@ Those properties can be checked automatically (see keybase.io).
 In additioan, a web of trust of keys is established by key signing parties,
 mainly done by RM.
 
+If a developer key get compromised, modifications to old releases, or new
+releases can be submitted. If a developer gets compromised, an attacker can
+include arbitrary code into the package itself.
 
 ## Signing repository
 
@@ -365,17 +359,17 @@ management of updated keys in `~/.opam/repo/name`.
 Handle the new formats for checksums and non-repackaged archives.
 
 Allow a per-repository security threshold (_e.g._ allow all, allow only signed
-packages, allow only packages signed by any verified key, allow only packages
+packages, allow only packages signed by a verified key, allow only packages
 signed by their verified maintainer). It should be easy but explicit to add a
-local network, unsigned repository. Backends other than HTTP won't be signed
-anyway (git, local, rsync...).
+local network, unsigned repository. Backends other than git won't be signed
+anyway (local, rsync...).
 
 ### opam-publish
 
 Generate keys, handle locally stored keys, generate `signature` files, handle
-signing, submit signatures, check ownership, request new ownership, request
-ownership change (which requires repository maintainer intervention), delete
-maintainer, delete package.
+signing, submit signatures, check delegation, request new delegation, request
+delegation change (might require repository maintainer intervention if an RM
+signed the delegation), delete maintainer, delete package.
 
 Manage local keys.
 
@@ -390,31 +384,27 @@ management.
 - allow all useful operations for repository maintainers:
   * manage their keys
   * sign changed packages directly
-  * sign delegations to validated author keys (and their digest)
+  * sign delegations to author keys
+  * remove packages and maintainers
   * validate signatures, print reports
-- generate archives for faster downloading of the full repo (like the old
-  `index.tar.gz`) ?
 - generate signed snapshots (same as the snapshot bot, for testing)
 
 ### Signing bots
 
 If we don't want to have this processed on the publicly visible host
 serving the repository, we'll need a mechanism to fetch the repository, add
-stuff to it, and submit it back to the main repository server. There are two
-roles:
+stuff to it, and submit it back to the main repository server.
 
-- Signing of git commits
-
-Each depending on the results from the previous one. We'd probably be good with
-a single mechanism doing the three for now (and using the same key for the three
-roles) ; but should make it so that it can easily be made separate if needed.
+This will be achieved by git. The signing bot checks the linearity conditions
+and annotates the `signed` tag with its signature. This signature includes a
+timestamp, and thus helps to detect freeze attacks (if updates are withhold
+from a client).
 
 Doing this through mirage unikernels would be cool, and provide good isolation.
 We could imagine running this process regularly:
 
 - [unikernel] fetch changes from the repository's git (GitHub)
-- [unikernel] check for consistency
-- [unikernel] rebase the previous automatic delegations on top
+- [unikernel] check for consistency (linearity)
 - [unikernel] generate and sign the `signed` tag
 - [unikernel] push back to a release branch
 
@@ -425,20 +415,21 @@ signatures to help repository maintainers out. It would be nice to have it
 report back on the pull-request tracker (there is plenty of information we would
 like to have there already).
 
-Also, it will need a way to assume correct delegation of the tested package,
-while using the signed repository otherwise. It should do the same linearity checks as the signing bots.
+It should do the same linearity checks as the signing bots.
 
 ## Some more detailed scenarios
 
 ### File layout
 
 * `signature` files are added within individual package version directories
+* `delegation` files are added within individual package directories
 * a new `/auth` root directory is added, containing all other tuf information
 
 ```
 repository root /
 |--packages/
 |  |--pkgname/
+|  |  |--delegation                    - signed by author, repo maintainer
 |  |  |--pkgname.version1
 |  |  |  |--opam
 |  |  |  |--descr
@@ -457,13 +448,8 @@ repository root /
 `--auth/
    |--root
    |--keys/
-   |  |--author1-email                 - signed by repo maint. once verified
-   |  `--author2-email ...
-   `--delegates/
-      |--packages/
-      |  |--pkgname                    - signed by repo maint. once verified
-      |  `--pkgname2 ...
-      `--compilers/ ...
+      |--author1-email                 - signed by repo maint. once verified
+      `--author2-email ...
 ```
 
 The signature of the snapshot is contained in the annotated `signed` tag.
@@ -481,13 +467,11 @@ used as keyid for this package maintainer's key. When delegating, there should
 be a warning if it doesn't match the `maintainer` field of the package. Once the
 author is verified, this is signed by repository maintainers.
 
-> hannes: delegations can also very nicely life in `packages/pkgname/delegate` (which I prefer... have files where they belong, not scattered around). `auth` only needs to contain `root` and the maintainer keys (we can also have for single-package maintainers keys in `packages/pkgname/author`)
-
-`/auth/delegates/packages/pkgname` delegates ownership on versions of package
+`/packages/pkgname/delegation` delegates ownership on versions of package
 `pkgname`. The file contains version constraints associated with keyids. It may
 be signed directly by repository maintainers (which is only valid if the key
-itself is also signed), or, by default, will be unsigned on the public git, and
-automatically signed on the http server by the `unverified` key.
+itself is also signed), or, by default, will be signed by the author submitting
+the initial package.
 
 ### `opam init` and `update` scenario
 
@@ -514,7 +498,7 @@ signing bot.
 ### `opam-publish` scenario
 
 * The first time a developer runs `opam-publish submit`, a developer key is
-  generated, and stored locally, unencrypted. This avoids most overhead for
+  generated, and stored locally. This avoids most overhead for
   package maintainers, and the repository maintainers can easily revoke the key
   if compromised.
 * Upon `opam-publish submit`, the package is signed using the key, and the
@@ -522,8 +506,8 @@ signing bot.
 * If the key is not already registered, it is added to
   `/auth/delegates/keys` within the pull-request, unsigned.
 * If the key is known, and delegation for this package matches, all is good
-* Otherwise, if there is no existing delegation, add an unsigned
-  `/auth/delegates/package-name` with the developer's keyid as maintainer.
+* Otherwise, if there is no existing delegation, add a signed (with developer's key)
+  `/packages/package-name/delegation` with the developer's keyid as maintainer.
 * If there is an existing delegation, this will require manual
   intervention from the repository managers, and the pull-request message should
   be explicit about it (also the user needs to specify if the PR should contain
@@ -535,18 +519,16 @@ signing bot.
 > promoting him to verified. That sounds like a useful mechanism for bypassing
 > the bot's linearity checks, which we'll probably need here and there.
 
-> hannes: `replacing an unsigned maintainer with another one without promoting him to verified` <- I disagree with this scenario and would not enable it.
+> hannes: delegation is always signed, thus no problem here. package removal
+> needs RM interaction (sign of the annotated tag)
 
-> hannes says: what is crucial to know about a maintainer? maybe that their
-> email address is valid? if so, we could have a email verification system
-> bot that sends an email to the given address, and expects the maintainer
-> to interact with a website... thus the correlation between maintainer email
-> and public key can be proven ([pypi does sth like that](https://pypi.python.org/pypi?:action=register_form))
-
-> > Louis: hm, that could be a nice idea: the signing bot should provide a
-> listing of new automatic delegations, that could be then processed this way,
+> > Louis: the signing bot should provide a
+> listing of new delegations, that could be then processed this way,
 > and made available to repository maintainers when they're ready to check and
 > sign for package maintainers.
+
+> hannes: can be done by the client on the RM side easily, same with
+> tags which need more signatures, etc
 
 > Since we already have GitHub accounts, maybe we could also automate some
 > checks on that.
@@ -594,34 +576,19 @@ anymore and the signing bot will not sign.
 > hannes says: either packages with `provides` needs repo maintainer signatures,
 > or this feature should be avoided in opam at all.
 
+Certainly, the access can be frozen, thus the signing bot does not receive
+updates, but continues to sign the old repository version.
+
 ### Snapshot key
 
 If the snapshot key is compromised, an attacker would be able to:
 
 - Add arbitrary (non already existing) packages, as above.
 
-- Replace or remove unverified authors, and consequently, packages without
-  verified authors.
-
-- Remove any packages (this could be prevented for verified packages by having
-  authors sign a bundle of their packages, and failing if any one is missing.
-  This would be much more heavy-weight to maintain, though, and doesn't seem
-  worth it).
-
-- Rollback or mix-and-match; mitigated by adding iteration indexes to every
-  signed files, so that we can refuse any rollback to a file older than what has
-  been seen already on the client-side.
-
 - Freeze, by forever re-signing the `signed` tag with an updated timestamp.
 
-Most importantly, he won't be able to tamper with existing packages with
-verified authors: repository maintainers are known from the root file, which is
-required, their `auth/delegates/maintainer-id` files are required and must be
-signed by their keys, and they list all verified delegations: if any is missing
-or invalid, the update is blocked. As seen above, this doesn't prevent deletion
-though.
-
-> hannes: i do not understand the last paragraph in the new setting..
+Most importantly, the attacker won't be able to tamper with existing packages with
+verified authors.
 
 Since all widely used packages are expected to have verified authors quickly,
 this hudgely reduces the potential of an attack, even with a compromised
@@ -657,11 +624,8 @@ herself)), and introduce new constraints to those new packages (which could
 be compromised).
 
 Since a RM is so powerful (as in the current setup), each such change should
-require a quorum of at least 2. This also means that a second RM must review
+require a quorum of two. This also means that a second RM must review
 changes introduced by a RM.
-
-### TODO: setup your own trust
-### TODO: setup your own repository
 
 ## Difference to TUF
 
@@ -688,7 +652,7 @@ verify).
 
 ### There are too many keys around, why?
 
-GitHub already requires some ssh keys to secure the connection. Git enables
+GitHub already requires ssh keys to secure the connection. Git enables
 signing of commits and tags using GPG. But we use the TUF proposal, primarily
 because it is a lightweight trust management which has been reviewed within the
 TUF setting, and we can easily build it with libraries available in OCaml. In this
