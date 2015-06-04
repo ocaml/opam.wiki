@@ -105,16 +105,16 @@ to not realize there is anything wrong.
 ## Trust
 
 A difficult problem in a cryptosystem is key distribution. In TUF and
-this proposal, a set of root keys are distributed with OPAM. A
+this proposal, a set of root keys are distributed with opam. A
 threshold of these root keys needs to sign (transitively) all keys
 which are used to verify opam repository and its packages.
 
 ### Root keys
 
 The root of trust is stored in a set of root keys. In the case of the official
-OPAM OCaml repository, the public keys are to be stored in the OPAM source,
+opam OCaml repository, the public keys are to be stored in the opam source,
 allowing it to validate the whole trust chain. The private keys will be held by
-the OPAM and repository maintainers, and stored password-encrypted, securely
+the opam and repository maintainers, and stored password-encrypted, securely
 offline, preferably on unplugged storage.
 
 They are used to sign all the top-level keys, using a quorum. The quorum has
@@ -123,12 +123,12 @@ several benefits:
 - the compromise of a number of root keys less than the quorum is harmless
 - it allows to safely revoke and replace a key, even if it was lost
 
-The added cost is more maintainance burden, but this remains small since these
+The added cost is more maintenance burden, but this remains small since these
 keys are not often used (only when keys are going to expire, were compromised or
 in the event new top-level keys need to be added).
 
 The initial root keys could be distributed as such:
-- Louis Gesbert, OPAM maintainer, OCamlPro
+- Louis Gesbert, opam maintainer, OCamlPro
 - Anil Madhavapeddy, main repository maintainer, OCaml Labs
 - Thomas Gazagnaire, main repository maintainer, OCaml Labs
 - Grégoire Henry, OCamlPro safekeeper
@@ -222,13 +222,13 @@ It is allowed to sign for packages without delegation.
 
 ### Trust chain and revocation
 
-In order to build the trust chain, the OPAM client downloads a `keys/root` key
+In order to build the trust chain, the opam client downloads a `keys/root` key
 file initially and before every update operation. This file is signed by the
 root keys, and can be verified by the client using its built-in keys (or one of
-the ways mentionned above for unofficial repositories). It must be signed by a
+the ways mentioned above for unofficial repositories). It must be signed by a
 quorum of known root keys, and contains the comprehensive set of root, RM,
-snapshot and initial bootstrap keys: any missing keys are implicitely revoked.
-The new set of root keys is stored by the OPAM client and used instead of the
+snapshot and initial bootstrap keys: any missing keys are implicitly revoked.
+The new set of root keys is stored by the opam client and used instead of the
 built-in ones on subsequent runs.
 
 Developer keys are stored in files `keys/dev/<id>`, self-signed, possibly RM
@@ -241,10 +241,10 @@ below).
 
 ### Signed files and tags
 
-The files follow the OPAM syntax: a list of _fields_ `fieldname:` followed by
-contents. The format is detailed in [OPAM's documentation][opam-format].
+The files follow the opam syntax: a list of _fields_ `fieldname:` followed by
+contents. The format is detailed in [opam's documentation][opam-format].
 
-The signature of files in OPAM is done on the canonical textual representation,
+The signature of files in opam is done on the canonical textual representation,
 following these rules:
 - any existing `signature:` field is removed
 - one field per line, ending with a newline
@@ -354,6 +354,8 @@ The file is signed:
 
 In all cases, the delegation signing key must also sign for all delegate keys.
 
+> hannes: I do not understand the last sentence.
+
 `compilers/patch.delegate` files follow a similar format (we are considering
 changing the hierarchy of compilers to match that of packages, to make things
 simpler).
@@ -366,12 +368,12 @@ mistake or malice.
 #### Package signature files
 
 These guarantee the integrity of a package: this includes metadata and the
-package archive itself (which may, or may not, be mirrored on the the OPAM
+package archive itself (which may, or may not, be mirrored on the the opam
 repository server).
 
 The file, besides the package name and version, has a field `package-files:`
 containing a list of files below `packages/<pkgname>/<pkgname>.<version>`
-together with their filesizes in bytes and one or more hashes, prefixed by their
+together with their file sizes in bytes and one or more hashes, prefixed by their
 kind, and a field `archive:` containing the same details for the upstream
 archive. For example:
 
@@ -394,7 +396,7 @@ This file is signed either:
 
 The latter is needed to hot-fix packages on the repository: repository
 maintainers often need to do so. A quorum is still required, to prevent a single
-RM key compromise from allowing arbitrary changes to evert package. The quorum
+RM key compromise from allowing arbitrary changes to every package. The quorum
 is not initially required to sign a delegation, but is, consistently, required
 for any change to an existing, signed delegation.
 
@@ -405,7 +407,7 @@ hashes of upstream patches used by this compiler.
 
 If the delegation or signature can't be validated, the package or compiler is
 ignored. If any file doesn't correspond to its size or hashes, it is ignored as
-well. Any file not mentionned in the signature file is ignored.
+well. Any file not mentioned in the signature file is ignored.
 
 ## Snapshots and linearity
 
@@ -491,11 +493,11 @@ also not be expired at the date of the commit where they sign.
 
 ### General
 
-Write modules for key handling ; signing and verification of OPAM files.
+Write modules for key handling ; signing and verification of opam files.
 
 Write the git synchronisation module with linearity checks.
 
-### OPAM
+### opam
 
 Rewrite the default HTTP repository synchronisation module to use git fetch,
 verify, and git pull. This should be fully transparent, except:
@@ -579,7 +581,7 @@ according to the new keyset. If all goes well, the new set of root, RM and
 snapshot keys is registered.
 
 Then all files' signatures are checked following the trust chains, and copied to
-the internal repository mirror OPAM will be using (`~/.opam/repo/<name>`). When
+the internal repository mirror opam will be using (`~/.opam/repo/<name>`). When
 a package archive is needed, the download is done either from the repository, if
 the file is mirrored, or from its upstream, in both cases with known file size
 and upper limit: the download is stopped if going above the expected size, and
@@ -713,7 +715,7 @@ malicious commit.
 - TUF provides a mechanism for delegation, but it's both heavier and not
   expressive enough for what we wanted -- delegate to packages directly.
 - We split in lots more files, and per-package ones, to fit with and nicely
-  extend the git-based workflow that made the success of OPAM. The original TUF
+  extend the git-based workflow that made the success of opam. The original TUF
   would have big json files signing for a lot of files, and likely to conflict.
   Both packagers and repository maintainers should be able to safely work
   concurrently without issue. Signing bundles in TUF gives the additional
