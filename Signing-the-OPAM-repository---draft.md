@@ -172,8 +172,9 @@ This provides consistent, up-to-date snapshots of the repository, and protects
 against a whole different class of attacks than end-to-end signing (_e.g._
 rollbacks, mix-and-match, freeze, etc.)
 
-This is done by the _snapshot key_, automatically on the repository servers, and
-is signed directly by the root keys, hence the chain of trust:
+This is done automatically by a snapshot bot (might run on the repository
+server), using the _snapshot key_, which is signed directly by the root keys,
+hence the chain of trust:
 
 - root keys &rarr;
   snapshot key &rarr;
@@ -428,7 +429,7 @@ the full history of changes are known. This as several benefits, among them,
 incremental downloads "for free"; and a very easy way to sign snapshots. Another
 good point is that we have a working full OCaml implementation.
 
-We mentionned above that we use the snapshot signatures not only for repository
+We mentioned above that we use the snapshot signatures not only for repository
 signing, but also as an initial guarantee for submitted developer's keys and
 delegations. One may also have noticed, in the above, that we sign for
 delegations, keys etc. individually, but without a bundle file that would ensure
@@ -557,14 +558,14 @@ We could imagine running this process regularly:
 - fetch changes from the repository's git (GitHub)
 - check for consistency (linearity)
 - generate and sign the `signed` tag
-- push tag back to a release branch
+- push tag back to the release repository
 
 ### Travis
 
 All security information and check results should be available to RMs before
 they make the decision to merge a commit to the repository. This means including
 signature and linearity checks in a process running on Travis, or similarly on
-every pull-request to the repository, and displaying the results in the github
+every pull-request to the repository, and displaying the results in the GitHub
 tracker.
 
 This should avoid most cases where the snapshot bot fails the validation,
@@ -615,7 +616,7 @@ We claim that the above measures give protection against:
 - Arbitrary packages: if an existing package is not signed, it is not installed
   (or even visible) to the user. Anybody can submit new unclaimed packages (but,
   in the current setting, still need GitHub write access to the repository, or
-  to bypass GitHub's securities).
+  to bypass GitHub's security).
 
 - Rollback attacks: git updates must follow the currently known `signed` tag. if
   the snapshot bot detects deletions of packages, it refuses to sign, and
@@ -690,7 +691,7 @@ key -- _i.e._ the breach has been found and fixed -- a maintainer could manually
 sign time-stamped tags before they expire (_e.g._ once a day) so as not to hold
 back updates.
 
-### Maintainer keys
+### Repository Maintainer keys
 
 Repository maintainers are powerful, they can modify existing opam files and
 sign them (as hotfix), introduce new delegations for packages, etc.).
