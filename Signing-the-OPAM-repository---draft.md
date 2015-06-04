@@ -326,7 +326,7 @@ For example, the `keys/root` file will have the format:
 date: "2015-06-04T13:53:00Z"
 root-keys: [ [ "keyid" "algo" "key" ] ]
 snapshot-keys: [ [ "keyid" "algo" "key" ] ]
-maintainer-keys: [ [ "keyid" "algo" "key" ] ]
+repository-maintainer-keys: [ [ "keyid" "algo" "key" ] ]
 ```
 
 This file is signed by current _and past_ root keys -- to allow clients to
