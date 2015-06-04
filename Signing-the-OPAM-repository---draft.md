@@ -11,7 +11,7 @@ Upgrade Framework ([TUF][tuf]). This is good because:
 - it has been designed by people who [know the stuff][thandy] much better than
   us
 - it is built upon a threat model including many kinds of attacks, and there are
-  some non-obvious ones (see the [specification][tuf-spec])
+  some non-obvious ones (see the [specification][tuf-spec], and below)
 - it has been thoroughly reviewed
 - following it may help us avoid a lot of mistakes
 
@@ -106,26 +106,26 @@ to not realize there is anything wrong.
 
 A difficult problem in a cryptosystem is key distribution. In TUF and
 this proposal, a set of root keys are distributed with OPAM. A
-threshold of these root keys need to sign (transitively) all keys
+threshold of these root keys needs to sign (transitively) all keys
 which are used to verify opam repository and its packages.
 
 ### Root keys
 
 The root of trust is stored in a set of root keys. In the case of the official
-OPAM OCaml repository, the public keys are to be stored
-in the OPAM source, allowing it to validate the whole trust chain. The private
-keys will be held by the OPAM and repository maintainers, and stored securely
-offline, preferably on unplugged storage: these keys are only used to sign the
-top-level keys.
+OPAM OCaml repository, the public keys are to be stored in the OPAM source,
+allowing it to validate the whole trust chain. The private keys will be held by
+the OPAM and repository maintainers, and stored password-encrypted, securely
+offline, preferably on unplugged storage.
 
-Using several keys and a quorum has some benefits:
+They are used to sign all the top-level keys, using a quorum. The quorum has
+several benefits:
 
 - the compromise of a number of root keys less than the quorum is harmless
 - it allows to safely revoke and replace a key, even if it was lost
 
-The added cost is very little, since these keys are not often used (only when
-keys are going to expire, were compromised or in the event new top-level target
-keys need to be added).
+The added cost is more maintainance burden, but this remains small since these
+keys are not often used (only when keys are going to expire, were compromised or
+in the event new top-level keys need to be added).
 
 The initial root keys could be distributed as such:
 - Louis Gesbert, OPAM maintainer, OCamlPro
@@ -134,6 +134,9 @@ The initial root keys could be distributed as such:
 - Grégoire Henry, OCamlPro safekeeper
 - Someone in the OCaml team ?
 
+Keys will be set with an expiry date so that one expires each year in turn,
+leaving room for smooth rollover.
+
 For other repositories, there will be three options:
 - no signatures (backwards compatible ?), _e.g._ for local network repositories.
   This should be allowed, but with proper warnings.
@@ -141,208 +144,356 @@ For other repositories, there will be three options:
   their fingerprints, then fully trust them.
 - let the user manually supply the root keys.
 
-### Repository maintainer keys (targets)
+### End-to-end signing
 
-These keys are held by the repository maintainers, and directly signed by the
-root keys. They can be used to directly sign packages (`signature` files),
-because repository maintainers may often have to fix dependencies or metadata
-issues without needing to wait for the package maintainer ; but most importantly
-they can sign developer keys and _delegations_ of specific packages to those
-(after the repository maintainer has verified the developer's identity).
+This requires the end-user to be able to validate a signature made by the
+original packager. There are two trust paths for the chain of trust (where
+"&rarr;" stands for "signs for"):
 
-These keys have a high security potential, and will be needed to:
-- manage developer keys -- add, revoke, modify
-- sign delegations -- that may be done in batch every now and then, so not too
-  frequently
-- sign hotfixes -- that may be needed more often (such as adjusting version
-  constraints)
-- sign removals -- to allow removal of packages (normally, once a package has
-  been added, it can't be changed or removed by another author, even if it had
-  not been manually validated)
+- (_high_) root keys &rarr;
+  repository maintainer keys &rarr; (signs individually)
+  package delegation + package maintainer key &rarr;
+  package files
+- (_low_) root keys &rarr;
+  snapshot key &rarr; (signs as part of snapshot)
+  package delegation + package maintainer key &rarr;
+  package files
 
-They will probably need to be on the repository maintainers work computers, but
-should be passphrase-protected.
+It is intended that packages may initially follow the _low_ trust path, adding
+as little burden and delay as possible when adding new packages, and may then be
+promoted to the _high_ path with manual intervention, after verification, from
+repository maintainers. This way, most well-known and widely used packages will
+be provided with higher trust, and the scope of an attack on the low trust path
+would be reduced to new, experimental or little-used packages.
 
-> Louis: would a quorum be suitable for the actions that allow repository
-> maintainers to break the linearity condition ? We probably should get the
-> opinion of the repository maintainers on that.
+### Repository signing
 
-> hannes: I think having a quorum would be very beneficial here, esp for
-> hotfixes (for code review anyways) and removals (or reassigning delegations).
-> the snapshot bot and opam client will have to deal with "things not having
-> quorum yet" (and discard those changes). RM can just sign the annotated tag.
+This provides consistent, up-to-date snapshots of the repository, and protects
+against a whole different class of attacks than end-to-end signing (_e.g._
+rollbacks, mix-and-match, freeze, etc.)
 
-### Delegated developer keys
+This is done by the _snapshot key_, automatically on the repository servers, and
+is signed directly by the root keys, hence the chain of trust:
 
-These are keys held by individual package maintainers. To make the overhead as
-low as possible when submitting or updating OPAM packages, we propose to make it
-almost transparent through the use of the `opam-publish` tool, that already
-gathers the metadata and fills pull-requests to the main repository's git.
+- root keys &rarr;
+  snapshot key &rarr;
+  commit-hash
 
-The developer key is automatically generated, stored encrypted on the
-developer's computer, and the public part included when needed in the pull
-request, together with a delegation file, which claims ownership of the new package, and the
-signature of the package. This claim will be valid as long as no former
-conflicting claim exists on the repository, and until overriden or revoked by a
-repository maintainer, with due credentials. This condition will be validated by
-checking the git history of the repository.
+Where "commit-hash" is the head of the repository's git repository (and thus a
+valid cryptographic hash of the full repository state, as well as its history)
 
-This leaves the package signed end-to-end, but with unverified authorship,
-because anybody can open a pull request for a new package, and request
-delegation for it. After a quarantine period and/or verifications, any
-repository maintainer may sign the developer key and delegation, securing
-authorship of this package and giving it a higher level of trust; further
-changes in the delegation of trust for this package will require a signature
-of a repository manager key.
+#### Repository maintainer (RM) keys
 
-> Louis: should the claim (a.k.a. delegation) be signed by the author ? It would
-> be nice if the author could further sign a different delegation, adding
-> co-authors, changing key or transferring ownership. Acting deletion of the
-> package could then be done by changing for a delegation to nobody. This would
-> be similar to the way the root keys are updated.
+Repository maintainers hold the central role in monitoring the repository and
+warranting its security, with or without signing. Their keys (called _targets
+keys_ in the TUF framework) are signed directly by the root keys. As they have a
+high security potential, in order to reduce the consequences of a compromise, we
+will be requiring a quorum for signing sensitive operations
 
-> This would reduce the need for intervention of the repo maintainers when the
-> authors are cooperative, and avoid the need to promote the package to
-> "verified authorship" to act a delegation change.
+These keys are stored password-encrypted on the RM computers.
 
-> hannes: yes, and this is another incentive to have the delegation within
-> `packages/foo/delegation` instead of `auth/delegates/packages`
+#### Snapshot key
 
-### Snapshot/Timestamp key
+This key is held by the _snapshot bot_ and signed directly by the root keys. It
+is used to guarantee consistency and freshness of repository snapshots, and does
+so by signing a git commit-hash and a time-stamp.
 
-To automatically guarantee consistency of snapshots, we use a snapshot key, held
-by a specific bot running on the repository servers.
+It is held online and used by the snapshot bot for automatic signing: it has
+lower security than the RM keys, but also a lower potential: it can not be used
+directly to inject malicious code or metadata in any existing package.
 
-It is indeed important to guarantee the consistency of metadata, to avoid _e.g._
-mix-and-match and freeze attacks, or keeping a key revocation from the knowledge
-of a client. While TUF achieves this using automatically signed snapshots and
-timestamp files, we use a git repository, so signing a full snapshot is as easy
-as signing a git commit: this will be done by adding an annotated tag, in OPAM
-format, containing a timestamp and signature.
+#### Delegate developer keys
 
-The tag should be re-signed frequently (every hour) with a new timestamp, so
-that clients know not to expect tags older than a threshold (one day) --
-this allows detection of freeze attacks.
+These keys are used by the package maintainers for end-to-end signing. They can
+be generated locally as needed by new packagers (_e.g._ by the `opam-publish`
+tool), and should be stored password-encrypted. They can be added to the
+repository through pull-requests, waiting to be signed (i) as part of snapshots
+(which also prevents them to be modified later, but we'll get to it) and (ii)
+directly by RMs.
 
-The bot will also be responsible for verifying the validity of commits between
-two updates, so that no unverified delegations have been removed or replaced
-(without proper signature), for example.
+#### Initial bootstrap
 
-> hannes: in the (now) current setting, the snapshot bot only timestamps (and
-> thus helps to prevent freeze attacks)?
+We'll need to start somewhere, and the current repository isn't signed. An
+additional key, _initial-bootstrap_, will be used for guaranteeing integrity of
+existing, but yet unverified packages.
 
-### Initial bootstrap
+This is a one-go key, signed by the root keys, and that will then be destroyed.
+It is allowed to sign for packages without delegation.
 
-We'll need to start somewhere, and the current repository isn't signed. This
-shouldn't be too problematic: we can delegate current packages explicitely to a
-`default-unverified` key and batch sign them as a start.
-It is only needed once, so we don't even need to keep the private key.
+### Trust chain and revocation
 
-## Signing packages
+In order to build the trust chain, the OPAM client downloads a `keys/root` key
+file initially and before every update operation. This file is signed by the
+root keys, and can be verified by the client using its built-in keys (or one of
+the ways mentionned above for unofficial repositories). It must be signed by a
+quorum of known root keys, and contains the comprehensive set of root, RM,
+snapshot and initial bootstrap keys: any missing keys are implicitely revoked.
+The new set of root keys is stored by the OPAM client and used instead of the
+built-in ones on subsequent runs.
 
-Currently, an "OPAM package" consists of:
-- an `opam` file
-- a `descr` file
-- a `url` file, containing the upstream archive URL and MD5 checksum
-- optionally, some files to be copied over the source in a `files` subdirectory
+Developer keys are stored in files `keys/dev/<id>`, self-signed, possibly RM
+signed (and, obviously, snapshot-signed). The conditions of their verification,
+removal or replacement are included in our validation of metadata update (see
+below).
 
-We will be adding a `signature` file, containing the size and checksums of
-`opam`, `descr`, `url` and any file in `files/`, as well as of the upstream
-archive. This file will follow the OPAM syntax standard, and supersedes the
-checksums in `url`, which could be removed. Several checksum algorithms should
-be supported, and the checksums tagged, so that it can be easily extended,
-_e.g._:
+
+## File formats and hierarchy
+
+### Signed files and tags
+
+The files follow the OPAM syntax: a list of _fields_ `fieldname:` followed by
+contents. The format is detailed in [OPAM's documentation][opam-format].
+
+The signature of files in OPAM is done on the canonical textual representation,
+following these rules:
+- any existing `signature:` field is removed
+- one field per line, ending with a newline
+- fields are sorted lexicographically by field name
+- newlines, backslashes and double-quotes are escaped in string literals
+- spaces are limited to one, and to these cases: after field leaders
+  `fieldname:`, between elements in lists, before braced options, between
+  operators and their operands
+- comments are erased
+- fields containing an empty list, or a singleton list containing an empty
+  list, are erased
+
+The `signature:` field is a list with elements in the format of string triplets
+`[ "<keyid>" "<algorithm>" "<signature>" ]`. For example:
 
 ```
-checksums: [
-  ["opam" 901 [ sha1 "7f9bc3cc8a43bd8047656975bec20b578eb7eed9" md5 "1234567890" ] ]
-  ["descr" 448 [ sha1 "8541f98524d22eeb6dd669f1e9cddef302182333" ] ]
-  ["url" 112 [ sha1 "0a07dd3208baf4726015d656bc916e00cd33732c" ] ]
-  ["files/ocaml.4.02.patch" 17243 [ sha1 "b3995688b9fd6f5ebd0dc4669fc113c631340fde" ] ]
-  [archive 908460 [ sha1 "ec5642fd2faf3ebd9a28f9de85acce0743e53cc2" ] ]
+opam-version: "1.2"
+name: "opam"
+signature: [
+  [ "louis.gesbert@ocamlpro.com" "RSASSA-PSS" "048b6fb4394148267df..." ]
 ]
-signatures: [
-  ["f5ebd0dc46" "RSASSA-PSS" "..."]
+```
+
+Signed tags are git annotated tags, and their contents follow the same rules. In
+this case, the format should contain the field `commit:`, pointing to the
+commit-hash that is being signed and tagged.
+
+> Louis: todo: add a date to all signatures (like suggested for root below ?)
+> (probably, git is enough for this...)
+
+### File hierarchy
+
+The repository format is changed by the addition of:
+- a directory `keys/` at the root
+- delegation files `packages/<pkgname>/delegate` and
+  `compilers/<patchname>.delegate`
+- signed checksum files at `packages/<pkgname>/<pkgname>.<version>/signature`
+
+Here is an example:
+
+```
+repository root /
+|--packages/
+|  |--pkgname/
+|  |  |--delegation                    - signed by author, repo maintainer
+|  |  |--pkgname.version1/
+|  |  |  |--opam
+|  |  |  |--descr
+|  |  |  |--url
+|  |  |  `--signature                  - signed by author1
+|  |  `--pkgname.version2/ ...
+|  `--pkgname2/ ...
+|--compilers/
+|  |--version/
+|  |  |--version+patch/
+|  |  |  |--version+patch.comp
+|  |  |  |--version+patch.descr
+|  |  |  `--version+patch.signature
+|  |  `--version+patch2/ ...
+|  |--patch.delegate
+|  |--patch2.delegate
+|  `--version2/ ...
+`--keys/
+   |--root
+   `--dev/
+      |--author1-email                 - signed by autor1,
+      `--author2-email ...               and repo maint. once verified
+```
+
+Keys are provided in different files as string triplets
+`[ [ "keyid" "algo" "key" ] ]`. `keyid` must not conflict with any
+previously-defined keys, and `algo` may be "rsa" and keys encoded in PEM format,
+with further options available later.
+
+> Louis: todo: key expiry date ?
+
+For example, the `keys/root` file will have the format:
+```
+date: "2015-06-04T13:53:00Z"
+root-keys: [ [ "keyid" "algo" "key" ] ]
+snapshot-keys: [ [ "keyid" "algo" "key" ] ]
+maintainer-keys: [ [ "keyid" "algo" "key" ] ]
+```
+
+This file is signed by current _and past_ root keys -- to allow clients to
+update. The `date:` field provides further protection against rollback attacks:
+no clients may accept a file with a date older than what they currently have.
+Date is in the ISO 8601 standard with 0 UTC offset, as suggested in TUF.
+
+#### Delegation files
+
+`/packages/pkgname/delegation` delegates ownership on versions of package
+`pkgname`. The file contains version constraints associated with keyids, _e.g._:
+
+```
+name: pkgname
+delegates: [
+  "thomas@gazagnaire.org"
+  "louis.gesbert@ocamlpro.com" {>= "1.0"}
 ]
 ```
+The file is signed:
+- by the original author submitting it
+- or by an author previously having delegation for all versions, for changes
+- or directly by repository maintainers, validating the delegation, and
+  increasing the level of trust
 
-The file list, with their size and any number of hashes are provided, and the
-special "archive" entry corresponds to the upstream tarball. Downloads of an
-archive is done with prior knowledge of the file size and hash: this avoids
-infinite-data-stream attacks. Before any file is processed -- even before
-parsing -- it is verified.
+In all cases, the delegation signing key must also sign for all delegate keys.
 
-The compiler definitions don't escape signing, and should have similar
-`signature` files including their `.comp`, their `.descr`, the upstream compiler
-sources and any upstream patches. All the above on package signing applies in
-the same way to compiler signing. Note that this forbids "latest upstream"
-descriptions like `4.03.0+trunk` that targets
-`https://github.com/ocaml/ocaml/tarball/trunk` (that would be solved by making
-compilers-as-packages mainstream and using package pinning).
+`compilers/patch.delegate` files follow a similar format (we are considering
+changing the hierarchy of compilers to match that of packages, to make things
+simpler).
 
-Similarly to what happens currently, a bot downloads the compiler pull requests
-and transforms them into signed PR updates; thus trunk could be signed in a
-similar way, after each update.
+The `delegates:` field may be empty: in this case, no packages by this name are
+allowed on the repository. This may be useful to mark deletion of obsolete
+packages, and make sure a new, different package doesn't take the same name by
+mistake or malice.
 
-Another file, `delegation`, lives in `packages/PKGNAME/delegation` and contains
-the keyids which are authoritative to modify this package. An initial delegation
-is submitted in the same PR as the package itself.
+#### Package signature files
 
-## Linearity conditions
+These guarantee the integrity of a package: this includes metadata and the
+package archive itself (which may, or may not, be mirrored on the the OPAM
+repository server).
 
-These are checked by the signing bot, as well as the client software itself. Each
-commit can be checked individually (together with its annotated tags, which
-contain required signatures). The invariants are:
- - new package release is signed (signature file) with the delegated key
- - entire new package is signed by a valid key (signature, developer key, delegation)
- - package modification is signed with the delegated key (signature)
- - package removal commit is signed (annotated tag) by RM
+The file, besides the package name and version, has a field `package-files:`
+containing a list of files below `packages/<pkgname>/<pkgname>.<version>`
+together with their filesizes in bytes and one or more hashes, prefixed by their
+kind, and a field `archive:` containing the same details for the upstream
+archive. For example:
 
- - new delegation signed (delegation file) by developer key or RM
- - modify delegation signed (delegation file) by developer key or RM
-
- - new developer key is signed by itself, optional RM
- - remove/revoke developer key is signed (annotated tag) by RM
-
- - new, modify, revoke RM, new, modify, revoke snapshot: modification of root, signed by quorum of root keys
-
-Those conditions can be checked on a per-commit basis, while some commits
-might be withhold for additional (quorum) signing of other RMs.
-
-## Developer keys
-
-What are the interesting properties of such a key (see how [pypi does it](https://pypi.python.org/pypi?:action=register_form))?
-- access to the given GitHub account
-- reads mail at the given address
-
-Those properties can be checked automatically (see keybase.io).
-In additioan, a web of trust of keys is established by key signing parties,
-mainly done by RM.
-
-If a developer key get compromised, modifications to old releases, or new
-releases can be submitted. If a developer gets compromised, an attacker can
-include arbitrary code into the package itself.
-
-## Signing repository
-
-The repository is periodically signed with a snapshot key. In order to achieve
-this, a current snapshot is fetched.
-If it is consistent, the commits are pulled in, the tag
-`signed` is deleted, and a new annotated tag `signed` is created. The annotation
-contains:
 ```
-timestamp: "201505012342"
-commit: "ffddffddffdd"
-author: "signing bot"
+name: pkgname
+version: pkgversion
+package-files: [
+  "opam" {901 [ sha1 "7f9bc3cc8a43bd8047656975bec20b578eb7eed9" md5 "1234567890" ]}
+  "descr" {448 [ sha1 "8541f98524d22eeb6dd669f1e9cddef302182333" ]}
+  "url" {112 [ sha1 "0a07dd3208baf4726015d656bc916e00cd33732c" ]}
+  "files/ocaml.4.02.patch" {17243 [ sha1 "b3995688b9fd6f5ebd0dc4669fc113c631340fde" ]}
+]
+archive: [ 908460 [ sha1 "ec5642fd2faf3ebd9a28f9de85acce0743e53cc2" ] ]
 ```
-and is signed with the snapshot key.
 
-This annotation uses, as everything else in this document, the OPAM syntax.
+This file is signed either:
+- by the `initial-bootstrap` key, only initially
+- by a delegate key (_i.e._ by a delegated-to package maintainer)
+- by a quorum of repository maintainers
 
-> Louis: would there be a point in keeping the older signatures ?
-> hannes: I don't see any point.. if snapshot key is stolen, they can be forged anyways
+The latter is needed to hot-fix packages on the repository: repository
+maintainers often need to do so. A quorum is still required, to prevent a single
+RM key compromise from allowing arbitrary changes to evert package. The quorum
+is not initially required to sign a delegation, but is, consistently, required
+for any change to an existing, signed delegation.
+
+Compiler signature files `<version>+<patch>.signature` are similar, with fields
+`compiler-files` containing checksums for `<version>+<patch>.*`, the same field
+`archive:` and an additional optional field `patches:`, containing the sizes and
+hashes of upstream patches used by this compiler.
+
+If the delegation or signature can't be validated, the package or compiler is
+ignored. If any file doesn't correspond to its size or hashes, it is ignored as
+well. Any file not mentionned in the signature file is ignored.
+
+## Snapshots and linearity
+
+### Main snapshot role
+
+The snapshot key automatically adds a `signed` annotated tag to the top of the
+served branch of the repository. This tag contains the commit-hash and the
+current timestamp, effectively ensuring freshness and consistency of the full
+repository. This protects against mix-and-match, rollback and freeze attacks.
+
+The `signed` annotated tag is deleted and recreated by the snapshot bot, after
+checking the validity of the update, periodically and after each change.
+
+### Linearity
+
+The repository is served using git: this means, not only the latest version, but
+the full history of changes are known. This as several benefits, among them,
+incremental downloads "for free"; and a very easy way to sign snapshots. Another
+good point is that we have a working full OCaml implementation.
+
+We mentionned above that we use the snapshot signatures not only for repository
+signing, but also as an initial guarantee for submitted developer's keys and
+delegations. One may also have noticed, in the above, that we sign for
+delegations, keys etc. individually, but without a bundle file that would ensure
+no signed files have been maliciously removed.
+
+These concerns are all addressed by a _linearity condition_ on the repository's
+git: the snapshot bot does not only check and sign for a given state of the
+repository, it checks every individual change to the repository since the last
+well-known, signed state: patches have to follow from that git commit
+(descendants on the same branch), and are validated to respect certain
+conditions: no signed files are removed or altered without signature, etc.
+
+Moreover, this check is also done on clients, every time they update: it is
+slightly weaker, as the client don't update continuously (an attacker may have
+rewritten the commits since last update), but still gives very good guarantees.
+
+A key and delegation that have been submitted by a developer and merged, even
+without RM signature, are signed as part of a snapshot: git and the linearity
+conditions allow us to guarantee that this delegation won't be altered or
+removed afterwards, even without an individual signature. Even if the repository
+is compromised, an attacker won't be able to roll out malicious updates breaking
+these conditions to clients.
+
+The linearity invariants are:
+ 1. no key, delegation, or package version (signed files) may be removed
+ 2. a new key is signed by itself, and optionally by a RM
+ 3. a new delegation is signed by the delegate key, optionally by a RM. Signing
+    keys must also sign the delegate keys
+ 4. a new package or package version is signed by a valid key holding a valid
+    delegation for this package version
+ 5. keys can only be modified with signature from the previous key or a quorum
+    of RM keys
+ 6. delegations can only be modified with signature by a quorum of RMs, or
+    possibly by a former delegate key (without version constraints) in case
+    there was previously no RM signature
+ 7. any package modification is signed by an appropriate delegate key, or by a
+    quorum of RM keys
+
+It is sometimes needed to do operations, like key revocation, that are not
+allowed by the above rules. These are enabled by the following additional rules,
+that require the commit including the changes to be signed by a quorum of
+repository maintainers using an annotated tag:
+
+ 1. package or package version removal
+ 2. removal (revocation) of a developer key
+ 3. removal of a package delegation (it's in general preferable to leave an
+    empty delegation)
+
+Changes to the `keys/root` file, which may add, modify or revoke keys for root,
+RMs and snapshot keys is verified in the normal way, but needs to be handled for
+checking linearity since it decides the validity of RM signatures. The keys must
+also not be expired at the date of the commit where they sign.
+
+
+
+
+
+
+
 
 ## Work and changes involved
+
+### General
+
+Write modules for key handling ; signing and verification of OPAM files.
+
+Write the git synchronisation module with linearity checks.
 
 ### OPAM
 
@@ -367,196 +518,130 @@ anyway (local, rsync...).
 ### opam-publish
 
 Generate keys, handle locally stored keys, generate `signature` files, handle
-signing, submit signatures, check delegation, request new delegation, request
+signing, submit signatures, check delegation, submit new delegation, request
 delegation change (might require repository maintainer intervention if an RM
 signed the delegation), delete maintainer, delete package.
 
-Manage local keys.
+Manage local keys. Probably including re-generating, and asking for revocation.
 
 ### opam-admin
 
 Most operations on signatures and keys will be implemented as independent
 modules (as to be usable from _e.g._ unikernels working on the repository). We
 should also make them available from `opam-admin`, for testing and manual
-management.
+management. Special tooling will also be needed by RMs.
 
 - fetch the archives (but don't repackage as `pkg+opam.tar.gz` anymore)
-- allow all useful operations for repository maintainers:
+- allow all useful operations for repository maintainers (maybe in a different
+  tool ?):
   * manage their keys
-  * sign changed packages directly
-  * sign delegations to author keys
-  * remove packages and maintainers
+  * list and sign changed packages directly
+  * list and sign waiting delegations to developer keys
   * validate signatures, print reports
+  * sign tags, including adding a signature to an existing tag to meet the
+    quorum
+  * list quorums waiting to be met on a given branch
 - generate signed snapshots (same as the snapshot bot, for testing)
 
 ### Signing bots
 
-If we don't want to have this processed on the publicly visible host
-serving the repository, we'll need a mechanism to fetch the repository, add
-stuff to it, and submit it back to the main repository server.
-
-This will be achieved by git. The signing bot checks the linearity conditions
-and annotates the `signed` tag with its signature. This signature includes a
-timestamp, and thus helps to detect freeze attacks (if updates are withhold
-from a client).
+If we don't want to have this processed on the publicly visible host serving the
+repository, we'll need a mechanism to fetch the repository, and submit the
+signed tag back to the repository server.
 
 Doing this through mirage unikernels would be cool, and provide good isolation.
 We could imagine running this process regularly:
 
-- [unikernel] fetch changes from the repository's git (GitHub)
-- [unikernel] check for consistency (linearity)
-- [unikernel] generate and sign the `signed` tag
-- [unikernel] push back to a release branch
+- fetch changes from the repository's git (GitHub)
+- check for consistency (linearity)
+- generate and sign the `signed` tag
+- push tag back to a release branch
 
 ### Travis
 
-The testing process run on Travis should double-check the consistency of
-signatures to help repository maintainers out. It would be nice to have it
-report back on the pull-request tracker (there is plenty of information we would
-like to have there already).
+All security information and check results should be available to RMs before
+they make the decision to merge a commit to the repository. This means including
+signature and linearity checks in a process running on Travis, or similarly on
+every pull-request to the repository, and displaying the results in the github
+tracker.
 
-It should do the same linearity checks as the signing bots.
+This should avoid most cases where the snapshot bot fails the validation,
+leaving it stuck (as well as any repository updates) until the bad commits are
+rewritten.
 
 ## Some more detailed scenarios
 
-### File layout
-
-* `signature` files are added within individual package version directories
-* `delegation` files are added within individual package directories
-* a new `/auth` root directory is added, containing all other tuf information
-
-```
-repository root /
-|--packages/
-|  |--pkgname/
-|  |  |--delegation                    - signed by author, repo maintainer
-|  |  |--pkgname.version1
-|  |  |  |--opam
-|  |  |  |--descr
-|  |  |  |--url
-|  |  |  `--signature                  - signed by author1
-|  |  `--pkgname.version2 ...
-|  `--pkgname2/ ...
-|--compilers/
-|  |--version/
-|  |  |--version+patch/
-|  |  |  |--version+patch.comp
-|  |  |  |--version+patch.descr
-|  |  |  `--version+patch.signature
-|  |  `--version+patch2/ ...
-|  `--version2/ ...
-`--auth/
-   |--root
-   |--keys/
-      |--author1-email                 - signed by repo maint. once verified
-      `--author2-email ...
-```
-
-The signature of the snapshot is contained in the annotated `signed` tag.
-
-`/auth/root` contains the (new set of) root keys, the repository maintainers
-("targets") keys, and the snapshot keys (the
-last two being possibly the same). It's signed by the root
-keys. Keys (including root keys) are revoked simply by removing them from the
-set. The file should _still_ be signed by revoked keys, though, to allow update
-of clients lagging behind. In `auth/root`, a monotonic increasing counter is present
-which is incremented on each change of the key data.
-
-`/auth/keys/author1-email` contains the public key for author1; the email is
-used as keyid for this package maintainer's key. When delegating, there should
-be a warning if it doesn't match the `maintainer` field of the package. Once the
-author is verified, this is signed by repository maintainers.
-
-`/packages/pkgname/delegation` delegates ownership on versions of package
-`pkgname`. The file contains version constraints associated with keyids. It may
-be signed directly by repository maintainers (which is only valid if the key
-itself is also signed), or, by default, will be signed by the author submitting
-the initial package.
-
 ### `opam init` and `update` scenario
 
-On `init`, the client would first fetch the `signed` tag of the repository, check
-its signature against its built-in root public keys
-(or user-supplied, if any, for non-official repositories), then forwards the local
-master branch to the `signed` tag, and verifies and registers the keys in
-`auth/root` -- including new root keys, and revoking keys that wouldn't appear
-anymore.
+On `init`, the client would clone the repository and get to the `signed` tag,
+get and check the associated `keys/root` file, and validate the `signed` tag
+according to the new keyset. If all goes well, the new set of root, RM and
+snapshot keys is registered.
 
-> Louis: on first run, the signed tag can't be checked before we get to
-> `auth/root`, because we don't know the snapshot key yet. I think we should
-> actually read `auth/root` before checking the signature of the tag ? (And
-> only register the new keys if the tag is consistent too, i.e. suppose the new
-> keys, check the tag, and rollback and abort if anything is wrong).
+Then all files' signatures are checked following the trust chains, and copied to
+the internal repository mirror OPAM will be using (`~/.opam/repo/<name>`). When
+a package archive is needed, the download is done either from the repository, if
+the file is mirrored, or from its upstream, in both cases with known file size
+and upper limit: the download is stopped if going above the expected size, and
+the file removed if it doesn't match both.
 
-Then we have a fully trusted image of the repository on disk. When later a
-package archive is needed, we download with the known size as upper limit --
-whether we download it from the OPAM mirror or from its upstream.
-
-On subsequent runs of opam, the same linearity checks are done as by the
-signing bot.
+On subsequent updates, the process is the same except that a fetch operation is
+done on the existing clone, and that the repository is forwarded to the new
+`signed` tag only if linearity checks passed (and the update is aborted
+otherwise).
 
 ### `opam-publish` scenario
 
 * The first time a developer runs `opam-publish submit`, a developer key is
-  generated, and stored locally. This avoids most overhead for
-  package maintainers, and the repository maintainers can easily revoke the key
-  if compromised.
+  generated, and stored locally.
 * Upon `opam-publish submit`, the package is signed using the key, and the
   signature is included in the submission.
-* If the key is not already registered, it is added to
-  `/auth/delegates/keys` within the pull-request, unsigned.
 * If the key is known, and delegation for this package matches, all is good
-* Otherwise, if there is no existing delegation, add a signed (with developer's key)
-  `/packages/package-name/delegation` with the developer's keyid as maintainer.
-* If there is an existing delegation, this will require manual
-  intervention from the repository managers, and the pull-request message should
-  be explicit about it (also the user needs to specify if the PR should contain
-  an addition or a replacement for the delegation). In case of a
-  delegation, this needs re-signing by repository maintainers.
-
-> Louis: here, a signature of the commit by repository maintainers could help
-> too, for just replacing an unsigned maintainer with another one, without
-> promoting him to verified. That sounds like a useful mechanism for bypassing
-> the bot's linearity checks, which we'll probably need here and there.
-
-> hannes: delegation is always signed, thus no problem here. package removal
-> needs RM interaction (sign of the annotated tag)
-
-> > Louis: the signing bot should provide a
-> listing of new delegations, that could be then processed this way,
-> and made available to repository maintainers when they're ready to check and
-> sign for package maintainers.
-
-> hannes: can be done by the client on the RM side easily, same with
-> tags which need more signatures, etc
-
-> Since we already have GitHub accounts, maybe we could also automate some
-> checks on that.
+* If the key is not already registered, it is added to `/keys/dev/` within the
+  pull-request, self-signed.
+* If there is no delegation for the package, the `/packages/pkgname/delegation`
+  file is added, delegating to the developer key and signed by it.
+* If there is an existing delegation that doesn't include the developer's key,
+  this will require manual intervention from the repository managers. We may yet
+  submit a pull-request adding the new key as delegate for this package, and ask
+  the repository maintainers -- or former package maintainers -- to sign it.
 
 ## Security analysis
 
-We claim the security above:
+We claim that the above measures give protection against:
 
-- Arbitrary package: if an existing package is not signed, it is not
-  installed. Anybody can submit new unclaimed packages.
+- Arbitrary packages: if an existing package is not signed, it is not installed
+  (or even visible) to the user. Anybody can submit new unclaimed packages (but,
+  in the current setting, still need GitHub write access to the repository, or
+  to bypass GitHub's securities).
 
-- Rollback attacks: if the signing bot detects deletions of packages, it
-  refuses to sign.
+- Rollback attacks: git updates must follow the currently known `signed` tag. if
+  the snapshot bot detects deletions of packages, it refuses to sign, and
+  clients double-check this. The `keys/root` file contains a timestamp.
 
-- Indefinite freeze attacks: the signing bot periodically signs tags, if
-  a client does not receive updates for a longer period, it will notice.
+- Indefinite freeze attacks: the snapshot bot periodically signs the `signed`
+  tag with a timestamp, if a client receives a tag older than the expected age
+  it will notice.
 
 - Endless data attacks: we rely on the git protocol and this does not defend
   against endless data. Downloading of package archive (of which the origin may
-  be any mirror), though, can be protected.
+  be any mirror), though, is protected. The scope of the attack is mitigated in
+  our setting, because there are no unattended updates: the program is run
+  manually, and interactively, so the user is most likely to notice.
 
 - Slow retrieval attacks: same as above.
 
-- Extraneous dependencies attacks: if the signature does not match, it
-  is not accepted.
+- Extraneous dependencies attacks: metadata is signed, and if the signature does
+  not match, it is not accepted.
 
-- Mix-and-match attacks: the repository has a linearity condition, and
-  partial repositories are not possible.
+  > NOTE: the `provides` field -- yet unimplemented, see the document in
+  > `opam/doc/design` -- could provide a vector in this case, by advertising a
+  > replacement for a popular package. Additional measures will be taken when
+  > implementing the feature, like requiring a signature for the provided
+  > package.
+
+- Mix-and-match attacks: the repository has a linearity condition, and partial
+  repositories are not possible.
 
 - Malicious repository mirrors: if the signature does not match, reject.
 
@@ -570,34 +655,24 @@ due to missing signatures only custom universes. No existing package can
 be altered or deleted, otherwise consistency condition above does not hold
 anymore and the signing bot will not sign.
 
-> NOTE: the `provides` field -- yet unimplemented, see the document in
-> `opam/doc/design` -- could provide a vector in this case, by advertising a
-> replacement for a popular package.
-> hannes says: either packages with `provides` needs repo maintainer signatures,
-> or this feature should be avoided in opam at all.
-
 Certainly, the access can be frozen, thus the signing bot does not receive
 updates, but continues to sign the old repository version.
 
 ### Snapshot key
 
-If the snapshot key is compromised, an attacker would be able to:
+If the snapshot key is compromised, an attacker is able to:
 
 - Add arbitrary (non already existing) packages, as above.
 
 - Freeze, by forever re-signing the `signed` tag with an updated timestamp.
 
-Most importantly, the attacker won't be able to tamper with existing packages with
-verified authors.
-
-Since all widely used packages are expected to have verified authors quickly,
-this hudgely reduces the potential of an attack, even with a compromised
+Most importantly, the attacker won't be able to tamper with existing packages.
+This hudgely reduces the potential of an attack, even with a compromised
 snapshot key.
 
 The attacks above would also require either a MITM between the repository and
 the client, or a compromise of the opam repository: in the latter case, since
-the linearity check can be reproduced from anywhere (and possibly even from the
-opam clients):
+the linearity check is reproduces even from the clients:
 
 - any tamper could be detected very quickly, and measures taken.
 - a freeze would be detected as soon as a package maintainer checks that his
@@ -611,21 +686,24 @@ makes as easy as it can get, and the holders of the root keys would sign a new
 In the time before the signing bot can be put back online with the new snapshot
 key -- _i.e._ the breach has been found and fixed -- a maintainer could manually
 sign time-stamped tags before they expire (_e.g._ once a day) so as not to hold
-updates.
+back updates.
 
-### RM keys
+### Maintainer keys
 
 Repository maintainers are powerful, they can modify existing opam files and
 sign them (as hotfix), introduce new delegations for packages, etc.).
 
-If a RM key is compromised, the attacker could introduce new packages (or
-releases thereof, or delegate existing packages to someone else (the attacker
-herself)), and introduce new constraints to those new packages (which could
-be compromised).
+However, by requiring a quorum for sensitive operations, we limit the scope of a
+single RM key compromise to the validation of new maintainer keys or delegations
+(which should be the most common operation done by RMs): this enables to raise
+the level of security of the new, malicious packages but otherwise doesn't
+change much from what can be done with just access to the git repository.
 
-Since a RM is so powerful (as in the current setup), each such change should
-require a quorum of two. This also means that a second RM must review
-changes introduced by a RM.
+A further compromise of a quorum of RM keys would allow to remove or tamper with
+any developer key, delegation or package: any of these amounts to being able to
+replace any package with a compromised version. Cleaning up would require
+replacing all but the root keys, and resetting the repository to before any
+malicious commit.
 
 ## Difference to TUF
 
@@ -638,25 +716,16 @@ changes introduced by a RM.
   extend the git-based workflow that made the success of OPAM. The original TUF
   would have big json files signing for a lot of files, and likely to conflict.
   Both packagers and repository maintainers should be able to safely work
-  concurrently without issue.
-- instead of a single file with all signed packages by a specific maintainer, one file per package
-
-The latter two were problematic in an intermediate design, but since we now use
-git, partial repositories cannot exist anymore (otherwise the commit hash won't
-verify).
+  concurrently without issue. Signing bundles in TUF gives the additional
+  guarantee that no file is removed without proper signature, but this is
+  handled by git and signed tags.
+- instead of a single file with all signed packages by a specific maintainer,
+  one file per package
 
 ### Differences to Haskell:
 
 - use TUF keys, not gpg
 - e2e signing
-
-### There are too many keys around, why?
-
-GitHub already requires ssh keys to secure the connection. Git enables
-signing of commits and tags using GPG. But we use the TUF proposal, primarily
-because it is a lightweight trust management which has been reviewed within the
-TUF setting, and we can easily build it with libraries available in OCaml. In this
-way we can easily deploy unikernels as signing bots.
 
 [tuf]: http://theupdateframework.com/
 [python-tuf]: http://www.python.org/dev/peps/pep-0458/
