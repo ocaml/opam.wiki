@@ -273,9 +273,6 @@ Signed tags are git annotated tags, and their contents follow the same rules. In
 this case, the format should contain the field `commit:`, pointing to the
 commit-hash that is being signed and tagged.
 
-> Louis: todo: add a date to all signatures (like suggested for root below ?)
-> (probably, git is enough for this...)
-
 ### File hierarchy
 
 The repository format is changed by the addition of:
@@ -320,12 +317,10 @@ Keys are provided in different files as string triplets
 previously-defined keys, and `algo` may be "rsa" and keys encoded in PEM format,
 with further options available later.
 
-> Louis: todo: key expiry date ?
-
 For example, the `keys/root` file will have the format:
 ```
 date: "2015-06-04T13:53:00Z"
-root-keys: [ [ "keyid" "algo" "key" ] ]
+root-keys: [ [ "keyid" "{expire-date}" "algo" "key" ] ]
 snapshot-keys: [ [ "keyid" "algo" "key" ] ]
 repository-maintainer-keys: [ [ "keyid" "algo" "key" ] ]
 ```
@@ -353,9 +348,8 @@ The file is signed:
 - or directly by repository maintainers, validating the delegation, and
   increasing the level of trust
 
-In all cases, the delegation signing key must also sign for all delegate keys.
-
-> hannes: I do not understand the last sentence.
+For a signature of a delegation file by a given key to be valid, the same key
+must also sign all the keys that the delegation file delegates to.
 
 `compilers/patch.delegate` files follow a similar format (we are considering
 changing the hierarchy of compilers to match that of packages, to make things
@@ -480,10 +474,18 @@ repository maintainers using an annotated tag:
 
 Changes to the `keys/root` file, which may add, modify or revoke keys for root,
 RMs and snapshot keys is verified in the normal way, but needs to be handled for
-checking linearity since it decides the validity of RM signatures. The keys must
-also not be expired at the date of the commit where they sign.
+checking linearity since it decides the validity of RM signatures. Since this
+file may be needed before we can check the `signed` tag, it has its own
+timestamp to prevent rollback attacks.
 
-
+In case the linearity invariant check fail:
+- on the GitHub repository, this is marked and the RMs are advised not to merge
+  (or to complete missing tag signatures)
+- on the clients, the update is refused, and the user informed of what's going
+  on (the repository has likely been compromised at that point)
+- on the repository (checks by the snapshot bot), update is stalled and all
+  repository maintainers immediately warned. To recover, the broken commits
+  (between the last `signed` tag and master) need to be amended.
 
 
 
