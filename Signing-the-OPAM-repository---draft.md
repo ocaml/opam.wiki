@@ -348,8 +348,7 @@ The file is signed:
 - or directly by repository maintainers, validating the delegation, and
   increasing the level of trust
 
-For a signature of a delegation file by a given key to be valid, the same key
-must also sign all the keys that the delegation file delegates to.
+Every key a maintainer delegates trust to must also be signed by the maintainer.
 
 `compilers/patch.delegate` files follow a similar format (we are considering
 changing the hierarchy of compilers to match that of packages, to make things
