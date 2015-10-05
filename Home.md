@@ -1,3 +1,7 @@
-** This documentation is for OPAM 1.1 ONLY **
+** This documentation is for OPAM 1.1, which is deprecated **
 
-The newer documentation is being put to doc/pages on the main repo, which allows branches, hierarchy, etc.
+opam 1.1 is being frozen, which means that its package repository will no longer
+receive updates.
+
+Please find the newer documentation at https://opam.ocaml.org/doc
+(the sources are now on the main git, at https://github.com/ocaml/opam/tree/master/doc/pages)
