@@ -197,7 +197,7 @@ directory.
   the environments we get during build should be consultable using
   `opam config env --arch=$(ARCH)`. 
 * Interaction with the
-  [configuration variable](`https://github.com/ocaml/opam/issues/2247`)
+  [configuration variable](https://github.com/ocaml/opam/issues/2247)
   proposal.
 * Interaction with `pkg-config`, in e.g. debian the files
   for an arch will be in `/usr/lib/$(ARCH)`. The `pkg-config` we
