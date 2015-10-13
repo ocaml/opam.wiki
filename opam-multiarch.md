@@ -52,13 +52,13 @@ in their own architecture-specific tree `$(ARCH)/{bin,lib,...}/`.
 
 This proposal chooses the latter since it is readily compatible with
 the [`DESTDIR`][2] convention and makes it generally simpler to lookup
-architecture specific artefacts as a whole by manipulating a single
+architecture specific artifacts as a whole by manipulating a single
 prefix rather than one for each of the standard directories.
 
 It is however unclear whether deviating from the OS package manager
 practice is a good idea or not (I also don't really understand the
 rationale behind their choice. They could have installed things under
-`/$(ARCH)` and then symlink the fileystem hierarchy standard to the
+`/$(ARCH)` and then symlink the filesystem hierarchy standard to the
 subdirs of the actual machine architecture).
 
 [2]: https://www.gnu.org/prep/standards/html_node/DESTDIR.html 
@@ -94,7 +94,8 @@ the `opam` file of a package to install will be interpreted and
 executed once for each of the architecture in `host-archs` in a build 
 environment that targets the architecture prefix `$opam/$SWITCH/$(ARCH)` 
 and allows to consult the build architecture prefix `$opam/$SWITCH/$build-arch` through
-various opam and environment variables.
+various opam and environment variables. An install always first start by installing
+the `build-arch` package and then proceeds to install the other architectures in `host-archs` in no particular order.
 
 A lot of the variables currently mentioned in `opam config list` must now be
 prefixed by either `host-` or `build-` to be able to refer to the
@@ -115,7 +116,7 @@ variables `bin`, `lib`, etc. For example
 For compatibility reasons the existing unprefixed variable should be
 kept and equated with `host-` prefixed variables (an alternative would
 be to introduce only new `build-` prefix variables and assume that 
-all the other are implicitely `host-`). 
+all the other are implicitly `host-`). 
 
 The build and install instructions should be performed in an environment
 that have the following variables: 
@@ -128,7 +129,7 @@ that have the following variables:
 
 ## Install and dependency semantics
 
-As mentionned in the last section, the install of a package succeeds
+As mentioned in the last section, the install of a package succeeds
 if it does on each architecture in `host-archs`. One problem that
 immediately arise is if a package has different dependencies on
 different architectures.
@@ -141,7 +142,7 @@ much, but in practice it shouldn't be too bad and keeps the notion of
 
 So we first try to find the direct set of dependencies of the package
 on each each architecture mentioned in `host-archs`; we union them and
-check that the set is consistant, if it's not the package can't be
+check that the set is consistent, if it's not the package can't be
 installed. If it is we request an install plan for this set on each of the
 architectures union them and check that the results are consistent, we
 continue this process recursively until we reach a fixed point. If we get 
@@ -152,8 +153,8 @@ now *installed*, otherwise it's not.
 However this further raises the following problem: a dependency may be
 installable only on a single architecture precisely because it is its
 very duty to provide support for this architecture *only*. This means
-that we need a mecanism to be able to say that this install also
-succeded in the other architectures but as a "noop" install. The
+that we need a mechanism to be able to say that this install also
+succeeded in the other architectures but as a "noop" install. The
 easiest for this would be to add a new field in `opam` saying that a
 given package is architecture specific:
 ```
@@ -211,7 +212,7 @@ An alternative to this is to use one switch per architecture, see for
 example [here][3].
 
 However this seems rather inconvenient in practice: switches are a
-rather heavy weigth construct from an end-user point of view and this
+rather heavy weight construct from an end-user point of view and this
 will scale poorly with the number of supported architectures --- which
 grows quickly once you start cross-compiling.
 
