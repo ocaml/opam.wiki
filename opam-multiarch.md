@@ -2,6 +2,8 @@
 
 A proposal for *per-switch* multi-architecture support in OPAM. In this proposal multi-architecture builds are handled in a single package universe, that is in a single opam switch. We roughly describe how such a system is supposed to work for packages (which information they get) and what installation means in such an universe.
 
+Discussions [here](https://github.com/ocaml/opam/issues/1536) and [here](http://lists.ocaml.org/pipermail/opam-devel/2015-October/001241.html).
+
 ## Architecture identifiers
 
 Architectures are identified using the same system as [Debian][1] whose
