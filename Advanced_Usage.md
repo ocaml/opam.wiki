@@ -182,7 +182,7 @@ will recompile `<package>` (and its forward dependencies) if needed.
 To unpin a package, simply run:
 
 ```
-opam pin <package> none
+opam pin remove <package>
 ```
 
 You can also pin a package to a specific version: `opam pin <package> <version>`
