@@ -61,7 +61,7 @@ One option is to have a very high version, so that any packages with a lower bou
 
 (that binary is hopefully just a stopgap until the OPAM binary packages become more widely available)
 
-`opam-admin` is installed as part of OPAM, so you'll need to install from source.  However, you don't actually need to create a repository unless you want to host a mirror of the tarballs. Simply try this:
+`opam-admin` is not installed as part of OPAM, so you'll need to install from source.  However, you don't actually need to create a repository unless you want to host a mirror of the tarballs. Simply try this:
 
 ````
 $ mkdir -p my-repo/packages
