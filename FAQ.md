@@ -2,7 +2,7 @@
 
 #### How to upgrade OPAM itself to its latest version ?
 
-In summary: upgrade the OPAM binary to the latest and run `opam update` to update your package descriptions.
+In summary: upgrade the OPAM binary to the latest version and run `opam update` to update your package descriptions.
 
 * Upgrade from source: fetch the latest sources and ./configure && make && sudo make install. If you run into odd build errors from old trees, you may find a make distclean will help before the configure.
 
@@ -10,7 +10,7 @@ In summary: upgrade the OPAM binary to the latest and run `opam update` to updat
 
 * On Debian, packages in *sid* should be fairly up-to-date.
 
-* On the various BSDs, we should have ports when shortly (OPAM mostly works, but many packages are a little broken on the BSDs due to GNU make vs BSD make problems. Easy to fix, but there are a lot of packages to test now).
+* On the various BSDs, we should have ports shortly (OPAM mostly works, but many packages are a little broken on the BSDs due to GNU make vs BSD make problems. Easy to fix, but there are a lot of packages to test now).
 
 #### What are the minimum requirements ?
 
@@ -24,17 +24,17 @@ OPAM should automatically detect that a new version of OCaml has been installed 
 
 With OPAM, you have the ability to create new compiler environments (dubbed 'switches' in the OPAM terminology) by using the `opam switch` command.
 
-You have two kinds of switches: The slow ones, where you install a fresh compiler each time: For instance, `opam switch myswitch --alias-of 4.01.00` will download, compile and install the `4.01.00` compiler into `~/.opam/myswitch/bin/` -- you can have as many `4.01.00` instances as you want, but it can take quite a long time (minutes) to get them ready.
+You have two kinds of switches: The slow ones, where you install a fresh compiler each time: For instance, `opam switch myswitch --alias-of 4.01.0` will download, compile and install the `4.01.0` compiler into `~/.opam/myswitch/bin/` -- you can have as many `4.01.0` instances as you want, but it can take quite a long time (minutes) to get them ready.
 
 However, you can also use the compiler installed on your system and have fast clones. `opam switch myswitch --alias-of system` will use the compiler installed on your system but install all the packages libraries in `~/.opam/myswitch/lib/`.
 
 Remark: `opam switch xxx --alias-of xxx` is equivalent to `opam switch xxx` if `xxx` is not already installed.
 
-#### I have weird checksum errors: where does they come from ?
+#### I have weird checksum errors: where do they come from ?
 
 First of all, you should update your repositories (`opam update`).
 
-If this doesn't work (or if you get the checksum errors while running `opam init`) this comes probably a badly configured proxy cache that is serving stale files. To clear your proxy cache, you can use `wget --no-cache <remote-file>` and then you can retry.
+If this doesn't work (or if you get the checksum errors while running `opam init`) this comes probably from a badly configured proxy cache that is serving stale files. To clear your proxy cache, you can use `wget --no-cache <remote-file>` and then you can retry.
 
 If this doesn't work as well, you can bypass the checksum checks using `-no-checksums`.
 
@@ -98,4 +98,4 @@ The last command will create all the `archives/NAME.VERSION+opam.tar.gz` files, 
 
 Bug reports and feature requests for the OPAM tool should be reported on [OPAM's issue-tracker](https://github.com/ocaml/opam/issues). Packaging issues or requests for a new package can be reported on the [official repository's issue-tracker](https://github.com/ocaml/opam-repository/issues).
 
-General queries for both the tool and the packages can be addressed on the [OCaml-platform mailing-list](http://lists.ocaml.org/listinfo/platform) and insights and evolution of OPAM internals can discussed on the [OPAM-devel mailing-list](http://lists.ocaml.org/listinfo/opam-devel).
+General queries for both the tool and the packages can be addressed on the [OCaml-platform mailing-list](http://lists.ocaml.org/listinfo/platform) and insights and evolution of OPAM internals can be discussed on the [OPAM-devel mailing-list](http://lists.ocaml.org/listinfo/opam-devel).
