@@ -143,7 +143,7 @@ much, but in practice it shouldn't be too bad and keeps the notion of
 "this package is installed in this switch" simple.
 
 So we first try to find the direct set of dependencies of the package
-on each each architecture mentioned in `host-archs`; we union them and
+on each architecture mentioned in `host-archs`; we union them and
 check that the set is consistent, if it's not the package can't be
 installed. If it is we request an install plan for this set on each of the
 architectures union them and check that the results are consistent, we
