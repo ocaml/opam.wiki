@@ -160,7 +160,7 @@ succeeded in the other architectures but as a "noop" install. The
 easiest for this would be to add a new field in `opam` saying that a
 given package is architecture specific:
 ```
-arch-specific: <list of $(ARCH)>`
+arch-specific: <list of $(ARCH)>
 ```
 
 On a given architecture `$(ARCH)` the semantics is as follows.
