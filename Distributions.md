@@ -32,7 +32,7 @@ official packages on most Linux distributions.
 | Ubuntu Linux (PPA) | 1.2.2  | Anil Madhavapeddy (@avsm)| aspcud recommended | [Anil's official OPAM PPA][PPA] [Travis]
 | Exherbo Linux | 1.1.1 | Nicolas Braud-Santoni (@nbraud) | none | [Package page][Exherbo_pkg] (_ocaml-unofficial_)
 | Fedora (18,19,20) | 1.2.0 | Anil Madhavapeddy (@avsm) | aspcud [available][OpenSuse_aspcud] | From [OpenSUSE Build Service][OpenSUSE_page]
-| CentOS (6,7) | 1.2.0 | Anil Madhavapeddy (@avsm) | aspcud [available][OpenSuse_aspcud] | From [OpenSUSE Build Service][OpenSUSE_page]
+| CentOS (6,7) | 1.2.0 | Anil Madhavapeddy (@avsm) | aspcud [available (CentOS 7 only)][OpenSuse_aspcud] | From [OpenSUSE Build Service][OpenSUSE_page]
 | Windows | unsupported yet | | | Some positive reports with cygwin
 
 
