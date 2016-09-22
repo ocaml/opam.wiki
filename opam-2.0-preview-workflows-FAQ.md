@@ -1,0 +1,1 @@
+This document is intended to keep record of the feedback, ideas and useful workflows that come from testers of the opam 2.0 preview release (alpha4), as well as suggestions to improve these workflows
