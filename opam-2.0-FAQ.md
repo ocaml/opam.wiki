@@ -12,3 +12,16 @@ opam install <project-name> --inplace-build
 ```
 
 Then rebuild with `opam upgrade <project-name> --inplace-build`.
+
+### Custom OCaml compiler
+
+Just create an empty switch, and pin the OCaml implementation package to your compiler source dir:
+
+```
+opam switch create ocaml-foo --empty
+opam pin add ocaml-variants.4.03.0+foo ./
+```
+Optionally, you can mark your compiler as "base package", which will make sure opam never proposes to remove it:
+```
+opam switch set-base ocaml-variants
+```
