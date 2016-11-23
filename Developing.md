@@ -88,7 +88,7 @@ official one and handling conflicts if they appear.
 To address issue 2 where the libraries you need are not packaged for
 OPAM, you are encouraged to package them yourself and you will find
 some information on how to create packages in the [OPAM packaging
-tutorial](http://opam.ocamlpro.com/doc/Packaging.html). If the library
+tutorial](http://opam.ocaml.org/doc/Packaging.html). If the library
 or program you are packaging is has versions — that is, there is an
 URL where you can download a specific version of that library, and
 that link points to an archive that does not change with time — this
@@ -210,7 +210,7 @@ version.
 OPAM supports **git and darcs packages**, that is, it is able to use a git or
 darcs repository as a source for a package. You will find how to achieve that
 in the relevant section of the
-[packaging](http://opam.ocamlpro.com/doc/Packaging.html) page of the OPAM
+[packaging](http://opam.ocaml.org/doc/Packaging.html) page of the OPAM
 website, as well as another method if you use *Github* to host your project.
 Support for other VCS might be added in the future.
 
