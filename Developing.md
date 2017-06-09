@@ -152,7 +152,7 @@ since it needs to download and install OCaml 4.00.0 for you. To switch
 back and forth between your compiler instances, do:
 
 ```
-opam list
+opam switch list
 opam switch <alias>
 ```
 
