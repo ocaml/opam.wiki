@@ -160,9 +160,9 @@ to fork a given compiler. The syntax is
 
 ```
 opam switch <version>
-opam switch export -f universe_for_<version>
+opam switch export universe_for_<version>
 opam switch <other-version>
-opam switch import -f universe_for_<version>
+opam switch import universe_for_<version>
 ```
 
 The `import` installs all packages from the file into the currently selected compiler. The above sequence of commands will install all packages installed in the compiler `<version>` into the compiler `<other-version>`.
