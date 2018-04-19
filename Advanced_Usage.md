@@ -4,7 +4,7 @@ This tutorial covers most of the OPAM features you will want to use. For
 a quick overview of most common OPAM commands, the [Basic
 Usage](Basic_Usage.html) tutorial is a good reading. There is also a dedicated
 guide explaining how to [use OPAM efficiently in a development
-workflow](Developing.html).
+workflow](Developing).
 
 ## Updating packages
 
