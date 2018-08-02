@@ -51,7 +51,6 @@ If you can't find latest version packages for your distribution here, see
 [FreeBSD_pkgs]: http://www.freebsd.org/cgi/ports.cgi?query=opam&stype=all
 [Freshports_aspcud]: http://www.freshports.org/math/aspcud/
 [HB_aspcud_rule]: https://github.com/Homebrew/homebrew/blob/master/Library/Formula/aspcud.rb
-[HB_rule]:
 [MP_rule]: https://github.com/macports/macports-ports/blob/master/sysutils/opam/Portfile
 [Mageia_rule]: http://svnweb.mageia.org/packages/cauldron/opam/current/SPECS/opam.spec?view=markup
 [Nix_rules]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/tools/ocaml/opam
