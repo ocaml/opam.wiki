@@ -19,7 +19,7 @@ official packages on most Linux distributions.
 | Ubuntu Linux (16.04,xenial) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs] - bwrap unavailable
 | Ubuntu Linux (17.04,artful) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs]
 | Ubuntu Linux (18.04,bionic) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs]
-| Homebrew (MacOS X)          | -              | Anil Madhavapeddy (@avsm)    | [Package definition(link broken)][HB_rule]
+| Homebrew (MacOS X)          | -              | Anil Madhavapeddy (@avsm)    |
 | Macports (MacOS X)          | 1.2.2          | Perry E. Metzger (@pmetzger) | [Package definition][MP_rule]
 | Arch Linux                  | 1.1.1/2.0.0-rc4| Vincent Bernardoff (?)       | [Package search][Arch_pkgs]
 | Mageia Linux (cauldron)     | 2.0.0-beta6    | nobody                       | [Package definition][Mageia_rule]
@@ -29,13 +29,14 @@ official packages on most Linux distributions.
 
 ### Other
 
-| Distribution                | Latest OPAM | Maintainer                      | Notes |
-|-----------------------------|-------------|---------------------------------|-------|
-| Ubuntu Linux (PPA)          | 1.2.2       | Anil Madhavapeddy (@avsm)       | [Anil's official OPAM PPA][PPA] [Travis]
-| Exherbo Linux               | 1.1.1       | Nicolas Braud-Santoni (@nbraud)?| [Package page][Exherbo_pkg] (_ocaml-unofficial_)
-| CentOS (6,7)                | -           | Anil Madhavapeddy (@avsm)       | [Package search][Centos_pkg]
-| OpenSuse                    | -           | Anil Madhavapeddy (@avsm)       |
-| Windows                     | -           | David Allsop (@dra27)           |
+| Distribution                | Latest OPAM | Maintainer                         | Notes |
+|-----------------------------|-------------|------------------------------------|-------|
+| Ubuntu Linux (PPA)          | 1.2.2       | Anil Madhavapeddy (@avsm)          | [Anil's official OPAM PPA][PPA] [Travis]
+| Exherbo Linux               | 1.1.1       | Nicolas Braud-Santoni (@nbraud) (?)| [Package page][Exherbo_pkg] (_ocaml-unofficial_)
+| CentOS (6,7)                | -           | Anil Madhavapeddy (@avsm)          |
+| OpenSuse                    | -           | Anil Madhavapeddy (@avsm)          |
+| Windows                     | -           | David Allsopp (@dra27)             | [MinGW repo][MinGW_repo] - Andreas Hauptmann (@fdopen)
+
 
 
 If you can't find latest version packages for your distribution here, see
@@ -53,6 +54,7 @@ If you can't find latest version packages for your distribution here, see
 [HB_aspcud_rule]: https://github.com/Homebrew/homebrew/blob/master/Library/Formula/aspcud.rb
 [MP_rule]: https://github.com/macports/macports-ports/blob/master/sysutils/opam/Portfile
 [Mageia_rule]: http://svnweb.mageia.org/packages/cauldron/opam/current/SPECS/opam.spec?view=markup
+[MinGW_repo]: https://github.com/fdopen/opam-repository-mingw
 [Nix_rules]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/tools/ocaml/opam
 [OPAM_install]: https://opam.ocaml.org/doc/Install.html
 [OpenBSD_pkg]: http://ports.su/sysutils/opam,-main
