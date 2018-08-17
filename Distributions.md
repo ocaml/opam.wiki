@@ -31,7 +31,7 @@ official packages on most Linux distributions.
 
 | Distribution                | Latest OPAM | Maintainer                         | Notes |
 |-----------------------------|-------------|------------------------------------|-------|
-| Ubuntu Linux (PPA)          | 1.2.2       | Anil Madhavapeddy (@avsm)          | [Anil's official OPAM PPA][PPA] [Travis]
+| Ubuntu Linux (PPA)          | 2.0.0       | Anil Madhavapeddy (@avsm)          | [Anil's official OPAM PPA][PPA] [Travis] and [discuss post](https://discuss.ocaml.org/t/opam-2-0-experimental-ppas/2446) 
 | Exherbo Linux               | 1.1.1       | Nicolas Braud-Santoni (@nbraud) (?)| [Package page][Exherbo_pkg] (_ocaml-unofficial_)
 | CentOS (6,7)                | -           | Anil Madhavapeddy (@avsm)          |
 | OpenSuse                    | -           | Anil Madhavapeddy (@avsm)          |
