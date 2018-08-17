@@ -18,7 +18,7 @@ official packages on most Linux distributions.
 | Ubuntu Linux (14.04,trusty) | 1.1.1          | -                            | [Package search][Ubuntu_pkgs] - bwrap unavailable
 | Ubuntu Linux (16.04,xenial) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs] - bwrap unavailable
 | Ubuntu Linux (17.04,artful) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs]
-| Ubuntu Linux (18.04,bionic) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs]
+| Ubuntu Linux (18.04,bionic) | 1.2.2          | Anil Madhavapeddy (@avsm)    | [ppa post](https://discuss.ocaml.org/t/opam-2-0-experimental-ppas/2446)
 | Homebrew (MacOS X)          | -              | Anil Madhavapeddy (@avsm)    |
 | Macports (MacOS X)          | 1.2.2          | Perry E. Metzger (@pmetzger) | [Package definition][MP_rule]
 | Arch Linux                  | 1.1.1/2.0.0-rc4| Vincent Bernardoff (@vbmithr)| [Package search][Arch_pkgs]
