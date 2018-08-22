@@ -22,7 +22,7 @@ official packages on most Linux distributions.
 | Homebrew (MacOS X)          | -              | Anil Madhavapeddy (@avsm)    |
 | Macports (MacOS X)          | 1.2.2          | Perry E. Metzger (@pmetzger) | [Package definition][MP_rule]
 | Arch Linux                  | 1.1.1/2.0.0-rc4| Vincent Bernardoff (@vbmithr)| [Package search][Arch_pkgs]
-| Mageia Linux (cauldron)     | 2.0.0-beta6    | David Geiger (@david_david)  | [Package definition][Mageia_rule]
+| Mageia Linux (cauldron)     | 2.0.0          | David Geiger (@david_david)  | [Package definition][Mageia_rule]
 | NixOS                       | 1.2.2          | Henry Till                   | [Package definitions][Nix_rules]
 | FreeBSD                     | 1.2.2          | nobody                       | [Package search][FreeBSD_pkgs]
 | OpenBSD                     | 1.2.2          | Anil Madhavapeddy (@avsm)    | [Package page][OpenBSD_pkg]
