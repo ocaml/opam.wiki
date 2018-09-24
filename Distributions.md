@@ -15,15 +15,16 @@ official packages on most Linux distributions.
 | Debian Linux (8,jessie)     | 1.2.0          | Mehdi Dogguy                 | [Package search][Deb_pkgs]
 | Debian Linux (9,stretch)    | 1.2.2          | Mehdi Dogguy                 | [Package search][Deb_pkgs]
 | Debian Linux (10,buster)    | 1.2.2          | Mehdi Dogguy                 | [Package search][Deb_pkgs]
+| Debian Linux (unstable, sid) | 2.0.0          | Mehdi Dogguy                 | [Package search][Deb_pkgs]
 | Ubuntu Linux (14.04,trusty) | 1.1.1          | -                            | [Package search][Ubuntu_pkgs] - bwrap unavailable
 | Ubuntu Linux (16.04,xenial) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs] - bwrap unavailable
 | Ubuntu Linux (17.04,artful) | 1.2.2          | -                            | [Package search][Ubuntu_pkgs]
 | Ubuntu Linux (18.04,bionic) | 1.2.2          | Anil Madhavapeddy (@avsm)    | [ppa post](https://discuss.ocaml.org/t/opam-2-0-experimental-ppas/2446)
 | Homebrew (MacOS X)          | -              | Anil Madhavapeddy (@avsm)    |
 | Macports (MacOS X)          | 2.0.0          | Perry E. Metzger (@pmetzger) | [Package definition][MP_rule]
-| Arch Linux                  | 1.1.1/2.0.0-rc4| Vincent Bernardoff (@vbmithr)| [Package search][Arch_pkgs]
+| Arch Linux                  | 1.1.1/2.0.0    | Vincent Bernardoff (@vbmithr), Pieter Goetschalckx (@314eter)| [Package search][Arch_pkgs]
 | Mageia Linux (cauldron)     | 2.0.0          | David Geiger (@david_david)  | [Package definition][Mageia_rule]
-| NixOS                       | 1.2.2          | Henry Till                   | [Package definitions][Nix_rules]
+| NixOS                       | 1.2.2/2.0.0    | Henry Till                   | [Package definitions][Nix_rules]
 | FreeBSD                     | 2.0.0          | Hannes Mehnert (@hannesm)    | [Package search][FreeBSD_pkgs]
 | OpenBSD                     | 1.2.2          | Anil Madhavapeddy (@avsm)    | [Package page][OpenBSD_pkg]
 
