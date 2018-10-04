@@ -27,6 +27,7 @@ official packages on most Linux distributions.
 | NixOS                       | 1.2.2/2.0.0    | Henry Till                   | [Package definitions][Nix_rules]
 | FreeBSD                     | 2.0.0          | Hannes Mehnert (@hannesm)    | [Package search][FreeBSD_pkgs]
 | OpenBSD                     | 1.2.2          | Anil Madhavapeddy (@avsm)    | [Package page][OpenBSD_pkg]
+| Fedora 27 +                 | 2.0.0          | Ben Rosser (@TC01)           | [Package page][Fedora_pkg]
 
 ### Other
 
