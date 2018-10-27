@@ -25,7 +25,7 @@ official packages on most Linux distributions.
 | Arch Linux                  | 1.1.1/2.0.0    | Vincent Bernardoff (@vbmithr), Pieter Goetschalckx (@314eter)| [Package search][Arch_pkgs]
 | Mageia Linux (cauldron)     | 2.0.0          | David Geiger (@david_david)  | [Package definition][Mageia_rule]
 | NixOS                       | 1.2.2/2.0.0    | Henry Till                   | [Package definitions][Nix_rules]
-| FreeBSD                     | 2.0.0          | Hannes Mehnert (@hannesm)    | [Package search][FreeBSD_pkgs]
+| FreeBSD                     | 2.0.1          | Hannes Mehnert (@hannesm)    | [Package search][FreeBSD_pkgs]
 | OpenBSD                     | 1.2.2          | Anil Madhavapeddy (@avsm)    | [Package page][OpenBSD_pkg]
 | Fedora 27 +                 | 2.0.0          | Ben Rosser (@TC01)           | [Package page][Fedora_pkg]
 
