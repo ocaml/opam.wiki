@@ -1,4 +1,4 @@
-** This documentation is for OPAM 1.1, which is deprecated **
+**This documentation is for OPAM 1.1, which is deprecated**
 
 opam 1.1 is being frozen, which means that its package repository will no longer
 receive updates.
