@@ -67,6 +67,14 @@ OCaml 4.01.0 and OPAM 1.1.1 are included in Ubuntu Trusty's `universe` repositor
   apt-get install ocaml ocaml-native-compilers camlp4-extra opam
 ```
 
+#### Guix and Guix System
+
+The opam package for guix can be installed with the command:
+
+```
+  guix install opam
+```
+
 ## Binary installer
 
 Pre-compiled versions for most common architectures and OSes are available on [the Github "releases" page](https://github.com/ocaml/opam/releases/latest). We also provide a very simple installer script that will automatically download the right version for you, put it in your binary directory and initialize it.
