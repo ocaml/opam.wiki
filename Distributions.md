@@ -25,6 +25,7 @@ official packages on most Linux distributions.
 | Arch Linux                  | 1.1.1/2.0.0    | Vincent Bernardoff (@vbmithr), Pieter Goetschalckx (@314eter)| [Package search][Arch_pkgs]
 | Mageia Linux (cauldron)     | 2.0.0          | David Geiger (@david_david)  | [Package definition][Mageia_rule]
 | NixOS                       | 1.2.2/2.0.0    | Henry Till                   | [Package definitions][Nix_rules]
+| Gnu Guix                    | 2.0.4          | -                            | [Package definition][Guix_rule]
 | FreeBSD                     | 2.0.3          | Hannes Mehnert (@hannesm)    | [Package search][FreeBSD_pkgs]
 | OpenBSD                     | 1.2.2          | Anil Madhavapeddy (@avsm)    | [Package page][OpenBSD_pkg]
 | Fedora 27 +                 | 2.0.0          | Ben Rosser (@TC01)           | [Package page][Fedora_pkg]
@@ -58,6 +59,7 @@ If you can't find latest version packages for your distribution here, see
 [Mageia_rule]: http://svnweb.mageia.org/packages/cauldron/opam/current/SPECS/opam.spec?view=markup
 [MinGW_repo]: https://github.com/fdopen/opam-repository-mingw
 [Nix_rules]: https://github.com/NixOS/nixpkgs/tree/master/pkgs/development/tools/ocaml/opam
+[Guix_rule]: https://git.savannah.gnu.org/cgit/guix.git/tree/gnu/packages/ocaml.scm#n428
 [OPAM_install]: https://opam.ocaml.org/doc/Install.html
 [OpenBSD_pkg]: http://ports.su/sysutils/opam,-main
 [OpenSUSE_aspcud]: https://build.opensuse.org/package/show/home:ocaml/aspcud
