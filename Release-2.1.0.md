@@ -32,10 +32,10 @@
 * Interleaving fetch & install
 * (notes: outbound priority queue for 2.2: dune opam file generation, and opam supporting multiple archive mirrors)
 
-#### Manual (and website)
+#### Doc & manual
 
-* [ ] Are the new features documented in the manual
-* [ ] Blog post introducing new features
+* [X] Are the new features documented in the manual
+* [X] Blog post introducing new features
 
 ### To Beta
 
@@ -55,10 +55,10 @@
 
 * Does this impact camelus?
 
-#### Manual (and website)
+#### Doc & manual
 
-* [ ] Are the new features documented in the manual
-* [ ] Blog post introducing new features
+* [X] Are the new features documented in the manual
+* [X] Blog post introducing new features
 
 ### To Release Candidate
 
@@ -88,7 +88,8 @@
 * [ ] Are we definitely on the latest versions of them all
 * [ ] Check `make cold` for the OCaml version used for bootstrap
 
-#### Manual (and website)
+#### Doc & manual
+
 * [ ] Are the new features documented in the manual
 * [ ] Blog post introducing new features
 
