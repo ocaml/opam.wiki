@@ -23,14 +23,15 @@
 * opam-lock
 * subdir pins
 * Switch invariants
-
-  * System compiler upgrades work.
-  * Compiler upgrades should work for minor versions.
-  * Opam switch create is more expressive.
-
+  - System compiler upgrades work.
+  - Compiler upgrades should work for minor versions.
+  - Opam switch create is more expressive.
 * Update repo loading: more performant
 * Interleaving fetch & install
-* (notes: outbound priority queue for 2.2: dune opam file generation, and opam supporting multiple archive mirrors)
+
+Outbound priority queue for 2.2:
+- dune opam file generation
+- opam supporting multiple archive mirrors
 
 #### Doc & manual
 
@@ -43,10 +44,10 @@
 
 * [ ]  Do the ocaml-ci-scripts work against it?
 
-  * Our opam-repo CI strategy is also written down (do we test incoming PRs on both 2.1 and 2.0?).
-  * Dra: So 2.0.x is an LTS, 2.1.x is not a LTS?
-  * Do not use “lts” term, use maintenance branches instead
-  * @dra27/@avsm - promoting my ppa to something autobuilt
+  * opam-repository testing:
+   - [ ] rebuild containers to have both 2.0 and 2.1 branch binaries
+   - [ ] run most builds on 2.1, but do a basic installation on 2.0
+   - [ ] does new opam depext work
 
 *  Docker containers rebuilding with the alpha?
 
@@ -64,7 +65,7 @@
 
 #### More large testing, users test and report issues
 
-* [ ] All reported error fixed
+* [ ] All reported error fixed or moved to outbound queue
 * [ ] @altgr - regenerate graph of users, verify that opam 1.2.2 is fully EOL
 
 #### Users have manually verified their requested features work in beta
@@ -75,7 +76,7 @@
 
 * [ ] opam-publish
 * [ ] dune-release
-* [ ] test depext doesn’t regress (@altgr)
+* [ ] test depext doesn’t regress alongside builtin depext (@altgr)
 * [ ] camelus
 
 #### Opam dependencies up-to-date
