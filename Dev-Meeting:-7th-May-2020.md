@@ -1,0 +1,14 @@
+# Opam Dev Meeting (7th May 2020)
+
+## Agenda
+
+- Labelling issues for release; what is our convention? Is the milestone in sync?
+- Labelling priority issues (e.g. from opam-repository team)
+- What known issues are missing and need to be filed (such as verbose output from solver)
+- What's missing from our CI matrix? 
+  - Use FreeBSD Cirrus/Travis support?
+- Take decisions on outstanding issues:
+  - what to do about opam depext changing semantics from 2.0 to 2.1
+  - `opam install` behaviour with default lockfiles.
+  - opam binary installer not installing opam-installer.
+- Progress reports on release checklist from everyone.
