@@ -42,7 +42,7 @@ _Note: this can be used as a template for specific release_
 
 * Does this impact camelus?
 
-#### Manual (and website)
+#### Manual (and website)
 
 * [ ] Are the new features documented in the manual
 * [ ] Blog post introducing new features
