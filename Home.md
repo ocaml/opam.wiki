@@ -7,4 +7,4 @@ and release processes.
 
 # Release Management
 
-
+* [General Release Process](https://github.com/ocaml/opam/wiki/Release-process)
