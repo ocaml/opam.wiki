@@ -23,9 +23,9 @@ _Note: this can be used as a template for specific release_
 
 #### Priority features requested by users are present
 
-* _list_
+* list
 
-#### Manual (and website)
+#### Manual (and website)
 
 * [ ] Are the new features documented in the manual
 * [ ] Blog post introducing new features
