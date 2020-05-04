@@ -3,7 +3,7 @@
 ## Agenda
 
 - Labelling issues:
- *for 2.1.0 release; what is our convention? Is the milestone in sync?
+ * for 2.1.0 release; what is our convention? Is the milestone in sync?
  * priority issues (e.g. from opam-repository team)
  * outbound priority issues for 2.2, is there a milestone/label for this?
 - What known issues are missing and need to be filed (such as verbose output from solver)
