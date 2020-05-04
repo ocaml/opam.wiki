@@ -12,3 +12,4 @@
   - `opam install` behaviour with default lockfiles.
   - opam binary installer not installing opam-installer.
 - Progress reports on the [2.1.0 release checklist](https://github.com/ocaml/opam/wiki/Release-2.1.0) from everyone.
+- If there is time: general issue tracker sweep (defer to next meeting if not).
