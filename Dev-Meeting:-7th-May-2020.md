@@ -11,4 +11,4 @@
   - what to do about opam depext changing semantics from 2.0 to 2.1
   - `opam install` behaviour with default lockfiles.
   - opam binary installer not installing opam-installer.
-- Progress reports on release checklist from everyone.
+- Progress reports on the [2.1.0 release checklist](https://github.com/ocaml/opam/wiki/Release-2.1.0) from everyone.
