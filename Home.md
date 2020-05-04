@@ -8,3 +8,4 @@ and release processes.
 # Release Management
 
 * [General Release Process](https://github.com/ocaml/opam/wiki/Release-process)
+  - [opam 2.1.0 release process](https://github.com/ocaml/opam/wiki/Release-2.1.0)
