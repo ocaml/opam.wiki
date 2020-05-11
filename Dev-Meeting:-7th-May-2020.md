@@ -21,7 +21,7 @@
 
 Taken by @dra27, edited by @avsm
 
-​## @avsm issue closing
+## issue closing
 
 General move to close down issues to have a more focussed issue tracker
 - @avsm Need an issue triage prior to beta
