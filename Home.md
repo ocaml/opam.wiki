@@ -7,6 +7,9 @@ and release processes.
 * [7th May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting:-7th-May-2020)
 * [15th May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting:-15th-May-2020)
 
+# Feature Specifications
+
+* [opam depext integration]
 
 # Release Management
 
