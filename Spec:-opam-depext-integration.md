@@ -6,7 +6,7 @@ This feature  aims to integrate the external opam-depext plugin directly into th
 
 ## Status
 
-- Committed for opam 2.1.0
+- Committed for inclusion in opam 2.1.0
 - Refining the defaults for opam 2.1.0~beta, so the implementation is still subject to change.
 
 ## Usecases
