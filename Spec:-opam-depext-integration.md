@@ -1,5 +1,3 @@
-# spec: opam-depext integration
-
 This feature  aims to integrate the external opam-depext plugin directly into the opam client. This will have the following benefits:
 
 - External dependency installation works directly via `opam install` rather than requiring an additional `opam depext` subcommand which does not implement the full set of `opam install` options.
