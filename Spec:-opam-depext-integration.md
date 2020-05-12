@@ -4,6 +4,11 @@ This feature  aims to integrate the external opam-depext plugin directly into th
 
 - User installations will be faster as the solver no longer needs to be invoked twice (once by depext and once by opam itself)
 
+## Status
+
+- Committed for opam 2.1.0
+- Refining the defaults for opam 2.1.0~beta, so the implementation is still subject to change.
+
 ## Usecases
 
 All of the current usecases of the opam depext plugin need to be supported. 
