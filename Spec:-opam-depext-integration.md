@@ -72,6 +72,8 @@ There is currently a clean separation between `opam depext` (which can elevate o
 
 This feature combines them both, and so we need to clearly communicate when administrator privileges will be invoked by an `opam install`.
 
+Using `sudo` on shared infrastructure such as a university machine will also fail badly. Therefore, the defaults need to be clear that administrator privilege is not required by default.
+
 ### Performance
 
 Previously, the user could control when the system package manager would be invoked. In some cases (such as Homebrew), this can be quite a slow process.  In the case of CI systems, having an ordered set of commands instead of just one helps with caching build results.
