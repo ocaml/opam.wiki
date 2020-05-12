@@ -3,7 +3,9 @@
 ## Agenda
 
 - Report on actions progress from previous meeting
-  * TODO fill in
+  * @avsm: creation of ocaml-opam org to move repos into
+  * @avsm: creation of draft specs for opam 2.1
+  * TODO fill in rest
 - Decision: labels for the project
 - Decision: opam-depext defaults
 - Discuss: opam-lock semantics
