@@ -44,7 +44,7 @@ General move to close down issues to have a more focussed issue tracker
 - **Actions:** sweep of the labels (@avsm)
 - Using locked issues initially - then open them for discussion later
 - **Action: ** @avsm will create the initial priority issues and then others chime in to edit them later
-​
+
 ## Missing issues
 
 - @avsm asking what is on todo which isn't on issue list
@@ -53,7 +53,8 @@ General move to close down issues to have a more focussed issue tracker
 - @dra27 suggesting self-assigning issues to offload todo lists
 - @avsm creating a milestone for 2.2.0~alpha milestone - e.g. for dune generation feature
 - **Action: ** @rjbou to check for missing issues on todo list and file on public tracker
-​
+- Note @rjbou: there are few things in personal notes
+
 ## Outstanding issues
 
 ### depext
