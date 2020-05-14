@@ -28,10 +28,31 @@
   - Opam switch create is more expressive.
 * Update repo loading: more performant
 * Interleaving fetch & install
+* Better switch creation local compiler handling
+
 
 Outbound priority queue for 2.2:
 - dune opam file generation
 - opam supporting multiple archive mirrors
+
+### New options/commands
+
+* `opam install --check <pkg>`
+* `opam install <pkg> --ignore-conflicts --deps-only`
+* `opam show --just-file <file>`
+* `opam show --all-versions <pkg>`
+* `opam show --sort <pkg>`
+* `opam lint --check-upstream`
+* `opam list xxx --silent`
+* `opam env --check`
+* `opam switch export --freeze`
+* `opam switch export --full`
+
+### Noteworthy fixes/updates
+
+* Several working-dir fixes
+* New lint checks
+
 
 #### Doc & manual
 
