@@ -6,6 +6,8 @@ This feature  aims to integrate the external opam-depext plugin directly into th
 
 - Better user feedback in the event of an error involving a missing external system dependency.
 
+- User choice in the face of multiple external dependencies (MySql vs MariaDB)
+
 ## Status
 
 - Committed for inclusion in opam 2.1.0
