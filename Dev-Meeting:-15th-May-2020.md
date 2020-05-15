@@ -9,9 +9,17 @@
     * `best-effort` ui: display ignored packages
     * add a way to add lint via api (for camelus/opam-publsh, issue already opened on the latter)
   * @avsm dev reports
-- Decision: labels for the project
-- Decision: opam-depext defaults
-- Discuss: opam-lock semantics
+- Decision
+ - labels for the project (https://github.com/ocaml/opam/labels).
 - Discuss: security implications of https://github.com/ocaml/opam/pull/4166
   * fixed in https://github.com/ocaml/opam/pull/4197
 - Decision: when to schedule issue cleanup and activate bot
+
+Feature Dive:
+- opam-depext spec: https://github.com/ocaml/opam/wiki/Spec:-opam-depext-integration
+
+Find owners for these specs:
+- opam-lock
+- subdir pins
+- switch invariants
+- better switch creation for local compilers
