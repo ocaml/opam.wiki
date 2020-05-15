@@ -19,7 +19,7 @@ Feature Dive:
 - opam-depext spec: https://github.com/ocaml/opam/wiki/Spec:-opam-depext-integration
 
 Find owners for these specs:
-- opam-lock
-- subdir pins
-- switch invariants
-- better switch creation for local compilers
+- opam-lock: opam team (#3734)
+- subdir pins: @hnrgrgr/tezos team
+- switch invariants: @dra27/@altgr (part of windows too)
+- better switch creation for local compilers: comes with switch invariant, related to #3713 @lpw25, #3708 @avsm, and #3932 @vogler
