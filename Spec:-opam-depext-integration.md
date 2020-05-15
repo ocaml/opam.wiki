@@ -80,6 +80,67 @@ Previously, the user could control when the system package manager would be invo
 
 Therefore, it is important to have some specific control over when the depext functionality is invoked.
 
+### Choice
+
+One example of a tricky package is `mysql`, since it has the possibility of compiling with either MariaDB or MySQL.  Currently, this fails:
+
+```
+$ opam install mysql
+The following actions will be performed:
+  ∗ install conf-mariadb 2     [required by mysql]
+  ∗ install mysql        1.2.4
+===== ∗ 2 =====
+
+The following system packages will first need to be installed:
+    mariadb-connector-c
+Do you want to continue? [Y/n] y
+
+<><> Handling external dependencies <><><><><><><><><><><><><><><><><><><><>  🐫 
+Let opam run your package manager to install the required system packages? [Y/n] y
+<...>
+- ==> Pouring mariadb-connector-c-3.1.7.mojave.bottle.tar.gz
+- 🍺  /usr/local/Cellar/mariadb-connector-c/3.1.7: 31 files, 1MB
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><>  🐫 
+∗ installed conf-mariadb.2
+⬇ retrieved mysql.1.2.4  (https://ygrek.org/p/release/ocaml-mysql/ocaml-mysql-1.2.4.tar.gz)
+[ERROR] The compilation of mysql.1.2.4 failed at "make".
+
+#=== ERROR while compiling mysql.1.2.4 ========================================#
+# context     2.1.0~alpha | macos/x86_64 | ocaml-base-compiler.4.10.0 | file:///Users/avsm/src/git/ocaml/opam-repository
+# path        ~/.opam/4.10.0/.opam-switch/build/mysql.1.2.4
+# command     ~/.opam/opam-init/hooks/sandbox.sh build make
+# exit-code   2
+# env-file    ~/.opam/log/mysql-61660-d2d111.env
+# output-file ~/.opam/log/mysql-61660-d2d111.out
+### output ###
+# [...]
+# #define String_val(x) ((const char *) Bp_val(x))
+#                       ^
+# /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/secure/_string.h:62:27: note: expanded from macro 'memcpy'
+#                 __builtin___memcpy_chk (dest, __VA_ARGS__, __darwin_obsz0 (dest))
+#                                         ^~~~
+# mysql_stubs.c:903:1: warning: missing field 'fixed_length' initializer [-Wmissing-field-initializers]
+# };
+# ^
+# fatal error: too many errors emitted, stopping now [-ferror-limit=]
+# 8 warnings and 20 errors generated.
+# make[1]: *** [mysql_stubs.o] Error 2
+# make: *** [byte-code-library] Error 2
+```
+
+This is because we need to provide a choice of which depexts to install:
+
+```
+  ("conf-mariadb" | "conf-mysql")
+```
+
+similar to Debian's alternatives.  The two depexts develop at a different pace.
+
 ## Implementation
 
-* TODO <describe the current implementation here>
+* TODO current implementation of opam install
+
+* TODO disabling/enabling
+
+* TODO automation behaviour
