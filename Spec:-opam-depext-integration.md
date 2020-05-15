@@ -12,6 +12,7 @@ This feature  aims to integrate the external opam-depext plugin directly into th
 
 - Committed for inclusion in opam 2.1.0
 - Refining the defaults for opam 2.1.0~beta, so the implementation is still subject to change.
+- @rjbou is adding implementation. Previously, @avsm did first cut, discussed in dev meeting.
 
 ## Usecases
 
@@ -146,3 +147,9 @@ similar to Debian's alternatives.  The two depexts develop at a different pace.
 * TODO disabling/enabling
 
 * TODO automation behaviour
+
+### Changes from 2.1 alpha to beta
+
+- make "no" the default in the prompt.
+- if "yes" is selected, somehow make the user aware of the other choices?
+- better discovery of `opam option` needed somewhere.
