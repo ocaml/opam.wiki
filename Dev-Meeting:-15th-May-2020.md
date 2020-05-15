@@ -8,7 +8,7 @@
   * @rjbou: to check for missing issues on todo list
     * `best-effort` ui: display ignored packages
     * add a way to add lint via api (for camelus/opam-publsh, issue already opened on the latter)
-  * TODO fill in rest
+  * @avsm dev reports
 - Decision: labels for the project
 - Decision: opam-depext defaults
 - Discuss: opam-lock semantics
