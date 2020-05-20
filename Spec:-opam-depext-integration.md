@@ -142,11 +142,278 @@ similar to Debian's alternatives.  The two depexts develop at a different pace.
 
 ## Implementation
 
-* TODO current implementation of opam install
+### What is added with depexts
 
-* TODO disabling/enabling
+* on switch load (computation of available packages), a call to sysPM to retrieve available packages status: installed, available, notfound
+* check that installed packages don't have their sysdep not installed → message + marked for reinstall
+* on install
+  * check for sysdep of package to install
+  * if sysdep not found → fail with not found
+  * if sysdep available →  propose to install sysdep
+  * if sysdep installed → no op
 
-* TODO automation behaviour
+### Scenarios
+
+Generated from master, inluding PR #4194 & #4191.
+
+Simple missing sysdep
+
+```
+$ ./opam install conf-bmake
+The following actions will be performed:
+∗ install conf-bmake 1.0
+
+The following system packages will first need to be installed:
+bmake
+
+<><> Handling external dependencies <><><><><><><><><><><><><><><><><><><><><><>
+Let opam run your package manager to install the required system packages? [Y/n] y
++ /usr/bin/sudo "apt-get" "install" "bmake"
+[sudo] password for xxx:
+- Reading package lists...
+- Building dependency tree...
+- Reading state information...
+- The following NEW packages will be installed:
+-   bmake
+- 0 upgraded, 1 newly installed, 0 to remove and 0 not upgraded.
+[...]
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed conf-bmake.1.0
+Done.
+```
+
+Missing sysdep of already installed package
+
+```
+$ apt remove bmake
+$ opam install ago
+
+<><> Synchronising pinned packages ><><><><><><><><><><><><><><><><><><><><><><>
+[ago.0.4] synchronised (no changes)
+
+[WARNING] Opam package conf-bmake.1.0 depends on the following system package that can no longer be found: bmake
+The following actions will be performed:
+∗ install ago 0.4*
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed ago.0.4
+Done.
+```
+
+Install package that have a not found sysdep
+
+```
+$ OPAMEDITOR='sed -i -e "s/\[\"bmake/[\"XXX/"' ./opam pin edit conf-bmake
+Package conf-bmake is not pinned. Edit as a new pinning to version 1.0? [Y/n] y
+Press enter to start "sed -i -e "s/\[\"bmake/[\"XXX/"" (this can be customised by setting EDITOR or OPAMEDITOR)...
+[WARNING] The opam file didn't pass validation:
+error 53: Mismatching 'extra-files:' field: "detect_program.sh"
+Proceed anyway ('no' will re-edit)? [Y/n] y
+You can edit this file again with "opam pin edit conf-bmake", export it with "opam show conf-bmake --raw"
+conf-bmake is now pinned locally (version 1.0)
+[ERROR] Package conf-bmake.1.0 depends on the unavailable system package 'XXX'.You can use `--no-depexts' to attempt installation anyway.
+No package build needed.
+Nothing to do.
+
+$ ./opam install broken
+The following dependencies couldn't be met:
+- broken → bsdowl >= 3.0.0 → conf-bmake
+depends on the unavailable system package 'XXX', you can use `--assume-depexts' to attempt installation anyway.
+
+No solution found, exiting
+```
+
+Don't let sysPM run by answering no
+
+```
+$ opam install conf-bmake
+The following actions will be performed:
+∗ install conf-bmake 1.0
+
+The following system packages will first need to be installed:
+bmake
+
+<><> Handling external dependencies <><><><><><><><><><><><><><><><><><><><><><>
+Let opam run your package manager to install the required system packages? [Y/n] n
+[NOTE] Use 'opam option depext-run-installs=false' if you don't want to be prompted again.
+This command should get the requirements installed:
+
+    apt-get install bmake
+
+You may now install the packages manually on your system.
+When you are done: check again and continue? [Y/n] Y ### NO OP DONE
+
+The following remain to be installed: bmake
+When you are done: check again and continue? [Y/n] y ### INSTALLED REQUIRED PACKAGE
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed conf-bmake.1.0
+Done.
+```
+
+Answer no to all questions
+
+```
+$ opam install conf-bmake
+The following actions will be performed:
+  ∗ install conf-bmake 1.0
+
+The following system packages will first need to be installed:
+    bmake
+
+<><> Handling external dependencies <><><><><><><><><><><><><><><><><><><><><><>
+Let opam run your package manager to install the required system packages? [Y/n] n
+[NOTE] Use 'opam option depext-run-installs=false' if you don't want to be prompted again.
+This command should get the requirements installed:
+
+    apt-get install bmake
+
+You may now install the packages manually on your system.
+When you are done: check again and continue? [Y/n] n
+Do you want to attempt to proceed anyway? [y/N] n
+You can retry with '--assume-depexts' to skip this check, or run 'opam option depext=false' to permanently disable handling of system packages altogether.
+```
+
+Missing sysdep, don't let sysPM run, install anyway. On success, sysdep added to `depext-bypass` switch option.
+
+```
+$ ./opam option depext-bypass --sw current
+[]
+
+$ OPAMEDITOR='sed -i -e "s/.*\/detect.*/[\"echo\" \"FOO\"]/"' ./opam pin edit conf-bmake
+Package conf-bmake is not pinned. Edit as a new pinning to version 1.0? [Y/n] y
+[WARNING] conf-bmake's opam file has uncommitted changes, using the versioned one
+Press enter to start "sed -i -e "s/.*\/detect.*/[\"echo\" \"FOO\"]/"" (this can be customised by setting EDITOR or OPAMEDITOR)...
+[WARNING] The opam file didn't pass validation:
+    error 53: Mismatching 'extra-files:' field: "detect_program.sh"
+Proceed anyway ('no' will re-edit)? [Y/n] y
+You can edit this file again with "opam pin edit conf-bmake", export it with "opam show conf-bmake --raw"
+conf-bmake is now pinned locally (version 1.0)
+The following actions will be performed:
+  ∗ install conf-bmake 1.0*
+
+The following system packages will first need to be installed:
+    bmake
+Do you want to continue? [Y/n] y
+
+<><> Handling external dependencies <><><><><><><><><><><><><><><><><><><><><><>
+Let opam run your package manager to install the required system packages? [Y/n] n
+[NOTE] Use 'opam option depext-run-installs=false' if you don't want to be prompted again.
+This command should get the requirements installed:
+
+    apt-get install bmake
+
+You may now install the packages manually on your system.
+When you are done: check again and continue? [Y/n] n
+Do you want to attempt to proceed anyway? [y/N] y
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed conf-bmake.1.0
+[NOTE] Add system package bmake to switch 'depext-bypass' field
+Done.
+
+$ ./opam option depext-bypass --sw current
+["bmake"]
+```
+
+Same as previous, with `--assume-depexts`
+
+```
+$ ./opam option depext-bypass --sw current
+[]
+
+$ OPAMEDITOR='sed -i -e "s/.*\/detect.*/[\"echo\" \"FOO\"]/"' ./opam pin edit conf-bmake -n
+[...]
+conf-bmake is now pinned locally (version 1.0)
+
+$ ./opam install conf-bmake --assume-depexts
+The following actions will be performed:
+  ∗ install conf-bmake 1.0*
+
+The following system packages will first need to be installed:
+    bmake
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed conf-bmake.1.0
+[NOTE] Add system package bmake to switch 'depext-bypass' field
+Done.
+
+$ ./opam option depext-bypass --sw current
+["bmake"]
+
+./opam remove conf-bmake
+The following actions will be performed:
+  ⊘ remove conf-bmake 1.0*
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+⊘ removed   conf-bmake.1.0
+Done.
+
+$ ./opam install conf-bmake
+The following actions will be performed:
+  ∗ install conf-bmake 1.0*
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed conf-bmake.1.0
+Done.
+
+```
+
+Option `depext-cannot-install`
+
+```
+$ OPAMEDITOR='sed -i -e "s/.*\/detect.*/[\"echo\" \"FOO\"]/"' ./opam pin edit conf-bmake -n
+[...]
+conf-bmake is now pinned locally (version 1.0)
+
+$ ./opam option depext-cannot-install ## default
+false
+
+$ ./opam option depext-cannot-install=true
+Set to 'true' the field depext-cannot-install in global configuration
+
+$ ./opam install conf-bmake
+[ERROR] Package conf-bmake depends on the unavailable system package 'bmake'. You can use `--no-depexts' to attempt installation anyway.
+
+$./opam install conf-bmake --no-depexts
+The following actions will be performed:
+  ∗ install conf-bmake 1.0*
+
+<><> Processing actions <><><><><><><><><><><><><><><><><><><><><><><><><><><><>
+∗ installed conf-bmake.1.0
+Done.
+
+$ ./opam option depext-bypass --sw current
+[]
+```
+
+Option `depext-run-installs`
+
+```
+$ ./opam option depext-run-installs ## default
+true
+
+$ ./opam option depext-run-installs=false
+Set to 'false' the field depext-run-installs in global configuration
+
+$ ./opam install conf-bmake
+The following actions will be performed:
+  ∗ install conf-bmake 1.0
+
+The following system packages will first need to be installed:
+    bmake
+
+<><> Handling external dependencies <><><><><><><><><><><><><><><><><><><><><><>
+This command should get the requirements installed:
+
+    apt-get install bmake
+
+You may now install the packages on your system.
+When you are done: check again and continue? [Y/n] n
+Do you want to attempt to proceed anyway? [y/N] n
+You can retry with '--assume-depexts' to skip this check, or run 'opam option depext=false' to permanently disable handling of system packages altogether.
+```
 
 ### Changes from 2.1 alpha to beta
 
