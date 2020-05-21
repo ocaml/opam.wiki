@@ -10,6 +10,7 @@ and release processes.
 # Feature Specifications
 
 * [opam depext integration](https://github.com/ocaml/opam/wiki/Spec:-opam-depext-integration)
+* [opam lock integration](https://github.com/ocaml/opam/wiki/Spec:-opam-lock)
 
 # Release Management
 
