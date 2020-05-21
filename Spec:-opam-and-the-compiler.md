@@ -1,5 +1,7 @@
 Opam is primarily a tool to manage installation of OCaml packages, but it is also used to manage compilers and different build environments. In opam 2.0 and higher, compilers are exposed as a normal package (so that a package can just depend on `ocaml >= 4.08.0`), but the OCaml compilers are special citizens of the opam ecosystem.  Here are some scenarios we need to support well for opam 2.1:
 
+# Usecases
+
 ## Trying a compiler patch
 
 * “A” works on a compiler feature. They push their changes to a git branch on a fork of the compiler. They call for testers.
@@ -8,7 +10,7 @@ Opam is primarily a tool to manage installation of OCaml packages, but it is als
   - Some packages can explicitly be available only for this forked compiler.
   - A reference (such as a branch name) is a moving target, so there are ways for B to know which particular commit their switch points to, and to update this reference.
 
-### Example use cases
+Some example usecases:
 
 - Multicore (https://github.com/ocaml-multicore/ocaml-multicore) is a forked version of the OCaml compiler. This provides a way for users to test it. Library authors can use this to publish packages that depend on multicore features.
 - Each PR against ocaml/ocaml is a patched version. This provides a way to test each individual PR.
@@ -35,3 +37,6 @@ Depending on the kind of changes made on the compiler, two workflows are possibl
 
 - Not committed for a release
 - Authorship: @emillon @avsm
+
+# Implementation
+
