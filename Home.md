@@ -11,6 +11,7 @@ and release processes.
 
 * [opam depext integration](https://github.com/ocaml/opam/wiki/Spec:-opam-depext-integration)
 * [opam lock integration](https://github.com/ocaml/opam/wiki/Spec:-opam-lock)
+* [working with the OCaml compiler](https://github.com/ocaml/opam/wiki/Spec:-opam-and-the-compiler)
 
 # Release Management
 
