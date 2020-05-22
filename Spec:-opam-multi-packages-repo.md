@@ -33,6 +33,7 @@ $ opam install . --recursive
   some dependencies can have broken opam files (.e.g the test of
   dune-configurator). We should use the same mechanism as `dune` to
   tag vendored dependencies.
+  > AltGr > "does not work as expected", could you elaborate on what you would expect ? I find it difficult to make sense of pinning a package with vendored dependencies. Maybe they are git clones and you want to make them separate pins ? Or should they be ignored ?
 
 - Issue: `opam` is scanning `_build` so it will get duplicated opam files
 
@@ -41,6 +42,7 @@ $ opam install . --recursive
 - Issue: apparently there is some pinning going on, but there is no way
   to set the options (and there might be some cryptic messages related
   to `--working-dir`)
+  > AltGr > Could you elaborate on the specific messages that you found cryptic ?
 
 ### Install one / a subset
 
