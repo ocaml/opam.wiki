@@ -83,3 +83,9 @@ $ opam pin add <name>.<version> <url> --subpath=<path>
 ### Publishing
 
 Question: do we need to add a new file in the opam file to select the subdir?
+
+# Example Projects
+
+## Tezos
+
+Tezos has opam files in subdirectories, since they have ~50 opam packages and so they cannot sit in the root.  See [opam-repository issue](https://github.com/ocaml/opam-repository/pull/16215#pullrequestreview-395396703)
