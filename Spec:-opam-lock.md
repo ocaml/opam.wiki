@@ -55,3 +55,4 @@ Running `opam lock` will generate `*.opam.locked` from `*.opam` with the followi
 * Consider: having lock-files as overlay to avoid duplication (the locked file would only contain e.g. `depends`, `conflicts`...)
 
 * Concern: portability of lock-files: some packages might be OS-specific, how could we keep that flexibility while still using the lock file ?
+  - idea: when locking, analyse where os/arch/etc. variables appeared in the dependency tree or availability ; either drop those, or better, add filters to the resulting locked depends; (but then, what to do when re-running on another setup ? Automatically add a disjunction ?)
