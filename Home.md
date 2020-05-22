@@ -10,10 +10,16 @@ and release processes.
 
 # Feature Specifications
 
+## Opam 2.1
+
 * [opam depext integration](https://github.com/ocaml/opam/wiki/Spec:-opam-depext-integration)
 * [opam lock integration](https://github.com/ocaml/opam/wiki/Spec:-opam-lock)
 * [working with the OCaml compiler](https://github.com/ocaml/opam/wiki/Spec:-opam-and-the-compiler)
 * [Better support for multi-packages repositories](https://github.com/ocaml/opam/wiki/Spec:-opam-multi-packages-repo)
+
+## Opam 2.2
+
+## Opam 3.0
 
 # Release Management
 
