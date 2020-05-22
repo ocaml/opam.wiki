@@ -19,7 +19,7 @@ and release processes.
 
 ## Opam 2.2
 
-Priority issue we are designing for opam 2.2 are tracked [here](https://github.com/ocaml/opam/projects/2).
+Priority issues we are designing for opam 2.2 are tracked [here](https://github.com/ocaml/opam/projects/2).
 
 # Release Management
 
