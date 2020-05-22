@@ -51,3 +51,7 @@ Running `opam lock` will generate `*.opam.locked` from `*.opam` with the followi
   - `opam pin .`: ?
 
   I'd say making it the default for local switches and using `switch create` or `install` seems like a good middle-ground; but we should be extremely careful with moving defaults. And have a `[NOTE]` advertising the auto-lock.
+
+* Consider: having lock-files as overlay to avoid duplication (the locked file would only contain e.g. `depends`, `conflicts`...)
+
+* Concern: portability of lock-files: some packages might be OS-specific, how could we keep that flexibility while still using the lock file ?
