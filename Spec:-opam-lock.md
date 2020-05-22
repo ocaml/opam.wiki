@@ -17,6 +17,8 @@ It is very common in other package managers like `npm`, so we use the same term 
 
 1. Using `opam switch create . --locked` / `opam install . --locked` on a fresh clone will use the lock-file, thus enforce the same versions of all dependencies to be used.
 
+[@avsm q - lockfile might be created on macOS, and then used on Linux]
+
 ### CI
 
 On the CI, it's expected to use the lock-file to check against the versions of the dependencies we care about, and for better reproducibility. Just adding `--locked` to the `switch create` command should be enough.
