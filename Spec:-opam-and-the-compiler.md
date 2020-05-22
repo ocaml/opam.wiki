@@ -25,7 +25,7 @@ This story is very similar to the previous one, considering the whole release cy
 
 An alternative way to look at this is that prereleases are normal compiler versions (like 4.10.0), except that they are not picked by default by the solver. Pypi, npm, rubygems, etc have similar features (this could be applied to packages as well but is out of scope for this story).
 
-## Using a local compiler to build local projects
+## Using a locally built compiler to build local projects
 
 Somebody develops a feature on the ocaml repository (compiler or standard library) and wants to use it in a local project. They can set up an opam switch that uses the corresponding compiler. This work does not have to be pushed anywhere. It is possible to install packages in this switch.
 
