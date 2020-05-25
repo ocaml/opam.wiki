@@ -25,3 +25,6 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 
 * [General Release Process](https://github.com/ocaml/opam/wiki/Release-process)
   - [opam 2.1.0 release process](https://github.com/ocaml/opam/wiki/Release-2.1.0)
+
+# Test an opam feature
+* [How to](https://github.com/ocaml/opam/wiki/Test-an-opam-feature.md)
