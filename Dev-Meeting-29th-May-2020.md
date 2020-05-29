@@ -28,7 +28,7 @@ Attendees: @samoht @rjbou @altgr @dra27 @avsm @emillon
 ​
 @avsm Generally note that specs are about user workflows, rather than features (so, for example, compiler pinning and switch invariants overlap in terms of implementation). @samoht notes users will care about how to install a system compiler (and that that hasn't changed) rather than that they're using the new advanced feature of switch invariants.
 ​
-### opam-lock
+### [opam-lock](https://github.com/ocaml/opam/wiki/Spec-for-opam-lock-integration)
 ​
 - @AltGr - not sure exactly what we want to have working for 2.1.
 - @avsm - Architectural idea is that `opam lock` should do the complete solving stage and so that when the lockfile is used all that is done is evaluating variables (`os`, `arch`, etc.).
@@ -49,7 +49,7 @@ Attendees: @samoht @rjbou @altgr @dra27 @avsm @emillon
 ​
 Conclusion: @AltGr to iterate back on the implementation with the two usecases in mind, and bring it back to the dev meeting.
 ​
-### Compiler spec
+### [Compiler spec](https://github.com/ocaml/opam/wiki/Spec-for-working-with-the-OCaml-compiler)
 ​
 - @emillon introduced spec. @avsm on multicore, note instructions: https://github.com/ocaml-multicore/ocaml-multicore/blob/parallel_minor_gc/ocaml-variants.opam. @rjbou several PRs related to this to unbreak assume-built. This workflow is critical to the compiler dev team as well, so high priority for 2.1
 ​
@@ -69,7 +69,7 @@ Conclusion: @AltGr to iterate back on the implementation with the two usecases i
 ​
 - @rjbou - looking into mariadb/mysql issue. @AltGr clarifying that the issue is that user has MySQL installed, but opam could select conf-mariadb and then uninstall MySQL.
 ​
-### multi-repo spec
+### [multi-repo spec](https://github.com/ocaml/opam/wiki/Spec-for-opam-multi-packages-repo)
 ​
 - `opam install .` everything gets pinned as wanted. Missing is `opam install . --deps-only` which would be used, for example, to set-up dune builds but this doesn't pin properly.
 ​
