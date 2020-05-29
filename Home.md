@@ -12,10 +12,14 @@ and release processes.
 
 ## Opam 2.1
 
+### In Progress
+
 * [[Spec for opam depext integration]]
 * [[Spec for opam lock integration]]
 * [[Spec for working with the OCaml compiler]]
 * [[Spec for opam multi packages repo]]
+
+### Committed
 
 ## Opam 2.2
 
