@@ -3,7 +3,7 @@ and release processes.
 
 # Dev Meetings
 
-* [29th April 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting-29th-April-2020)
+* [[Dev Meeting 29th April 2020]]
 * [7th May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting-7th-May-2020)
 * [15th May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting-15th-May-2020)
 * [22nd May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting-22nd-May-2020)
