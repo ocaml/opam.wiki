@@ -82,3 +82,8 @@ Conclusion: @AltGr to iterate back on the implementation with the two usecases i
 ​
 - @avsm moving main repos to ocaml-opam today
 - @AltGr to move Camelus.
+
+## Minimum OCaml version to build 2.1
+
+- No objection to 4.08.1
+- @avsm @dra27 to work with @misterda to get opam master branch compiling with modern dune and refreshed depexts. make cold needs to be updated to 4.10.0
