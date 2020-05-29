@@ -18,6 +18,8 @@
 
 # Detailed Notes
 ​
+Attendees: @samoht @rjbou @altgr @dra27 @avsm @emillon
+
 ## Blockers
 - @AltGr @avsm - opam.ocaml.org Dockerfile nearly ready; expecting to have something ready today. **Edit: in fact, the test run completed and passed during the meeting**
 - @rjbou - only remaining tasks on the alpha->beta switch is CI; other tasks need adding? Tasks should be added on https://github.com/ocaml/opam/wiki/Release-2.1.0. @avsm specs need to be finalised - so that's the main item before we can progress to beta. @rjbou suggests adding a checklist of the specs to the 2.1.0 release page; all agree that would be very useful.
