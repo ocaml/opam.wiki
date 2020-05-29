@@ -23,6 +23,12 @@ It is very common in other package managers like `npm`, so we use the same term 
 
 On the CI, it's expected to use the lock-file to check against the versions of the dependencies we care about, and for better reproducibility. Just adding `--locked` to the `switch create` command should be enough.
 
+### Out of scope 
+
+#### Work in an installed switch
+
+Dev meeting: for 2.2, out of scope for 2.1. But need to find a user.
+
 ## Implementation
 
 ### Format for lock files
