@@ -11,4 +11,7 @@
   * Recursive pinning spec
 - New specs
   * lint moving to a plugin for independent releases
-- opam build: shift to 4.08 minimum and refresh build for dune build support
+- Platform
+  * @MisterDa is working on Windows compilation
+  * opam build: shift to 4.08 minimum and refresh build for dune build support
+  * Also for Windows https://github.com/ocaml/opam/pull/4137
