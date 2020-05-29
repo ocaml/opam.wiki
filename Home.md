@@ -7,6 +7,8 @@ and release processes.
 * [[Dev Meeting 7th May 2020]]
 * [[Dev Meeting 15th May 2020]]
 * [[Dev Meeting 22nd May 2020]]
+* [[Dev Meeting 29th May 2020]]
+* [[Dev Meeting 5th June 2020]]
 
 # Feature Specifications
 
