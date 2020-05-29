@@ -4,18 +4,18 @@ and release processes.
 # Dev Meetings
 
 * [[Dev Meeting 29th April 2020]]
-* [7th May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting-7th-May-2020)
-* [15th May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting-15th-May-2020)
-* [22nd May 2020](https://github.com/ocaml/opam/wiki/Dev-Meeting-22nd-May-2020)
+* [[Dev Meeting 7th May 2020]]
+* [[Dev Meeting 15th May 2020]]
+* [[Dev Meeting 22nd May 2020]]
 
 # Feature Specifications
 
 ## Opam 2.1
 
-* [opam depext integration](https://github.com/ocaml/opam/wiki/Spec:-opam-depext-integration)
-* [opam lock integration](https://github.com/ocaml/opam/wiki/Spec:-opam-lock)
-* [working with the OCaml compiler](https://github.com/ocaml/opam/wiki/Spec:-opam-and-the-compiler)
-* [Better support for multi-packages repositories](https://github.com/ocaml/opam/wiki/Spec:-opam-multi-packages-repo)
+* [[Spec for opam depext integration]]
+* [[Spec for opam lock integration]]
+* [[Spec for working with the OCaml compiler]]
+* [[Spec for opam multi packages repo]]
 
 ## Opam 2.2
 
