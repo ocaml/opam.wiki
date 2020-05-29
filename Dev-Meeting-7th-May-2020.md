@@ -19,7 +19,7 @@
 
 # Meeting Notes
 
-Taken by @dra27, edited by @avsm
+Attendees: @rjbou @avsm @dra27 @altgr @samoht. Notes taken by @dra27, edited by @avsm
 
 ## issue closing
 
