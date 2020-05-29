@@ -44,7 +44,8 @@ Proposed workflow, from compiler author's perspective:
 
 # Status
 
-- Not committed for a release
+- Under discussion for opam 2.1 inclusion. Not committed yet.
+- Feature design in progress.
 - Authorship: @emillon @avsm
 
 # Implementation
