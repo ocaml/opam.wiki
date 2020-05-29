@@ -12,7 +12,7 @@ and release processes.
 
 ## Opam 2.1
 
-### In Progress
+### In Progress
 
 * [[Spec for opam depext integration]]
 * [[Spec for opam lock integration]]
