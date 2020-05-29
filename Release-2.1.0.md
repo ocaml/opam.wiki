@@ -53,13 +53,17 @@ Outbound priority queue for 2.2:
 * Several working-dir fixes
 * New lint checks
 
-
-#### Doc & manual
+#### Doc & manual
 
 * [X] Are the new features documented in the manual
 * [X] Blog post introducing new features
 
 ### To Beta
+
+#### Issues/PR
+
+* [ ] [Milestone](https://github.com/ocaml/opam/milestone/31) all green
+* [ ] [Project](https://github.com/ocaml/opam/projects/1) all done
 
 #### CI infrastructure for opam repository is running the alpha.
 
