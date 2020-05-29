@@ -33,6 +33,15 @@ Depending on the kind of changes made on the compiler, two workflows are possibl
 - For changes that do not affect the compilation, it is possible to install the compiler in place without recompiling all installed packages.
 - In the general case, if compilation changes, it is possible to rebuild all affected packages.
 
+Proposed workflow, from compiler author's perspective:
+
+- Hacking in ocaml, tree is configured and built
+- Do something to set-up a (local?) switch (at present `opam switch create …` and `opam pin add --inplace-build`)
+- Test packages
+- Hack on the tree
+- Something simple to update the opam view (e.g. `opam update`)
+- Some way to update but _not_ rebuild everything (e.g. for an error message which is updated)
+
 # Status
 
 - Not committed for a release
