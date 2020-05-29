@@ -13,7 +13,7 @@ Opam is primarily a tool to manage installation of OCaml packages, but it is als
 Some example usecases:
 
 - Multicore (https://github.com/ocaml-multicore/ocaml-multicore) is a forked version of the OCaml compiler. This provides a way for users to test it. Library authors can use this to publish packages that depend on multicore features. (see [instructions](https://github.com/ocaml-multicore/ocaml-multicore/blob/parallel_minor_gc/ocaml-variants.opam))
-- Each PR against ocaml/ocaml is a patched version. This provides a way to test each individual PR.
+- Each PR against ocaml/ocaml is a patched version. This provides a way to test each individual PR.  There used to be a [GitHub sync](https://github.com/avsm/opam-sync-github-prs) that was discontinued due to solver overload when added.
 
 ## Trying a compiler prerelease
 
