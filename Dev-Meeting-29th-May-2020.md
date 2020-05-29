@@ -59,7 +59,7 @@ Conclusion: @AltGr to iterate back on the implementation with the two usecases i
 ​
 @rjbou - other question is using a locally-built compiler as a system compiler. @avsm noting that th version wants to match up (e.g. a multicore compiler wants to be `ocaml-system.4.10.0+multicore`). @AltGr at present that's definitely not easy. Distinction for the spec is using a locally _installed_ vs locally _built_.
 ​
-### depext spec
+### [depext spec](https://github.com/ocaml/opam/wiki/Spec-for-opam-depext-integration)
 ​
 - @avsm Fourth point for 2.1-beta adding in `--only-depexts` or equivalent option to install only the depexts.
 
@@ -80,12 +80,14 @@ Conclusion: @AltGr to iterate back on the implementation with the two usecases i
 - @avsm moving `opam lint` out to a plugin to make it easier to extend without needing an opam release.
 - Consensus from all that this would be useful. 
 ​
+> @rjbou > Before that add a way to add additional lints in opam lib. Main linting remains in opam
+
 ## Repository moving
-​
+
 - @avsm moving main repos to ocaml-opam today
 - @AltGr to move Camelus.
 
-## Minimum OCaml version to build 2.1
+## Minimum OCaml version to build 2.1
 
 - No objection to 4.08.1
 - @avsm @dra27 to work with @misterda to get opam master branch compiling with modern dune and refreshed depexts. make cold needs to be updated to 4.10.0
