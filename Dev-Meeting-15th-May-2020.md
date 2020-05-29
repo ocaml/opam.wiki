@@ -26,6 +26,8 @@ Find owners for these specs:
 
 # Meeting Notes
 
+Attendees: @rjbou @avsm @dra27 @altgr @samoht. Notes taken by @dra27, edited by @avsm
+
 ## @avsm creating a new GitHub org.
 
 - ocaml-opam organisation created to house opam-rt, etc. ocaml/opam and ocaml/opam-file-format staying where they are - just the dependencies. 
