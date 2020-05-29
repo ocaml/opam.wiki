@@ -15,6 +15,8 @@
 
 # Notes
 ​
+Attendees: @rjbou @avsm @dra27 @altgr @samoht. Notes taken by @dra27, edited by @avsm
+
 ## OCaml platform and other high-level things
 - Springing out of the OCaml Release Readiness work, can shortly introduce a `platform` "meta" package in opam-repository soon which "locks" the releases of the tools. 
 ​
