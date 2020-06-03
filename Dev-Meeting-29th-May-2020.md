@@ -80,7 +80,7 @@ Conclusion: @AltGr to iterate back on the implementation with the two usecases i
 - @avsm moving `opam lint` out to a plugin to make it easier to extend without needing an opam release.
 - Consensus from all that this would be useful. 
 ​
-> @rjbou > Before that add a way to add additional lints in opam lib. Main linting remains in opam
+> @rjbou > ~Before that add a way to add additional lints in opam lib. Main linting remains in opam~ everything is already here for
 
 ## Repository moving
 
