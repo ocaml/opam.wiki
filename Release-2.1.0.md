@@ -58,12 +58,26 @@ Outbound priority queue for 2.2:
 * [X] Are the new features documented in the manual
 * [X] Blog post introducing new features
 
-### To Beta
+### To Alpha2
+
+* Write specs
+  * [ ] depext
+  * [ ] opam-lock
+  * [ ] subdir pins
+  * [ ] compiler
+
 
 #### Issues/PR
 
 * [ ] [Milestone](https://github.com/ocaml/opam/milestone/31) all green
-* [ ] [Project](https://github.com/ocaml/opam/projects/1) all done
+* [ ] [Project](https://github.com/ocaml/opam/projects/1) alpha2 done
+
+### To Beta
+
+#### Issues/PR
+
+* [ ] [Milestone](https://github.com/ocaml/opam/milestone/36) all green
+* [ ] [Project](https://github.com/ocaml/opam/projects/1) abeta done
 
 #### CI infrastructure for opam repository is running the alpha.
 
@@ -83,8 +97,8 @@ Outbound priority queue for 2.2:
 
 #### Doc & manual
 
-* [X] Are the new features documented in the manual
-* [X] Blog post introducing new features
+* [ ] Are the new features documented in the manual
+* [ ] Blog post introducing new features
 
 ### To Release Candidate
 
