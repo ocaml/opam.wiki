@@ -42,6 +42,51 @@ Proposed workflow, from compiler author's perspective:
 - Something simple to update the opam view (e.g. `opam update`)
 - Some way to update but _not_ rebuild everything (e.g. for an error message which is updated)
 
+## Using a locally installed compiler to build local projects
+
+Somebody builds an ocaml compiler and installs it somewhere (using make
+install). They can create a switch that uses this install as the compiler.
+It is possible to install packages in this switch.
+It is similar to the above workflow, except that it only works on a locally
+installed compiler, rather than locally built. There might not be a
+corresponding source tree.
+Same properties as above apply (it is possible to do a shallow, unsafe update
+through the equivalent of make install, or a deep, safe update that will rebuild
+everything).
+
+## Feature list
+
+### Testing changes on the ocaml compiler
+
+(corresponding to "Trying a compiler patch" and "Trying a compiler prelease" above)
+
+- [ ] It is possible to create a switch that uses a unreleased version as a compiler
+- [ ] Packages can be installed in this switch
+- Sources
+  + [ ] Source can be identified by a commit number (e.g. user/ocaml#abcd1234)
+  + [ ] Source can be identified by release name (e.g. 4.11-rc1)
+  + [ ] Source can be identified by tag name (e.g. 4.11-rc1)
+  + [ ] Source can be identified by branch name (e.g. user/ocaml#unbox-int32)
+  + [ ] Source can be identified by PR number (e.g. PR#1234 or ocaml-multicore PR#1234)
+  + [ ] Some sources are marked as stable versions and can be selected by default
+    Concretely, creating an opam switch could default to the latest stable
+    version such as 4.10 without being impacted by the existence of a 4.11-rc1
+    version that compares greater.
+  + [ ] It is possible to get what stable name corresponds to the moving name of the origin
+    Ex: switch follows user/ocaml#unbox-int32, binaries correspond to commit abcd1234)
+- Updates
+  + [ ] It is possible to change what source a switch uses
+    Ex: move from 4.11-rc1 to 4.11-rc2
+  + [ ] Moving names can be updated
+    Resolve moving name now and rebuild packages
+  + [ ] Rebuilds can be bypassed
+    If the change does not modify compilation (messages changed for example),
+    the compiler can be updated in place in an efficient way. This can be unsafe.
+  + [ ] Installed files can change
+    If the previous state installed the full set of compilers and the new state
+    installs just the bytecode compiler, the previous outdated compilers are
+    removed in the process.
+
 # Status
 
 - Under discussion for opam 2.1 inclusion. Not committed yet.
