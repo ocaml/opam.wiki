@@ -3,6 +3,7 @@
 - Review last week's blockers
   * beta checklist agreement (https://github.com/ocaml/opam/wiki/Release-2.1.0#to-beta)
   * opam-lock for @AltGr (on list below to discuss)
+  * opam file format; who is releasing it?
 - Spec Review
   * High level question: how to tie issues ("feature wish") to specs on the wiki
   * Lock file spec
