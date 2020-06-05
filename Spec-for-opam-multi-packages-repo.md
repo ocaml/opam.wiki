@@ -1,5 +1,3 @@
-## Better management of multi-packages repositories
-
 It has always been been very common to define multiple opam packages
 into the same Git repository. With `dune`, this is becoming the norm:
 `dune` does not distinguish between internal packages (those defined
@@ -13,6 +11,57 @@ packages `p1` and `p2`. However, most of the `opam` command only
 see top-level opam packages which make it difficult to compose
 repositories transparently.
 
+This feature aims to improve the management of repositories with
+multiple packages. This will have the following benefits:
+
+- users will be able to organise their repository tree as they want
+  (not requiring to put all the opam files at the root);
+
+- which in term will lead to better composability and flexibitly :
+  it won't make a difference if big projects are splitted into
+  multiple repositories or is organised as a mono-repo.
+
+- better consistency and compatibility with `dune`, which doesn't
+  distinguish between internal and external packages (as opam 2.0 do)
+  and which allow projects to *vendor* their external packages to form
+  a monorepo.
+
+## Status
+
+- Partial support already in 2.0
+- Full support committed for inclusion in opam 2.1.0;
+- opam 2.1.0~alpha implementation mostly focus on the pinning
+  use-case;
+- Refining the workflow for opam 2.1.0~beta, so the implementation is
+  still subject to change.
+
+## Usecases
+
+- use: pin and install a subset of the packages from a remote
+  repository; including in the `pin-depends` field
+- dev: clone the repo locally, install all the dependencies and
+  build the local packages manually (e.g. `dune build`)
+- publish: publish a subset of the packages to opam-repository
+
+### Pin and install a subset of packages
+
+### Install all the dependencies
+
+### Publish of subset of the packages
+
+## Design Considerations
+
+### Interaction with dune vendoring
+
+### Interaction with opam-lock
+
+### opam-file format update?
+
+## TODO
+
+TODO: need some clean-up / re-ordering
+
+
 The 2.1 release of `opam` ensure that each opam sub-command can
 consider all the opam packages present in a repository, even they are
 not present at the top-level.
@@ -21,7 +70,9 @@ rjbou > Note that it is a pinning feature before to be an install feature. The
 install features come directly from the already present automatic pinning on
 some cases.
 
-### Install All
+### Install all the packages of a local repository
+
+The user is clonning the repository
 
 To install all the packages of the current repository:
 
@@ -61,6 +112,8 @@ $ opam install . --recursive
   > rjbou > It is here the same behavior than `opam install .`, there is some
   pinning done, but if you want to give pinning option, it is better to use pin
   command
+
+
 
 ### Install one / a subset
 
