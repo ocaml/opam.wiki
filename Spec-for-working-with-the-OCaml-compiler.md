@@ -58,6 +58,8 @@ everything).
 
 ### Testing changes on the ocaml compiler
 
+Issue in ocaml: https://github.com/ocaml/opam/issues/4220
+
 (corresponding to "Trying a compiler patch" and "Trying a compiler prelease" above)
 
 - [ ] It is possible to create a switch that uses a unreleased version as a compiler
