@@ -1,4 +1,4 @@
-# Agenda (WIP)
+# Agenda
 
 - Review last week's blockers
   * beta checklist agreement (https://github.com/ocaml/opam/wiki/Release-2.1.0#to-beta)
