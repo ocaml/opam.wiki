@@ -103,6 +103,7 @@ Example of command-line workflows:
 
 ```
 $ git clone <repo> && cd repo/
+$ opam switch create . --no-install # D1.1 (OK)
 $ opam install --deps --with-tests  . # D1 (OK)
 $ dune build
 ```
