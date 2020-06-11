@@ -9,15 +9,33 @@ It is very common in other package managers like `npm`, so we use the same term 
 * It seems the feature is still little-known and under-used. Check for ① discoverability concerns, and ② usability issues.
 
 ## Usecases
-### Get started working on a project
+### Lock-file generation (was in `opam-lock` plugin)
 
-1. Running `opam lock` will create `foo.opam.locked` from `foo.opam`. The file is a copy of the original, but where all dependencies are made strict.
+The basic usage is to reproduce an existing, known-good compilation setup (like e.g. `npm` does). From such a setup, run:
 
-1. That lock-file is expected to be checked-in.
+```
+opam lock
+```
 
-1. Using `opam switch create . --locked` / `opam install . --locked` on a fresh clone will use the lock-file, thus enforce the same versions of all dependencies to be used.
+from the package source directory. This will create "lock-files", _i.e._ in our case a copy of existing package definitions with:
+- a `.locked` suffix appended
+- dependencies made strict (_e.g._ `depends: "foo" {>= "2"}` will become `depends: "foo" {= "2.7"}` if `foo.2.7` is installed in the current switch) ; more details in `Implementation` below
 
-[@avsm q - lockfile might be created on macOS, and then used on Linux]
+It is expected for applications to commit these files to version-control. It makes much less sense for libraries.
+
+### Lock-file usage (already in opam 2.0)
+
+There are mainly two use-cases:
+1. For onboarding developpers: so they can get started from the known-good setup (or for developpers who got a broken dependency configuration and want to quickly get back to a working one)
+1. For CI:
+  - when generating artifacts/deployments, or production in general, you want to use the known-good dependency configuration
+  - when testing, it can make sense also, but testing against the latest versions of the dependencies (without the lock-file) also makes sense, esp. if you publish on opam-repository
+
+Usage is basically:
+* `opam install/upgrade/pin --locked` (**ongoing discussion:** forbid this usage and force users to delete/recreate their switch)
+* `opam switch create DIR --locked` (see considerations below about making it the default in this case)
+
+Opam already does discovery of package definitions in the sources of pinned packages. This alters this behaviour by preferring the file with suffix `.locked` if it exists. Since this file contains the constrained dependencies, it will force the same setup to be reproduced.
 
 ### CI
 
@@ -28,6 +46,13 @@ On the CI, it's expected to use the lock-file to check against the versions of t
 #### Work in an installed switch
 
 Dev meeting: for 2.2, out of scope for 2.1. But need to find a user.
+
+### Caveats
+
+1. Opam files of dependencies are not registered: sensitive to changes in package definitions / differing repositories setups. `opam switch export|import` might be more suited for cases where this is a problem.
+1. Lock files are generated on a given arch/os setup, and may not be applicable on a different one. This is only a limitation of lock-file _generation_, since opam files have the required expressivity.
+   * Workaround: fine-tune the `locked` file manually. `--best-effort` might help using the incorrect lock-file.
+   * Possible improvement (2.2): make the lock-file generation more clever (preserve arch/os related filters), and allow _incremental_ generation from different arch/os combinations
 
 ## Implementation
 
@@ -60,5 +85,7 @@ Running `opam lock` will generate `*.opam.locked` from `*.opam` with the followi
 
 * Consider: having lock-files as overlay to avoid duplication (the locked file would only contain e.g. `depends`, `conflicts`...)
 
-* Concern: portability of lock-files: some packages might be OS-specific, how could we keep that flexibility while still using the lock file ?
-  - idea: when locking, analyse where os/arch/etc. variables appeared in the dependency tree or availability ; either drop those, or better, add filters to the resulting locked depends; (but then, what to do when re-running on another setup ? Automatically add a disjunction ?)
+* Bypassing the solver: it was discussed, for consumers of lock-files and from-scratch switch creation, to bypass the solver
+  - if the lock-file includes the complete dependency tree, we can disable the call to the proper solver and only use the opam/dose libs (almost: it seems at the moment lock-files stop before the compiler by default ?).
+    this change would have _no impact whatsoever_ on the user, if all pre-conditions are met.
+  - it could be interesting to add a check on switch creation, ensuring that what is getting installed is _exactly_ what is specified in the lock-file and no more.
