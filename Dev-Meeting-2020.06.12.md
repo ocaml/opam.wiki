@@ -12,4 +12,4 @@
 
 # Notes
 
-Present: @dra27 @rjbou @avsm @altgr @samoht. Notes by @dra27 edited by @avsm
+Present: @dra27 @rjbou @avsm @altgr @samoht @emillon. Notes by @dra27 edited by @avsm
