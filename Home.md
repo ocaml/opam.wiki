@@ -3,12 +3,12 @@ and release processes.
 
 # Dev Meetings
 
-* [[Dev Meeting 29th April 2020]]
-* [[Dev Meeting 7th May 2020]]
-* [[Dev Meeting 15th May 2020]]
-* [[Dev Meeting 22nd May 2020]]
-* [[Dev Meeting 29th May 2020]]
-* [[Dev Meeting 5th June 2020]]
+* [[Dev Meeting 2020.04.29]]
+* [[Dev Meeting 2020.05.07]]
+* [[Dev Meeting 2020.05.15]]
+* [[Dev Meeting 2020.05.22]]
+* [[Dev Meeting 2020.05.29]]
+* [[Dev Meeting 2020.06.05]]
 
 # Feature Specifications
 
