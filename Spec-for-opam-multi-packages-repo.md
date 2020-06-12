@@ -195,6 +195,10 @@ Tezos has opam files in subdirectories, since they have ~50 opam
 packages and so they cannot sit in the root. See [opam-repository
 issue](https://github.com/ocaml/opam-repository/pull/16215#pullrequestreview-395396703)
 
+## Jane Street
+
+*@avsm Can we install dev packages with `--rec` where it picks up dev dependencies from the monorepo.*
+
 ## Tests
 
 There is a testcase on
