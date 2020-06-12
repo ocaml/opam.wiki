@@ -19,11 +19,14 @@ and release processes.
 
 * [[Spec for opam lock integration]]
 * [[Spec for working with the OCaml compiler]]
-* [[Spec for opam multi packages repo]]
 
 ### Committed
 
 * [[Spec for opam depext integration]]
+
+### Pushed to opam 2.2
+
+* [[Spec for opam multi packages repo]]
 
 ## Opam 2.2
 
