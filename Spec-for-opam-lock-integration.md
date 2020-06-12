@@ -23,6 +23,8 @@ from the package source directory. This will create "lock-files", _i.e._ in our 
 
 It is expected for applications to commit these files to version-control. It makes much less sense for libraries.
 
+*@avsm: what about multi repo: any way to lock just one package?*
+
 ### Lock-file usage (already in opam 2.0)
 
 There are mainly two use-cases:
