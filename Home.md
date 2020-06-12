@@ -9,6 +9,7 @@ and release processes.
 * [[Dev Meeting 2020.05.22]]
 * [[Dev Meeting 2020.05.29]]
 * [[Dev Meeting 2020.06.05]]
+* [[Dev Meeting 2020.06.12]]
 
 # Feature Specifications
 
