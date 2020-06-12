@@ -24,6 +24,7 @@ from the package source directory. This will create "lock-files", _i.e._ in our 
 It is expected for applications to commit these files to version-control. It makes much less sense for libraries.
 
 *@avsm: what about multi repo: any way to lock just one package?*
+*@avsm: can we mark a binary only package?*
 
 ### Lock-file usage (already in opam 2.0)
 
@@ -42,6 +43,8 @@ Opam already does discovery of package definitions in the sources of pinned pack
 ### CI
 
 On the CI, it's expected to use the lock-file to check against the versions of the dependencies we care about, and for better reproducibility. Just adding `--locked` to the `switch create` command should be enough.
+
+*@avsm: need to modify ci scripts to test both locked (default) and unlocked (allowed_failure)*
 
 ### Out of scope 
 
