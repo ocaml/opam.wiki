@@ -46,6 +46,8 @@ On the CI, it's expected to use the lock-file to check against the versions of t
 
 *@avsm: need to modify ci scripts to test both locked (default) and unlocked (allowed_failure)*
 
+*@avsm: lockfiles not used by default currently. Users create a switch for the application in a fresh switch. This needs to be tested as well.*
+
 ### Out of scope 
 
 #### Work in an installed switch
@@ -94,3 +96,5 @@ Running `opam lock` will generate `*.opam.locked` from `*.opam` with the followi
   - if the lock-file includes the complete dependency tree, we can disable the call to the proper solver and only use the opam/dose libs (almost: it seems at the moment lock-files stop before the compiler by default ?).
     this change would have _no impact whatsoever_ on the user, if all pre-conditions are met.
   - it could be interesting to add a check on switch creation, ensuring that what is getting installed is _exactly_ what is specified in the lock-file and no more.
+
+* lockfiles as default for 2.1? Not for 2.1 until we see it evolve more at scale. Document workflow, let ecosystem adapt and then consider default change.
