@@ -8,6 +8,8 @@ It is very common in other package managers like `npm`, so we use the same term 
 * The interface and user-experience are really similar in 2.0 and 2.1, unless we decide to no longer need `--locked` to be always specified (see below)
 * It seems the feature is still little-known and under-used. Check for ① discoverability concerns, and ② usability issues.
 
+* @avsm : learn-ocaml, irmin-unix, janestreet releases core
+
 ## Usecases
 ### Lock-file generation (was in `opam-lock` plugin)
 
