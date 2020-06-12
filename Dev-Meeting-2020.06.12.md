@@ -9,6 +9,8 @@
   * Recursive pinning spec
 - New specs
   * user-setup moved to ocaml-opam
+- Switch invariants
+  * add a mechanism to add a version constraint to work with the compiler scheme
 
 # Notes
 
