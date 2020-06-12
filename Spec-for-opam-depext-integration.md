@@ -420,3 +420,6 @@ You can retry with '--assume-depexts' to skip this check, or run 'opam option de
 - make "no" the default in the prompt.
 - if "yes" is selected, somehow make the user aware of the other choices?
 - better discovery of `opam option` needed somewhere.
+- opam install `--depext-only` now exists
+- removal from the request ...
+- keep opam depext plugin
