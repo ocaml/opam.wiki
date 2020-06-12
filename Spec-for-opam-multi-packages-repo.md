@@ -92,6 +92,7 @@ $ opam pin add foo-lwt.1.2 <repo> --rec # U4 (NEW: --rec SEMANTICS)
 $ opam pin add --with-version 1.2 <repo> # U5 (NEW: --with-version; and scan
                                                the full repo for opam files )
 ```
+> @AltGr > `opam pin list` is already taken, and overloading it could be confusing. How about `opam pin scan` ?
 
 ### Install all the dependencies
 
