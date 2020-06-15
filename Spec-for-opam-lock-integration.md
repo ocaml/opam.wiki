@@ -12,8 +12,7 @@ The feature consists of two parts:
   * Lock files are just normal opam format files, so this feature is (at its simplest) the ability to select alternatively named opam files.
 - **Generating** lockfiles has been released as the `opam-lock` plugin in 2.0.0. Doing it now in opam allows finer control and led to small improvements.
 
-* The interface and user-experience are really similar in 2.0 and 2.1, unless we decide to no longer need `--locked` to be always specified (see below)
-* It seems the feature is still little-known and under-used. Check for ① discoverability concerns, and ② usability issues.
+The interface and user-experience are really similar in 2.0 and 2.1, unless we decide to no longer need `--locked` to be always specified (see below). It seems the feature is still little-known and under-used. Check for ① discoverability concerns, and ② usability issues.
 
 * @avsm : learn-ocaml, irmin-unix, janestreet releases core
 
