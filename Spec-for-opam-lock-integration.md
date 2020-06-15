@@ -3,8 +3,15 @@ This feature aims at easier replication of working development environments for 
 It is very common in other package managers like `npm`, so we use the same term "lock files" here.
 
 ## Status
-* Using lock-files is implemented since 2.0
-* Generating them has been tested as a plugin in 2.0. Doing it in opam allows finer control and led to small improvements
+
+The feature consists of two parts:
+
+- **Using** a lockfile involves creating a separate `foo.opam.locked` file, which is an alternate opam file with more constrained dependencies.  The `opam install --locked` option activates the alternative file, and the suffix can be overridden via `--lock-suffix=SUFFIX`.
+  * Using lock-files like this is implemented since opam 2.0.0.
+  * The user can have multiple alternate opam lock files, and select across them by varying the suffix.
+  * Lock files are just normal opam format files, so this feature is (at its simplest) the ability to select alternatively named opam files.
+- **Generating** lockfiles has been released as the `opam-lock` plugin in 2.0.0. Doing it now in opam allows finer control and led to small improvements.
+
 * The interface and user-experience are really similar in 2.0 and 2.1, unless we decide to no longer need `--locked` to be always specified (see below)
 * It seems the feature is still little-known and under-used. Check for ① discoverability concerns, and ② usability issues.
 
