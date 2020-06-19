@@ -1,0 +1,15 @@
+# Agenda
+
+- Review last week's blockers
+  - (none)
+- Spec Review
+  * Lock file spec 
+  * Depext spec
+  * Compiler spec
+  * Recursive pinning spec
+- Discussion
+  * binary packages
+
+# Notes
+
+Present: @@rjbou @avsm @altgr @samoht @emillon. Notes by @dra27 edited by @avsm
