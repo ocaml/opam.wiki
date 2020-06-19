@@ -8,8 +8,8 @@
   * Compiler spec
   * Recursive pinning spec
 - Discussion
-  * binary packages
+  * binary packages 
 
 # Notes
 
-Present: @@rjbou @avsm @altgr @samoht @emillon. Notes by @dra27 edited by @avsm
+Present: @rjbou @avsm @altgr @samoht @emillon.
