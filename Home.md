@@ -3,6 +3,8 @@ and release processes.
 
 # Dev Meetings
 
+* [[Dev Meeting 2020.06.26]]
+* [[Dev Meeting 2020.06.19]]
 * [[Dev Meeting 2020.06.12]]
 * [[Dev Meeting 2020.06.05]]
 * [[Dev Meeting 2020.05.29]]
