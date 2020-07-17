@@ -39,9 +39,12 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 
 - opam lint and camelus combined to a plugin
 
+- [[opam-2.2-slides.pdf]]
+
 # Release Management
 
 * [General Release Process](https://github.com/ocaml/opam/wiki/Release-process)
   - [opam 2.1.0 release process](https://github.com/ocaml/opam/wiki/Release-2.1.0)
 
 * [[How to test an opam feature]]
+
