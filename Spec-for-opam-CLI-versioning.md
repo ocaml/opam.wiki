@@ -38,6 +38,7 @@ Checking the CLI version must be the first task opam performs. `--cli` must be p
 ```bash
 if ! opam --cli=2.2 ; then
   echo 'Need at least opam 2.2'
+  exit 1
 fi
 ```
 - Otherwise, `opam` behaves as for a bad option value. For `OPAMCLI=2.2 opam` (i.e. `OPAMCLI` at fault and no `--cli` given), the text below shall say `OPAMCLI: invalid value...`:
