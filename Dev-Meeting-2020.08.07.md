@@ -8,7 +8,9 @@ Agenda:
 - opam bin 
 - opam 2.1: status
   - @avsm can we not include opam-installer in images?
+  - 2.1 alpha3 scheduler
 - opam 2.2: recap features/roadmap for OCaml Workshop talk
+- progress on opam solver survey
 
 ## Notes
 
