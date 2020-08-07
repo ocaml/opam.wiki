@@ -4,7 +4,7 @@ Agenda:
   - disable sandboxing PR: witing for dra & mato
   - infrastructure move, can we disable logs  (@avsm)
 - opam cli spec
-- ocaml compiler plugim
+- ocaml compiler plugin
 - opam bin 
 - opam 2.1: status
   - @avsm can we not include opam-installer in images?
