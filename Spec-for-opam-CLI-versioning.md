@@ -57,3 +57,5 @@ Having successfully parsed the CLI version, this information is used not only to
 - If a feature is actually to be removed completely at some point, then in that version the item becomes unavailable with a warning: `The explode sub-command will be removed in a future release of opam. You may still access it by specifying --cli=2.4`. Note this makes trivial changes like renaming or enhancing an option easy, but purposefully makes the use of features canned for destruction with new features difficult.
 
 There should be no reason ever to remove these alterations - we might at a major version bump stop displaying the information about old options in `--help` (but still support the clear error messages for them). One benefit of this approach is that we will never _accidentally_ re-use an option.
+
+@avsm: note that we can get rid of opam 1.2 legacy like `opam config exec` with CLI=2.1+
