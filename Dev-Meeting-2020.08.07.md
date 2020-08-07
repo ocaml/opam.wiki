@@ -2,5 +2,5 @@
 - ocaml compiler plugim
 - opam bin 
 - opam 2.1: status
- - @avsm can we not include opam-installer in images?
+  - @avsm can we not include opam-installer in images?
 - opam 2.2: recap features/roadmap for OCaml Workshop talk
