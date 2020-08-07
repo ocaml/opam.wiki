@@ -1,3 +1,8 @@
+Agenda:
+- review blockers:
+  - opam-file-format release PR: dra27?
+  - disable sandboxing PR: witing for dra & mato
+  - infrastructure move, can we disable logs  (@avsm)
 - opam cli spec
 - ocaml compiler plugim
 - opam bin 
