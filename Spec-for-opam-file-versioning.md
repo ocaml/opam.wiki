@@ -11,6 +11,8 @@ The workaround for this is to encode new features using `opam-version: "2.0"` co
 
 This specification is being considered for inclusion in opam 2.1 and back-porting to opam 2.0.8.
 
+If approved, it would be worth considering a hardening of the lexing rules for reading the `opam-version` field - in particular, for opam 2.1+ it may mandated that it's the _first_ field in the file. Changing the lexer (e.g. to add semver) functions shouldn't be done lightly, but at present it's almost impossible.
+
 ## Implementation
 
 The proposal is to implement the reverse of `OpamFormatUpgrade` in the opam-state library as a plugin `opam-downgrade` (so in the package `opam-opam-downgrade`). The code must necessarily live in a plugin since the intention is that an _old_ client gains the ability to read _newer_ opam files (this is similar to the proposal of moving opam lint back to a plugin to permit newer lint checks to be added to older clients easily).
