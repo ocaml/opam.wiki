@@ -25,6 +25,7 @@ and release processes.
 
 ### In Progress
 
+* [[Spec for opam file versioning]]
 * [[Spec for opam lock integration]]
 * [[Spec for working with the OCaml compiler]]
 * [[Spec for opam CLI versioning]]
