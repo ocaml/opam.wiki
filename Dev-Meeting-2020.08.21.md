@@ -15,7 +15,7 @@ Looking forward, @avsm wonders how we can progress the semantic versioning discu
 
 @altgr: thats why having an operator which leaves the possibility of using it is a good middle ground.  no real blocker, but we risk confusion if we diverge from debian's definition of semver.
 
-### pin depends slowness
+## pin depends slowness
 
 @rjbou to look at pin-depends for 2.1:
 - perf is slow, can be parallelised
