@@ -30,23 +30,23 @@ A morning of calendaring. Since we're over the opam 2.1 beta hump, this is a goo
 - bug hunting  - need a morning reserved for a bug sweep. (2nd October).
 
 - esy/dram (@Altgr to invite, Date TBD)
- - alternative opam clients
- - invite @andreypopp and Fabrice
- - also invite talex5 to discuss 0install. 
+  - alternative opam clients
+  - invite @andreypopp and Fabrice
+  - also invite talex5 to discuss 0install. 
 
 # other discussion
 
 - opam2web
- - everything is very old
- - not using camlp4 but needs a refresh
- - @avsm to have a go at refreshing it for ocaml.org
+  - everything is very old
+  - not using camlp4 but needs a refresh
+  - @avsm to have a go at refreshing it for ocaml.org
 
 - add a `repo` archive-mirror by default?
- - when using a git repo the repo file is ignored because we specifically dont want to use redirects
- - can we configure a global archive mirror for opam 2.1 by default
- - @dra27 would be immediately useful if the `repo` file were read in 2.1 so travis will work
- - @altgr action an issue
+  - when using a git repo the repo file is ignored because we specifically dont want to use redirects
+  - can we configure a global archive mirror for opam 2.1 by default
+  - @dra27 would be immediately useful if the `repo` file were read in 2.1 so travis will work
+  - @altgr action an issue
 
 - md5 deprecation
- - @altgr to do an opam admin to rewrite opam repo
- - @avsm to apply it to opam repo
+  - @altgr to do an opam admin to rewrite opam repo
+  - @avsm to apply it to opam repo
