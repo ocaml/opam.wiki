@@ -1,4 +1,4 @@
-Present @dra27 @emillon @avsm @altgr @rjbou
+Present @dra27 @emillon @avsm @altgr @rjbou @samoht
 
 A morning of calendaring. Since we're over the opam 2.1 beta hump, this is a good time to plan out the community meetings we need to ensure we hear from all the contributors.  Here are some meetings and proposed dates (subject of course to the various invitees being interested and available).
 
