@@ -19,7 +19,7 @@ A morning of calendaring. Since we're over the opam 2.1 beta hump, this is a goo
   - invite opam-repo maintainers too
 
 -  opam2nix @avsm (proposed Oct 23rd)
-  - @rjbou knows some guile maintainers as well, who might be interested.
+  * @rjbou knows some guile maintainers as well, who might be interested.
 
 - docs.ocaml.org
   - @jonludlam is making progress on the model rewrite
