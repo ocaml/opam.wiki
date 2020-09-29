@@ -6,6 +6,7 @@ A morning of calendaring. Since we're over the opam 2.1 beta hump, this is a goo
 - opam-bin/conex/orb - @rjbou to invite for Oct 9th.
   - security and reproducible builds 
   - uses opam hooks, so we could unblock development in opam 2.2 without disrupting client roadmap
+  - Confirmed attendees: *Fabrice Lefessant* (opam-bin) *Hannes Menhert* (conex/orb)
 
 - opam repo testing and handling and bulk builds
   - review current testing strategies and glue them together
@@ -13,13 +14,17 @@ A morning of calendaring. Since we're over the opam 2.1 beta hump, this is a goo
   - kate/mseri - maintainers
   - talex5 - ocurrent, 0install-solver
   - magnus - ocurrent
+  - @rjbou: Guillaume Claret & Ralf Jung could be interested, both CI people
+
+- opam2nix @avsm (proposed Oct 23rd)
+  - @rjbou knows some guix maintainers as well, who might be interested.
+  - Confirmed attendees: *Julien Lepiller* (guix/opam maintainer)
+  - Waiting for confirmation: *Tim Cuthbertson* (nix/opam maintainer)
 
 - persons who manage the coq-opam-repository, (proposed Nov 6th)
   - @rjbou knows the right people
   - invite opam-repo maintainers too
-
--  opam2nix @avsm (proposed Oct 23rd)
-  * @rjbou knows some guile maintainers as well, who might be interested.
+  - Confirmed attendees: *Guillaume Claret* (Coq opam repo maintainer) *Ralf Jung* (iris CI maintainer) *Kate Deplaix* (opam repo maintainer)
 
 - docs.ocaml.org
   - @jonludlam is making progress on the model rewrite
@@ -28,7 +33,7 @@ A morning of calendaring. Since we're over the opam 2.1 beta hump, this is a goo
 
 - bug hunting  - need a morning reserved for a bug sweep. (2nd October).
 
-- esy/dram (@Altgr to invite, Date TBD)
+- esy/drom (@Altgr to invite, Date TBD)
   - alternative opam clients
   - invite @andreypopp and Fabrice
   - also invite talex5 to discuss 0install. 
