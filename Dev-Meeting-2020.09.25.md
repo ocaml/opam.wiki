@@ -19,6 +19,7 @@ A morning of calendaring. Since we're over the opam 2.1 beta hump, this is a goo
 - opam2nix @avsm (proposed Oct 23rd)
   - @rjbou knows some guix maintainers as well, who might be interested.
   - Confirmed attendees: *Tim Cuthbertson* (nix/opam maintainer) *Julien Lepiller* (guix/opam maintainer)
+  - timezone problem: GMT+10 / GMT-4 / GMT+1
 
 - persons who manage the coq-opam-repository, (proposed Nov 6th)
   - @rjbou knows the right people
