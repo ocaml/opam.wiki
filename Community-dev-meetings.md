@@ -29,7 +29,7 @@ Note: *[TC]* is for To Confirm, default confirmed
   * *[TC]* Ralf Jung (iris CI maintainer)
 
 ## [XX/XX/2020] guix & opam
-- Attendrees:
+- Attendees:
   * *[TC]* Julien Lepiller (guix/opam maintainer)
 
 ## [XX/XX/2020] docs.ocaml.org
