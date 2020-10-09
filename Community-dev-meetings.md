@@ -7,6 +7,7 @@ Note: *[TC]* is for To Confirm, default confirmed
   * Thomas Leonard (ocurrent/0install)
 - security and reproducible builds
 - uses opam hooks, so we could unblock development in opam 2.2 without disrupting client roadmap
+- *Notes*: [[Dev Meeting 2020.10.09 (security focus)]]
 
 ## [23/10/2020] opam2nix
 - Attendees:
