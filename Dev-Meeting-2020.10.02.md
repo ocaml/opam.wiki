@@ -1,10 +1,13 @@
 Present: @altgr @samoht @rjbou @avsm @dra27 @emillon
 
-Goal of first security meeting on Oct 9th is
+Goal of first security meeting on Oct 9th is:
+
 - hooks as a role
 - timelines for tools
 - anything needed in 2.2
 - CI needs?
+
+Notes:
 
 - etienne/samoht many different models of security 
 - it is that every client gets the same binary and archive
