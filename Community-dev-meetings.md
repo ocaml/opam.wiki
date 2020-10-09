@@ -1,4 +1,4 @@
-Note: *[TC]* is for To Confirm, default confirmed
+Note: **[TC]** is for To Confirm, default confirmed
 
 ## [09/10/2020] opam-bin/conex/orb
 - Invited:
@@ -11,39 +11,39 @@ Note: *[TC]* is for To Confirm, default confirmed
 
 ## [23/10/2020] opam2nix
 - Attendees:
-* Tim Cuthbertson (nix/opam maintainer)
+  * Tim Cuthbertson (nix/opam maintainer)
 
 ## [06/11/2020] opam repositories: OCaml & Coq
 - Attendees:
   * Guillaume Claret (Coq opam repo maintainer)
   * Ralf Jung (iris CI maintainer)
   * Kate Deplaix (opam repo maintainer)
-  * *[TC]* Marcello Seri (opam repo maintainer)
+  * **[TC]** Marcello Seri (opam repo maintainer)
   * Thomas Blanc
 
 ## [XX/XX/2020] opam repo testing and handling and bulk builds
 - Attendees:
-  * *[TC]* Kate Deplaix (opam repo maintainer)
-  * *[TC]* Marcello Seri (opam repo maintainer)
-  * *[TC]* talex5 (ocurrent, 0install-solver)
-  * *[TC]* magnus (ocurrent)
-  * *[TC]* Guillaume Claret (Coq opam repo maintainer)
-  * *[TC]* Ralf Jung (iris CI maintainer)
+  * **[TC]** Kate Deplaix (opam repo maintainer)
+  * **[TC]** Marcello Seri (opam repo maintainer)
+  * **[TC]** talex5 (ocurrent, 0install-solver)
+  * **[TC]** magnus (ocurrent)
+  * **[TC]** Guillaume Claret (Coq opam repo maintainer)
+  * **[TC]** Ralf Jung (iris CI maintainer)
 
 ## [XX/XX/2020] guix & opam
 - Attendees:
-  * *[TC]* Julien Lepiller (guix/opam maintainer)
+  * **[TC]** Julien Lepiller (guix/opam maintainer)
 
 ## [XX/XX/2020] docs.ocaml.org
 - Attendees:
-  * *[TC]* @jonludlam is making progress on the model rewrite
-  * *[TC]* Thomas Blanc also has bits of glue and is sharing this work with Jon
+  * **[TC]** @jonludlam is making progress on the model rewrite
+  * **[TC]** Thomas Blanc also has bits of glue and is sharing this work with Jon
 - will find a slot in an opam-dev meeting for this rather than opam-dev, with us attending.
 
 ## [XX/XX/2020] esy/drom
 - alternative opam clients
 - Attendees:
-  * *[TC]* @andreypopp
+  * **[TC]** @andreypopp
   * Fabrice Lefessant (drom)
   * Guillaume Claret (Coq opam repo maintainer)
-  * *[TC]* talex5 (ocurrent, 0install-solver)
+  * **[TC]** talex5 (ocurrent, 0install-solver)
