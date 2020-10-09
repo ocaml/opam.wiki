@@ -1,9 +1,10 @@
 Note: *[TC]* is for To Confirm, default confirmed
 
 ## [09/10/2020] opam-bin/conex/orb
-- Attendees:
+- Invited:
   * Fabrice Lefessant (opam-bin)
   * Hannes Menhert (conex/orb)
+  * Thomas Leonard (ocurrent/0install)
 - security and reproducible builds
 - uses opam hooks, so we could unblock development in opam 2.2 without disrupting client roadmap
 
