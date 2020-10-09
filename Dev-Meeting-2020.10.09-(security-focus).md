@@ -19,8 +19,6 @@ Present: @altgr @avsm @dra27 @emillon @rjbou @samoht @lefessan @hannesm @talex5
 
 # Notes
 
-# opam-dev meeting 9-Oct-2020
-
 @avsm introduced. Generally, opam has done better than most package managers where security is concerned - for example, the addition of sandboxing and so forth, but that there's still more to do. Now that it's quite common to have packages with many hundreds of dependencies and with the move towards trying to distribute binary artefacts, we need to head towards a security roadmap for opam for 2021. @samoht has started a wiki document on the "supply chain" for opam. @samoht - initial conclusion is that the problem is not strictly using MD5, but the end-to-end security of the metadata as a whole.
 
 Three projects of interest at the moment where this is concerned - connex (@hannesm), orb (@rjbou), and opam-bin (@lefessan).
