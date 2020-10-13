@@ -17,7 +17,7 @@ Note: **[TC]** is for To Confirm, default confirmed
 ## [06/11/2020] opam repositories: OCaml & Coq
 - Attendees:
   * Guillaume Claret (Coq opam repo maintainer)
-  * Ralf Jung (iris CI maintainer)
+  * **[TC]** Ralf Jung (iris CI maintainer)
   * Kate Deplaix (opam repo maintainer)
   * **[TC]** Marcello Seri (opam repo maintainer)
   * Thomas Blanc
