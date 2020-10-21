@@ -1,7 +1,7 @@
 # Agenda
 
 - New(ish) specs
-  * opam file versioning spec ([Spec-for-opam-file-versioning]])
+  * opam file versioning spec ([[Spec-for-opam-file-versioning]])
 - opam 2.1 beta3: status
   * PR blockers:
      + #4385 - blocked on @dra27 review
