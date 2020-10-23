@@ -20,6 +20,8 @@ Various notes:
 
 What at present would block using opam2nix as an alternative front-end for consuming opam packages? @timbertson - at the moment, it's more of a personal project, but it feels that it should be entirely possible.
 
+@samoht what kind of digest nix is using. @timbertson digest of [nar files](https://nixos.org/guides/nix-pills/automatic-runtime-dependencies.html#idm140737320206256) instead of tar files so need to re-packages everything locally.
+
 @avsm - at the moment, for opam-repository, the key thing would be ensuring that depexts are correct? @timbertson - at present opam2nix is very generous with depexts, if it's there it can be used. @dra27 - presumably this could be used from a CI perspective on opam-repository to try to harden depexts? @samoht - feels that we could very quickly be adding required metadata to opam-repository packages for improved nix integration. 
 
 @samoht - what can be done for binary caches? @timbertson - there's a service, Cachix (paid for). These have to be trusted. @avsm - but we could therefore provide a binary cache.
