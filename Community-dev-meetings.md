@@ -13,6 +13,7 @@ Note: **[TC]** is for To Confirm, default confirmed
 - Attendees:
   * Tim Cuthbertson (nix/opam maintainer)
   * Jules Aguillon
+- *Notes*: [[Dev Meeting 2020.10.23-(opam2nix)]]
 
 ## [06/11/2020] opam repositories: OCaml & Coq
 - Attendees:
