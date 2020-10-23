@@ -4,7 +4,7 @@ and release processes.
 # Dev Meetings
 
 * [[Community Dev Meetings]]
-( [[Dev Meeting 2020.10.23 (opam2nix)]]
+* [[Dev Meeting 2020.10.23 (opam2nix)]]
 * [[Dev Meeting 2020.10.16]]
 * [[Dev Meeting 2020.10.09 (security focus)]]
 * [[Dev Meeting 2020.10.02]]
