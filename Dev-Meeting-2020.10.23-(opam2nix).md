@@ -8,7 +8,7 @@ Present: @rjbou, @timbertson, @patricoferris, @talex5, @Julow, @dra27, @AltGr, @
 
 Of those present, @timbertson, @Julow, @patricoferris and @talex5 have actually used Nix.
 
-Tim presented an overview of Nix and `opam2nix` **TODO: can we link the slides?**
+Tim presented an overview of Nix and `opam2nix` [slides](https://docs.google.com/presentation/d/1KQSoANXcqSPT5RfyscTROib1yGt8ZsjYEkJ1YDhWe8M/edit?usp=sharing)
 
 Various notes:
  - Process runs in two phases - an impure first phase generates, essentially, a lock file (which must be done on a developer's machine). The second pure phase abstracts all of the opam state away (so that everything now refers to paths, not switches), and handles the actual build and installation of the package.
