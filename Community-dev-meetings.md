@@ -19,13 +19,12 @@ Note: **[TC]** is for To Confirm, default confirmed
 - Attendees:
   * Guillaume Claret (Coq opam repo maintainer)
   * Kate Deplaix (opam repo maintainer)
-  * **[TC]** Marcello Seri (opam repo maintainer)
   * Thomas Blanc
 
 ## [20/11/2020] opam repo testing and handling and bulk builds
 - Attendees:
   * **[TC]** Kate Deplaix (opam repo maintainer)
-  * **[TC]** Marcello Seri (opam repo maintainer)
+  * Marcello Seri (opam repo maintainer)
   * **[TC]** talex5 (ocurrent, 0install-solver)
   * **[TC]** magnus (ocurrent)
   * **[TC]** Guillaume Claret (Coq opam repo maintainer)
