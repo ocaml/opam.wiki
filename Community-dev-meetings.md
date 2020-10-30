@@ -22,7 +22,7 @@ Note: **[TC]** is for To Confirm, default confirmed
   * **[TC]** Marcello Seri (opam repo maintainer)
   * Thomas Blanc
 
-## [XX/XX/2020] opam repo testing and handling and bulk builds
+## [20/11/2020] opam repo testing and handling and bulk builds
 - Attendees:
   * **[TC]** Kate Deplaix (opam repo maintainer)
   * **[TC]** Marcello Seri (opam repo maintainer)
@@ -31,20 +31,21 @@ Note: **[TC]** is for To Confirm, default confirmed
   * **[TC]** Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** Ralf Jung (iris CI maintainer)
 
-## [XX/XX/2020] guix & opam
-- Attendees:
-  * **[TC]** Julien Lepiller (guix/opam maintainer)
-
-## [XX/XX/2020] docs.ocaml.org
-- Attendees:
-  * **[TC]** @jonludlam is making progress on the model rewrite
-  * **[TC]** Thomas Blanc also has bits of glue and is sharing this work with Jon
-- will find a slot in an opam-dev meeting for this rather than opam-dev, with us attending.
-
-## [XX/XX/2020] esy/drom
+## [04/12/2020] esy/drom
 - alternative opam clients
 - Attendees:
   * **[TC]** @andreypopp
   * Fabrice Lefessant (drom)
   * Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** talex5 (ocurrent, 0install-solver)
+  * **[TC]** Tim Cuthbertson (nix/opam maintainer)
+
+## [XX/XX/2020] docs.ocaml.org
+- Attendees:
+  * **[TC]** @jonludlam is making progress on the model rewrite
+  * **[TC]** Thomas Blanc also has bits of glue and is sharing this work with Jon
+- will find a slot in an odoc meeting for this rather than opam-dev, with us attending.
+
+## [XX/XX/2020] guix & opam
+- Attendees:
+  * **[TC]** Julien Lepiller (guix/opam maintainer)
