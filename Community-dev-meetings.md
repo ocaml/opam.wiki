@@ -19,7 +19,7 @@ Note: **[TC]** is for To Confirm, default confirmed
 - Attendees:
   * Guillaume Claret (Coq opam repo maintainer)
   * Kate Deplaix (opam repo maintainer)
-  * Thomas Blanc
+  * Thomas Blanc (camelus)
 
 ## [20/11/2020] opam repo testing and handling and bulk builds
 - Attendees:
