@@ -33,7 +33,8 @@ Note: **[TC]** is for To Confirm, default confirmed
 ## [04/12/2020] esy/drom
 - alternative opam clients
 - Attendees:
-  * **[TC]** @andreypopp
+  * Manas Jayanth (esy maintainer)
+  * **[TC]** @andreypopp (esy)
   * Fabrice Lefessant (drom)
   * Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** talex5 (ocurrent, 0install-solver)
