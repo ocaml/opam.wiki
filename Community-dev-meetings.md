@@ -29,6 +29,7 @@ Note: **[TC]** is for To Confirm, default confirmed
   * **[TC]** magnus (ocurrent)
   * **[TC]** Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** Ralf Jung (iris CI maintainer)
+  * **[TC]** Pierre Boutillier (Tezos opam repo maintainer)
 
 ## [04/12/2020] esy/drom
 - alternative opam clients
