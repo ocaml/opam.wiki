@@ -4,6 +4,7 @@ and release processes.
 # Dev Meetings
 
 * [[Community Dev Meetings]]
+* [[Dev Meeting 2020.11.06 (opam and coq repos)]]
 * [[Dev Meeting 2020.10.30]]
 * [[Dev Meeting 2020.10.23 (opam2nix)]]
 * [[Dev Meeting 2020.10.16]]
