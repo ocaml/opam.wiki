@@ -21,6 +21,12 @@ Note: **[TC]** is for To Confirm, default confirmed
   * Kate Deplaix (opam repo maintainer)
   * Thomas Blanc (camelus)
 
+## [19/11/2020] docs.ocaml.org
+- Attendees:
+  * @jonludlam is making progress on the model rewrite
+  * **[TC]** Thomas Blanc also has bits of glue and is sharing this work with Jon
+- Part of the odoc meeting
+
 ## [20/11/2020] opam repo testing and handling and bulk builds
 - Attendees:
   * **[TC]** Kate Deplaix (opam repo maintainer)
@@ -40,12 +46,6 @@ Note: **[TC]** is for To Confirm, default confirmed
   * Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** talex5 (ocurrent, 0install-solver)
   * **[TC]** Tim Cuthbertson (nix/opam maintainer)
-
-## [XX/XX/2020] docs.ocaml.org
-- Attendees:
-  * **[TC]** @jonludlam is making progress on the model rewrite
-  * **[TC]** Thomas Blanc also has bits of glue and is sharing this work with Jon
-- will find a slot in an odoc meeting for this rather than opam-dev, with us attending.
 
 ## [XX/XX/2020] guix & opam
 - Attendees:
