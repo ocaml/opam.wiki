@@ -29,14 +29,14 @@ Note: **[TC]** is for To Confirm, default confirmed
 
 ## [20/11/2020] opam repo testing and handling and bulk builds
 - Attendees:
-  * **[TC]** Kate Deplaix (opam repo maintainer)
+  * Kate Deplaix (opam repo maintainer)
   * Marcello Seri (opam repo maintainer)
   * **[TC]** talex5 (ocurrent, 0install-solver)
   * **[TC]** magnus (ocurrent)
   * **[TC]** Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** Ralf Jung (iris CI maintainer)
   * **[TC]** Pierre Boutillier (Tezos opam repo maintainer)
-  * **[TC]** Thomas Blanc (camelus)
+  * Thomas Blanc (camelus)
 
 ## [04/12/2020] esy/drom
 - alternative opam clients
