@@ -31,9 +31,9 @@ Note: **[TC]** is for To Confirm, default confirmed
 - Attendees:
   * Kate Deplaix (opam repo maintainer)
   * Marcello Seri (opam repo maintainer)
-  * **[TC]** talex5 (ocurrent, 0install-solver)
-  * **[TC]** magnus (ocurrent)
-  * **[TC]** Guillaume Claret (Coq opam repo maintainer)
+  * talex5 (ocurrent, 0install-solver)
+  * magnus (ocurrent)
+  * Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** Ralf Jung (iris CI maintainer)
   * **[TC]** Pierre Boutillier (Tezos opam repo maintainer)
   * Thomas Blanc (camelus)
