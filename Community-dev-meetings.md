@@ -35,7 +35,7 @@ Note: **[TC]** is for To Confirm, default confirmed
   * magnus (ocurrent)
   * Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** Ralf Jung (iris CI maintainer)
-  * **[TC]** Pierre Boutillier (Tezos opam repo maintainer)
+  * Pierre Boutillier (Tezos opam repo maintainer)
   * Thomas Blanc (camelus)
 
 ## [04/12/2020] esy/drom
