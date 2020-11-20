@@ -29,7 +29,7 @@ Next steps:
 
 @avsm - @thomasblanc, we've talked before about porting Camelus over? @thomasblanc - at the moment Camelus is unfunded so it's just in maintenance only. It feels as though it's the grandfather of CI waiting to become obsolete - @avsm less so, it's useful to have the bot for interaction.
 
-@samoht - how complicated is it to add a new service for deploying? @avsm - it's easy as long as the deployment can be deployed as a docker-service. Other plugins can be written for ocurrent-deployer. We've presently got obuilder as a simplified and domain-specific version of docker-build - it does feel as though we could do with orunner as a dual for deploying. @talex5 clarified that the deployment pipeline currently only keeps the services deployed, it doesn't handle the initial configuration.
+@samoht - how complicated is it to add a new service for deploying? @avsm - it's easy as long as the deployment can be deployed as a docker-service. Other plugins can be written for ocurrent-deployer. We've presently got obuilder as a simplified and domain-specific version of docker-build - it does feel as though we could do with orunner as a dual for deploying. @talex5 clarified that the deployment pipeline currently only keeps the services deployed, it doesn't handle the initial service configuration.
 
 @avsm - coming up on an hour, we've not mentioned Windows! opam 2.2 during next year is the end-to-end Windows release and that should be being integrated into this. @dra27 - note that the support for Windows workers in the base images and ocluster is not gated on opam 2.2 and should be available early next year.
 
