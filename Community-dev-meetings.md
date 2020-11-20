@@ -20,6 +20,7 @@ Note: **[TC]** is for To Confirm, default confirmed
   * Guillaume Claret (Coq opam repo maintainer)
   * Kate Deplaix (opam repo maintainer)
   * Thomas Blanc (camelus)
+- Notes: [[Dev Meeting 2020.11.06 (opam and coq repos)]]
 
 ## [19/11/2020] docs.ocaml.org
 - Attendees:
