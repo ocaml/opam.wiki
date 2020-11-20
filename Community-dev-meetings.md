@@ -37,6 +37,7 @@ Note: **[TC]** is for To Confirm, default confirmed
   * **[TC]** Ralf Jung (iris CI maintainer)
   * Pierre Boutillier (Tezos opam repo maintainer)
   * Thomas Blanc (camelus)
+- Notes: [[Dev Meeting 2020.11.20 (opam-repo testing and bulk builds)]]
 
 ## [04/12/2020] esy/drom
 - alternative opam clients
