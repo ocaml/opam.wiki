@@ -49,6 +49,7 @@ Note: **[TC]** is for To Confirm, default confirmed
   * Guillaume Claret (Coq opam repo maintainer)
   * **[TC]** talex5 (ocurrent, 0install-solver)
   * **[TC]** Tim Cuthbertson (nix/opam maintainer)
+- Notes: [[Dev Meeting 2020.11.04 (esy/drom)]]
 
 ## [XX/XX/2020] guix & opam
 - Attendees:
