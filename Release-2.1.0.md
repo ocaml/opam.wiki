@@ -118,6 +118,12 @@ Outbound priority queue for 2.2:
 * [ ] test depext doesn’t regress alongside builtin depext (@altgr)
 * [ ] camelus
 
+#### Applications calling opam work
+
+* [ ] merlin
+* [ ] ocp-browser
+* [ ] tuareg
+
 #### Opam dependencies up-to-date
 
 * [ ] opam-file-format
