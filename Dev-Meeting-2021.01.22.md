@@ -26,4 +26,4 @@
   + Regenerate graph of users, verify that opam 1.2.2 is fully EOL (@AltGr - already done?)
   + User thumbs up on beta for features - not sure of the list at the moment (I think it may now be empty?)
   + opam-lib users happy: opam-publish, dune-release, opam-depext (plugin), camelus, **OTHERS**?
-  + opam tools users happy: merlin, ocp-browser, tuareg, **OTHERS**?
+  + opam tools users happy: merlin, ocp-browser, tuareg, mirage, opam-user-setup, **OTHERS**?
