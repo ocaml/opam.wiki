@@ -102,6 +102,8 @@ Outbound priority queue for 2.2:
 
 ### To Release Candidate
 
+* [ ] Instructions include escape hatch back to opam 2.0
+
 #### More large testing, users test and report issues
 
 * [ ] All reported error fixed or moved to outbound queue
