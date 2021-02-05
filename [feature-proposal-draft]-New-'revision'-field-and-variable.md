@@ -31,6 +31,7 @@ The new `revision` variable would:
 
 ```
 opam-version: "2.0"
+revision: "3"
 maintainer: "pietro.abate@inria.fr"
 authors: [...]
 homepage: "http://www.mancoosi.org/software/"
