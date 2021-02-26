@@ -1,5 +1,3 @@
-# opam-dev meeting 12-Feb-2021
-
 ## Notes
 
 @dra27 - Confirming that semver changes will wait until post 2.1, please - just for safety! @samoht has a point that we should _discuss_ whether it's what's wanted
