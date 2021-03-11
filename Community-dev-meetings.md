@@ -1,6 +1,6 @@
 Note: **[TC]** is for To Confirm, default confirmed
 
-## [14/05/2020] conex
+## [14/05/2020] conex
 - Invited:
   * Hannes Menhert (conex)
   * Thomas Leonard (ocurrent/0install) [TC]
