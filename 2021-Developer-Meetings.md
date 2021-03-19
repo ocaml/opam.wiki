@@ -1,0 +1,264 @@
+# 12 Mar 2021
+
+## Agenda
+
+- opam-repository package naming
+    + https://github.com/ocaml/opam-repository/pull/18229 - introduce `ocaml-src.4.13+trunk`.
+    + ocaml-variants "trunk" packages - renaming to drop the patch number (e.g. `ocaml-variants.4.13.trunk`)
+    + Merging ocaml-variants.4.13.0+options and ocaml-base-compiler.4.13.0
+        - Any downsides?
+        - Any reason not to do this for 4.12.0 (we can keep the +options package for compatibility)
+        - This is useful for pinning
+
+- Issues (which might affect 2.1.0~rc)
+    + https://github.com/ocaml/opam/issues/4586
+    + https://github.com/ocaml/opam/issues/4578 - 2.1.1?
+    + https://github.com/ocaml/opam/issues/4558 - I'm still unclear on the _repro_ case for this between 2.0 and 2.1
+    + https://github.com/ocaml/opam/issues/4557 - 2.1.1?
+    + https://github.com/ocaml/opam/issues/4554
+
+- 2.1.0~rc blockers
+    + https://github.com/ocaml/opam/issues/4577
+    + https://github.com/ocaml/opam/issues/4572 - @AltGr and @dra27 to go through later?
+    + CLI versioning via environment variables (cf. https://github.com/ocaml/opam/pull/4581#issuecomment-791328762)
+
+- RC checklist
+    + https://github.com/ocaml/opam/wiki/Release-2.1.0#to-release-candidate
+
+## Notes
+
+- Folding `the ocaml-option-*` packages into ocaml-base-compiler. @kit-ty-kate - concerned potentially at ocaml-option-vanilla not being default. Let's discuss further on a PR.
+
+- Using `4.13.trunk` - @AltGr should be double-checked just in case the letters are treated separately. @kit-ty-kate - the version numbers do work.
+
+- For `ocaml-src.4.13+trunk`, @kit-ty-kate - what would happen if you wanted to use the dev branch after 4.13.0 is released? @dra27 - surely that wouldn't be needed for this package, though; the package is there so that there's one for the release.
+
+- OK to merge the 2020 Dev Meetings into a single page? The only downside would be the loss of linking. @rjbou - use a 2021 page straight away; @dra27 - with anchors for the dates.
+
+# 26 Feb 2021
+
+## Agenda
+
+- Confirm heading straight to RC - merge the two milestones
+- Bumping issues to 2.1.1+
+  - https://github.com/ocaml/opam/issues/4446 - this affects 2.0 too?
+- Moving everything to "In Progress"
+  - https://github.com/ocaml/opam/issues/4188 - can be closed?
+  - https://github.com/ocaml/opam/issues/4323 - compatible way is simply to add `--check` as an alias, although what's the status of https://github.com/ocaml/opam/issues/4503 for having a "default" CLI?
+  - https://github.com/ocaml/opam/issues/4543 - is this being worked on yet?
+  - https://github.com/ocaml/opam/issues/4448 - any further issues for 2.1?
+  - https://github.com/ocaml/opam/issues/4501 - similarly?
+- Adding issues to projects
+
+# 19 Feb 2021
+
+Present: @avsm (notes), @kit-ty-kate, @rjbou
+
+- all focus on rc next week -- looking at blockers.
+
+- start pushing out stuff to 2.1.1 milestone as we need to cut the RC.
+- https://github.com/ocaml/opam/pull/4542 is going to go in shortly.
+- https://github.com/ocaml/opam/pull/4311 is a bad performance regression, but we could punt this to 2.1.1 if we dont get a fix in time.
+- https://github.com/ocaml/opam/pull/4514 needs a decision on which variables we should take.  Pushing out to 2.1.1
+- https://github.com/ocaml/opam/issues/4321
+  - cant design a confirm-level feature in time for 2.1.0 - defer to 2.2.0 and a design spec
+  - rename the cli option to explicitly note that it is dangerous, so it doesnt show up in tutorials etc: opam install --yes --unsafe-depext-yes
+- Minimum OCaml version for 2.x
+  - bump to 4.06 as the minimum version for the 2.x series
+  - we have bootstrap from a C compiler for any distros that are < 4.06 and not upgrading. 
+
+# 12 Feb 2021
+
+## Notes
+
+@dra27 - Confirming that semver changes will wait until post 2.1, please - just for safety! @samoht has a point that we should _discuss_ whether it's what's wanted
+
+@emillon mentioned that Dune 3 development is starting. Since it's major, there are features slated for removal, including dropping support for OPAM 1.x - mainly finding the switch. @dra27 - it sounds fine (@AltGr agrees too) - maybe use `opam --version` in the error message to make it friendly that it's OPAM 1.2.2
+
+@emillon - what should `{with-doc}` should do. @AltGr it's simply a variable, from opam's perspective. At present, many projects do `@doc {with-doc}` but this builds documentation without installing (@dra27 - which is of course wasted effort!).
+
+@kit-ty-kate - does opam know when a package was installed using with-doc? @AltGr - no, it's not recorded @dra27 - although it's likely to change with package variables
+
+@kit-ty-kate - discussions with @samoht on the difference in semantics between opam list --with-test and opam install --with-test. @dra27 - needed for 2.1? @kit-ty-kate - no, too big. @dra27 - let's ensure it's tracked to be picked up later. @kit-ty-kate - opened #4543
+
+- Various issue and PR triages - directly commented on the issues themselves
+
+# 29 Jan 2021
+
+## Notes
+
+### Kate
+- Welcome to maintainership! @avsm will sort out GitHub permissions later.
+
+### Minimum supported version?
+- Dose6 is only just out - let's stick both 2.0 and 2.1 with Dose5, but switching to ocamlgraph 2 should be done (@AltGr agrees - it would be worth double-checking changes)
+- We may need to carry a few patches for ocamlgraph 2 in lib-ext
+- The release of extlib 1.7.7-1 unblocks 2.0.8 for OCaml 4.12, so that should be good to go
+
+### New issues
+- All in hand!
+
+### 2.1 roadmap to RC
+- Ticking forward
+- @emillon note for 2.2 for removing unused fields from the format (Slack discussion this week - will move to an issue in the 2.2 project so we track it). 
+
+# 22 Jan 2021
+
+## Agenda
+
+- opam 2.0.8
+  + 4.12 status (check with beta1)
+  + Any other blockers?
+- New issues
+  + `opam config var` - https://github.com/ocaml/opam/issues/4503
+    - @dra27 proposes fixing tools (either to use `opam var` or set `OPAMCLI`)
+    - Because of `opam config var` in editor configurations, restore that specific command
+  + https://github.com/ocaml/opam/issues/4505 - recursive treatment of `--locked`
+  + https://github.com/ocaml/opam/issues/4507 - user surprise at `opam install .` vs `opam reinstall .`
+- opam 2.1 rc (check-list)
+  + opam-file-format ready
+    + https://github.com/ocaml/opam-file-format/pull/32
+    + https://github.com/ocaml/opam-file-format/issues/25
+    + https://github.com/ocaml/opam/issues/4394
+  + ocaml-mccs ready
+    + https://github.com/AltGr/ocaml-mccs/pull/26
+    + https://github.com/AltGr/ocaml-mccs/pull/30
+    + https://github.com/AltGr/ocaml-mccs/pull/28
+    + https://github.com/AltGr/ocaml-mccs/issues/31
+    + Have we previously discussed moving ocaml-mccs to ocaml-opam org?
+  + opam-publish / dune-release / camelus using opam 2.1
+  + cold compiler and src_exts up-to-date
+  + Documentation up-to-date
+  + Regenerate graph of users, verify that opam 1.2.2 is fully EOL (@AltGr - already done?)
+  + User thumbs up on beta for features - not sure of the list at the moment (I think it may now be empty?)
+  + opam-lib users happy: opam-publish, dune-release, opam-depext (plugin), camelus, **OTHERS**?
+  + opam tools users happy: merlin, ocp-browser, tuareg, mirage, opam-user-setup, **OTHERS**?
+
+## Notes
+### opam 2.0.8
+- Tests all working - backport PR is ready to merge
+- Should be working with OCaml 4.12~beta1 - @rjbou to check before release
+
+### New issues
+- #4505 - @rjbou to determine whether to fix for 2.1
+- #4507 - @rjbou problem would be calling the solver each time to check the dependencies, so the call would be much slower. @AltGr - another possibility would only to check the direct dependencies with the new flag. @dra27 - a third possibility would be to note the predicate values and see that they've changed and so interpret that as a reinstall. This is related to package parameters and so might be "fixed in passing". @dra27 to update issue
+- #4503 - restore `opam config var` for the RC; but ensure PRs open to use `opam var` for the identified tools
+
+### opam 2.1 rc checks
+
+#### opam-file-format
+- @dra27 to have a look at #4394 (ensuring that `opam-version: "2.1"` and greater is the first non-whitespace/comment line)
+- @rjbou will ensure ocaml/opam-file-format#32 is merged for 2.1.3
+- ocaml/opam-file-format#25 is non-critical
+
+#### mccs
+- AltGr/ocaml-mccs#31 may be fixed by a newer GLPK
+- Should check that GLPK 5.0 works, since Debian will package it at some point
+
+#### src_ext
+- Dose 6 is nearly released - @AltGr
+- ocaml/opam#4470 adds required support for ocamlgraph 2.0
+
+#### opam-lib users
+- opam-publish is updated
+- dune-release - @kit-ty-kate has a branch (https://github.com/kit-ty-kate/dune-release/tree/opam-2.1) but not yet a PR which has been being tested
+- Camelus - doesn't appear to be updated (@ThomasBlanc is away for a while) - but this is perhaps less critical. @AltGr to have a quick look and check the status? 
+
+#### CI using opam 2.1
+
+- ocaml-ci is using 2.0.7 - but it's based on docker-base-images which does have a 2.1 binary in it. Kate will test.
+- opam-repo-ci is using 2.1 with no problems
+- ocaml-ci-scripts - @dra27 will do a PR to set `OPAMCLI=2.0`
+- setup-ocaml - @dra27 will check it's uses
+
+#### opam-repository-mingw
+- @dra27 + @MisterDA will look into that
+
+#### opam upgrade
+@emillon - it's presently difficult for both developers to test out the betas. We should have some more visible documentation on the process and potentially a tool to help. @AltGr - the install.sh script is supposed to do backups and other things. @AltGr - see "Try it!" at end of https://opam.ocaml.org/blog/opam-2-1-0-alpha/ @rjbou - there is also https://github.com/ocaml/opam/wiki/How-to-test-an-opam-feature (but it's a bit hidden away).
+
+@dra27 - the wiki suggests having an alias for the new binary, but perhaps it would be better to have one for the old binary. So you have a backup of the old opam root and also a way to get back to the old root if necessary.
+
+@emillon - what about local switches, as they're outside the root. @AltGr - the local switches are listed in the root (and this survives the upgrade). @emillon - what about if the local switch is used with 2.1, can it then be used with 2.0? @AltGr - almost certainly not, because the format may be upgraded.
+
+@dra27 - rather than backing up local switches, perhaps we should just warn that that change is one way, so you might have to remake the local switch if you go back
+
+@emillon - yes, the main point is to be clear exactly what backing up means and we do and don't get.
+
+# 15 Jan 2021
+
+## Agenda
+
+- Issues/PRs bumped to "next beta" which might be bumped to 2.2
+  + https://github.com/ocaml/opam/issues/4344 - appears to be entirely a feature, no bugs?
+  + https://github.com/ocaml/opam/issues/4489 - is this purely a documentation change?
+  + https://github.com/ocaml/opam/issues/4381 (and https://github.com/ocaml/opam/pull/4435) - leave unfixed for 2.1?
+- Minor shopping list of checks:
+  + Graceful opam update for system compilers
+  + Graceful opam update for OCaml point releases (do we have a UI for this?!)
+  + https://github.com/ocaml/opam/issues/4188
+  + https://github.com/ocaml/opam/issues/4172
+  + https://github.com/ocaml/opam/issues/4311
+  + https://github.com/ocaml/opam/issues/4305 - bump to 2.2?
+  + https://github.com/ocaml/opam/issues/4313 - remove from milestones?
+  + https://github.com/ocaml/opam/issues/4201 - bump to 2.2?
+  + https://github.com/ocaml/opam/issues/4245 - bump to 2.2?
+  + https://github.com/ocaml/opam/issues/4333
+  + https://github.com/ocaml/opam/issues/4400 - looks potentially fixable
+  + https://github.com/ocaml/opam/issues/4389
+  + https://github.com/ocaml/opam/issues/4454
+  + https://github.com/ocaml/opam/issues/4455 - bump to 2.2?
+  + https://github.com/ocaml/opam/issues/4485
+  + https://github.com/ocaml/opam/issues/4490
+  + https://github.com/ocaml/opam/issues/4297
+- opam 2.1 rc (check-list)
+  + opam-file-format ready
+    + https://github.com/ocaml/opam-file-format/pull/32
+    + https://github.com/ocaml/opam-file-format/issues/25
+    + https://github.com/ocaml/opam/issues/4394
+  + ocaml-mccs ready
+    + https://github.com/AltGr/ocaml-mccs/pull/26
+    + https://github.com/AltGr/ocaml-mccs/pull/30
+    + https://github.com/AltGr/ocaml-mccs/pull/28
+    + https://github.com/AltGr/ocaml-mccs/issues/31
+    + Have we previously discussed moving ocaml-mccs to ocaml-opam org?
+  + opam-publish / dune-release / camelus using opam 2.1
+  + cold compiler and src_exts up-to-date
+  + Documentation up-to-date
+
+## Notes
+
+Present: @AltGr, @dra27, @kit-ty-kate, @emillon
+
+### beta4 -> rc
+
+@AltGr: various things moving around with the conflict messages which are nearly there.
+
+- #4344 - @AltGr reckons this is closable.
+- #4489 - docs update; can be pushed to 2.2 if necessary
+- #4381 - @AltGr - almost certain a 1.2.2 upgrade hangover (initialise the defaults) so could be reclassified as a bug - you should just end up with empty selections. @dra27 will update the issue.
+- System compiler upgrading - this should be working; there should be a workflow for it to test it @dra27 will open and issue
+- Setting up switches for "OCaml 4.12" or "OCaml 4.11" with automatic upgrade to point releases. @AltGr - default at the moment will not do this. It's not obvious what the change would look like - let's add this to the considerations for opam 2.2.
+- #4188 - @rjbou to check and update; @AltGr - this may well have been fixed already (the problem was the code to infer the new switch invariant triggering in a read-only context)
+- #4172 - issue is still present; performance improvement **bump to 2.1.1** @emillon - may be able to improve the performance of this by changing opam show slightly. For example, local switches are often unnecessarily scanned. 
+- #4311 - slowdown appears to be caused by the switch invariants (@AltGr so it's slower "by design"!). @dra27 - can something be done either with two solves; one to get and fix the invariant and then with that list of packages in the base and then a second solve. @AltGr - for `--installable` the external solver isn't involved; this is actually Dose's SAT solver. @kit-ty-kate - the switch invariant in these cases is `ocaml-base-compiler` (it's come via an upgrade). @kit-ty-kate - `--co-installable-with ocaml-base-compiler.4.11.1` speeds things up considerably. @AltGr - the universe is encoded differently which affects this, too (although it's not clear why that would be responsible for this slow down). @dra27 - does this slowdown still occur even when the switch invariant is _exactly_ the list of base packages from the 2.0 switch? @kit-ty-kate - nope! @AltGr - it sounds as though `--co-installable-with` is usually what the user wants. @dra27 - in fact, given that `--no-switch` was needed in 2.0, would it be better for `--installable` in 2.1 to be assuming the base packages.
+- #4305 - @dra27 will update issue - definitely to be fixed; but not 2.1
+- #4313 - @AltGr will look into it - the two sequences of commands should be equivalent.
+- #4201 - remove from the 2.1 milestone
+- #4245 - remove from the 2.1 milestone
+- #4333 - link to the new issue @kit-ty-kate added
+- #4400 - @AltGr testing
+- #4389 - not critical for 2.1
+- #4454 - @rjbou to determine
+- #4455 - not critical for 2.1
+- #4485 - remove from the 2.1 milestone
+- #4490 - remove from the 2.1 milestone
+- #4297 - @rjbou to determine
+
+# 8 Jan 2021
+
+## Agenda
+
+- opam-monorepo demo and discussion for metadata with @NathanReb
+- opam-file-format 2.1.2 & opam 2.1 beta4
+- Switching off Travis - is everything migrated?
