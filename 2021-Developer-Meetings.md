@@ -4,27 +4,47 @@
 
 ### PR Sweep
 
+_Notes in italics_
+
+_macOS testing CI problem with opam-rt - a sandboxing script update seems to have broken macOS testing?_
+
 #### 2.1.0
 - https://github.com/ocaml/opam/pull/4607 (@AltGr)
+    - _Working as in 2.0; @dra27 to review_
 - https://github.com/ocaml/opam/pull/4606 (@rjbou)
+    - _@dra27 to start testing; @AltGr to go through some of the messages_
 - https://github.com/ocaml/opam/pull/4599 (@dra27)
+    - _@rjbou to review - we could revert #4314_
 - https://github.com/ocaml/opam/pull/4595 (@dra27) - blocked on #4575
+    - _@dra27 will rebase to clear conflict (after #4575 merged)_
 - https://github.com/ocaml/opam/pull/4591 (@AltGr)
+    - _@dra27 will check_
 - https://github.com/ocaml/opam/pull/4585 (@kit-ty-kate)
+    - _@AltGr - affects the generation of Docker images used at OCamlPRO. Hold this for now - immediately afterwards for 2.2_
 - https://github.com/ocaml/opam/pull/4582 (@rjbou) - alternative to #4563
+    - _blocked on various CLI versioning PRs_
 - https://github.com/ocaml/opam/pull/4581 (@rjbou) - blocked on #4606
 - https://github.com/ocaml/opam/pull/4580 (@rjbou)
+    - _Bug fix is good to go; wider discussion as to why it behaves this way. Let's merge the fix and open an issue to track the fetching system._
 - https://github.com/ocaml/opam/pull/4575 (@rjbou)
+    - _Merged in meeting!_
 - https://github.com/ocaml/opam/pull/4567 (@dra27)
+    - _It may affect reftests so rebase before merge_
 - https://github.com/ocaml/opam/pull/4564 (@rjbou)
+    - _Awaiting @AltGr_
 - https://github.com/ocaml/opam/pull/4563 (@rjbou)
 - https://github.com/ocaml/opam/pull/4548 (@kit-ty-kate)
+    - _Rebase - but checking the Dune invocations. @NathanReb - could generate a `dune-workspace` at the toplevel, as that terminates root detection? Alas - same problem!_
 - https://github.com/ocaml/opam/pull/4545 (@kit-ty-kate)
 - https://github.com/ocaml/opam/pull/4525 (@kit-ty-kate)
 - https://github.com/ocaml/opam/pull/4514 (@rjbou) - bumped to next?
+    - _Yes_
 - https://github.com/ocaml/opam/pull/4494 (@kit-ty-kate) - bumped to next?
+    - _Needs updating to check that there are no session/switch/etc. pre/post-install hooks, but otherwise good to go._
 - https://github.com/ocaml/opam/pull/4438 (@rjbou)
+    - _@dra27 to review_
 - https://github.com/ocaml/opam/pull/3897 (@dra27)
+    - _@dra27 to rebase and test_
 
 #### 2.0
 - https://github.com/ocaml/opam/pull/4547 (@rjbou) - 2.0.9 release
@@ -32,10 +52,15 @@
 
 #### External contributors
 - https://github.com/ocaml/opam/pull/4513 (@dannywillems) - docs fix
+    - _@AltGr happy to merge_
 - https://github.com/ocaml/opam/pull/4447 (@Blaisorblade) - passwords from git operations
+    - _To review at a future meeting - probably "wontfix"_
 - https://github.com/ocaml/opam/pull/4421 (@johnwhitington) - install docs update
+    - _Need consensus over the recommended order for setup programs (brew vs binary)_
 - https://github.com/ocaml/opam/pull/4039 (@gasche) - CUDF machine readable output for conflicts
+    - _This can be rebased to go in after 2.1.0_
 - https://github.com/ocaml/opam/pull/3958 (@hongchangwu) - `etc_root` and `etcexec_root` in `.install` files
+    - _Pick up for next - @dra27 concern that we should maximise the backwards compatibility when **writing** as well as **reading**_
 
 #### Misc. / next
 - https://github.com/ocaml/opam/pull/4568 (@dra27) - insomnia-related experiment with clickable links
