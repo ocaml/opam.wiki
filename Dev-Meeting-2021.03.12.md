@@ -22,3 +22,13 @@
 
 - RC checklist
     + https://github.com/ocaml/opam/wiki/Release-2.1.0#to-release-candidate
+
+## Notes
+
+- Folding `the ocaml-option-*` packages into ocaml-base-compiler. @kit-ty-kate - concerned potentially at ocaml-option-vanilla not being default. Let's discuss further on a PR.
+
+- Using `4.13.trunk` - @AltGr should be double-checked just in case the letters are treated separately. @kit-ty-kate - the version numbers do work.
+
+- For `ocaml-src.4.13+trunk`, @kit-ty-kate - what would happen if you wanted to use the dev branch after 4.13.0 is released? @dra27 - surely that wouldn't be needed for this package, though; the package is there so that there's one for the release.
+
+- OK to merge the 2020 Dev Meetings into a single page? The only downside would be the loss of linking. @rjbou - use a 2021 page straight away; @dra27 - with anchors for the dates.
