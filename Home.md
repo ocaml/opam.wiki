@@ -3,14 +3,7 @@ and release processes.
 
 # Dev Meetings
 
-* [[Dev Meeting 2021.03.12]]
-* [[Dev Meeting 2021.02.26]]
-* [[Dev Meeting 2021.02.19]]
-* [[Dev Meeting 2021.02.12]]
-* [[Dev Meeting 2021.01.29]]
-* [[Dev Meeting 2021.01.22]]
-* [[Dev Meeting 2021.01.15]]
-* [[Dev Meeting 2021.01.08]]
+* [[2021 Developer Meetings]]
 * [[Community Dev Meetings]]
 * [[Dev Meeting 2020.12.11]]
 * [[Dev Meeting 2020.12.04 (esy drom)]]
