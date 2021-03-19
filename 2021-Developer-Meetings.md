@@ -1,3 +1,56 @@
+# 19 Mar 2021
+
+## Agenda
+
+### PR Sweep
+
+#### 2.1.0
+- https://github.com/ocaml/opam/pull/4607 (@AltGr)
+- https://github.com/ocaml/opam/pull/4606 (@rjbou)
+- https://github.com/ocaml/opam/pull/4599 (@dra27)
+- https://github.com/ocaml/opam/pull/4595 (@dra27) - blocked on #4575
+- https://github.com/ocaml/opam/pull/4591 (@AltGr)
+- https://github.com/ocaml/opam/pull/4585 (@kit-ty-kate)
+- https://github.com/ocaml/opam/pull/4582 (@rjbou) - alternative to #4563
+- https://github.com/ocaml/opam/pull/4581 (@rjbou) - blocked on #4606
+- https://github.com/ocaml/opam/pull/4580 (@rjbou)
+- https://github.com/ocaml/opam/pull/4575 (@rjbou)
+- https://github.com/ocaml/opam/pull/4567 (@dra27)
+- https://github.com/ocaml/opam/pull/4564 (@rjbou)
+- https://github.com/ocaml/opam/pull/4563 (@rjbou)
+- https://github.com/ocaml/opam/pull/4548 (@kit-ty-kate)
+- https://github.com/ocaml/opam/pull/4545 (@kit-ty-kate)
+- https://github.com/ocaml/opam/pull/4525 (@kit-ty-kate)
+- https://github.com/ocaml/opam/pull/4514 (@rjbou) - bumped to next?
+- https://github.com/ocaml/opam/pull/4494 (@kit-ty-kate) - bumped to next?
+- https://github.com/ocaml/opam/pull/4438 (@rjbou)
+- https://github.com/ocaml/opam/pull/3897 (@dra27)
+
+#### 2.0
+- https://github.com/ocaml/opam/pull/4547 (@rjbou) - 2.0.9 release
+- https://github.com/ocaml/opam/pull/4538 (@kit-ty-kate) - CUDF trimming for 2.0
+
+#### External contributors
+- https://github.com/ocaml/opam/pull/4513 (@dannywillems) - docs fix
+- https://github.com/ocaml/opam/pull/4447 (@Blaisorblade) - passwords from git operations
+- https://github.com/ocaml/opam/pull/4421 (@johnwhitington) - install docs update
+- https://github.com/ocaml/opam/pull/4039 (@gasche) - CUDF machine readable output for conflicts
+- https://github.com/ocaml/opam/pull/3958 (@hongchangwu) - `etc_root` and `etcexec_root` in `.install` files
+
+#### Misc. / next
+- https://github.com/ocaml/opam/pull/4568 (@dra27) - insomnia-related experiment with clickable links
+- https://github.com/ocaml/opam/pull/4532 (@Keryan-dev) - semver operator
+- https://github.com/ocaml/opam/pull/4523 (@kit-ty-kate) - deprecated flag
+- https://github.com/ocaml/opam/pull/4470 (@kit-ty-kate) - dose3 6.x
+- https://github.com/ocaml/opam/pull/4442 (@dra27) - faster git fetching by using `--depth=1`
+- https://github.com/ocaml/opam/pull/4435 (@rjbou) - `opam repo remove` for last repo in switch
+- https://github.com/ocaml/opam/pull/4414 (@rjbou) - sandbox script updates checker
+- https://github.com/ocaml/opam/pull/4274 (@kit-ty-kate) - `uname(2)` vs `uname(1)` 🙂
+- https://github.com/ocaml/opam/pull/3901 (@dra27) - more AppVeyor testing on native Windows
+- https://github.com/ocaml/opam/pull/3217 (@kit-ty-kate) - tools refactoring
+- https://github.com/ocaml/opam/pull/2930 (@dra27) - very old switch defaults; will probably close with 2.2 (but it's not yet superseded)
+- https://github.com/ocaml/opam/pull/2927 (@dra27) - very old `%<..>%` notation - will be resolved for 2.2
+
 # 12 Mar 2021
 
 ## Agenda
