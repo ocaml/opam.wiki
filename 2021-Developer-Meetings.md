@@ -18,6 +18,9 @@
 No new issues! \o/
 
 #### 2.1.0
+- [opam-file-format#43](https://github.com/ocaml/opam-file-format/pull/43)
+- [opam-file-format#32](https://github.com/ocaml/opam-file-format/pull/32) - needed/safe for 2.1 release?
+- #4616 (not yet opened!) (@dra27) - cold compiler to 4.12.0 to fix Cygwin (and some src_ext updates)
 - [#4612](https://github.com/ocaml/opam/pull/4612) - replaces [#4599](https://github.com/ocaml/opam/pull/4599)
 - [#4607](https://github.com/ocaml/opam/pull/4607) (@AltGr)
 - [#4606](https://github.com/ocaml/opam/pull/4606) (@rjbou)
