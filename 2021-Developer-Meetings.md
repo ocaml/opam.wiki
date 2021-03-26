@@ -1,3 +1,4 @@
+* [2021.03.26](#26-Mar-2021)
 * [2021.03.19](#19-Mar-2021)
 * [2021.03.12](#12-Mar-2021)
 * [2021.02.26](#26-Feb-2021)
@@ -7,6 +8,33 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.8](#8-Jan-2021)
+
+# 26 Mar 2021
+
+## Agenda
+
+### Issues & PRs
+
+No new issues! \o/
+
+#### 2.1.0
+- [#4612](https://github.com/ocaml/opam/pull/4612) - replaces [#4599](https://github.com/ocaml/opam/pull/4599)
+- [#4607](https://github.com/ocaml/opam/pull/4607) (@AltGr)
+- [#4606](https://github.com/ocaml/opam/pull/4606) (@rjbou)
+- [#4591](https://github.com/ocaml/opam/pull/4591) (@AltGr)
+- [#4582](https://github.com/ocaml/opam/pull/4582) (@rjbou) - alternative to #4563
+    - _blocked on various CLI versioning PRs_
+- [#4581](https://github.com/ocaml/opam/pull/4581) (@rjbou) - blocked on #4606
+- [#4580](https://github.com/ocaml/opam/pull/4580) (@rjbou)
+- [#4563](https://github.com/ocaml/opam/pull/4563) (@rjbou)
+- [#4548](https://github.com/ocaml/opam/pull/4548) (@kit-ty-kate)
+- [#4494](https://github.com/ocaml/opam/pull/4494) (@kit-ty-kate)
+- [#4438](https://github.com/ocaml/opam/pull/4438) (@rjbou)
+- [#3897](https://github.com/ocaml/opam/pull/3897) (@dra27)
+
+#### 2.0
+- [#4547](https://github.com/ocaml/opam/pull/4547) (@rjbou) - 2.0.9 release
+- [#4538](https://github.com/ocaml/opam/pull/4538) (@kit-ty-kate) - CUDF trimming for 2.0
 
 # 19 Mar 2021
 
