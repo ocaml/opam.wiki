@@ -1,3 +1,4 @@
+* [2021.04.01](#1-Apr-2021)
 * [2021.03.26](#26-Mar-2021)
 * [2021.03.19](#19-Mar-2021)
 * [2021.03.12](#12-Mar-2021)
@@ -8,6 +9,18 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.8](#8-Jan-2021)
+
+# 1 Apr 2021
+
+## Agenda
+
+### New PRs
+ - [#4623](https://github.com/ocaml/opam/pull/4623) (@dra27)
+ - [#4621](https://github.com/ocaml/opam/pull/4621) (@dra27)
+
+### [#4619](https://github.com/ocaml/opam/issues/4619) - plugins and opam-state and upgrades
+ - Plugins symlink reset at upgrade (together with [#4621](https://github.com/ocaml/opam/pull/4621) this fixes the issue)
+ - Tweaking opam-state to allow read-only access to new opam roots, when possible. Suggested in [#4266](https://github.com/ocaml/opam/issues/4266) but dropped by the implementation in [#4280](https://github.com/ocaml/opam/pull/4280) (following discussion at 17 Jul 2020 dev meeting, based on time stamps of messages!). As we encourage more plugins to incubate ideas, I think we should revisit this: idea is that the config files in the root (global, switch and repo) all have `opam-root-version: "2.1"` and `opam-version: "2.0"`. The idea is simple: `opam-root-version` is checked for taking out write locks, `opam-version` is checked for taking out read locks and opam-state 2.0.x should be updated to internally recognise `opam-root-version` (i.e. no change in API in `OpamFile`) and ignore fields it doesn't recognise. The changes we've made for 2.1 mean that it should "just work" to have readable roots to 2.0.
 
 # 26 Mar 2021
 
