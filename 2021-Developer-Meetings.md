@@ -33,7 +33,6 @@
 - Install instructions should no mention OPAM 1.2.2!
 - dune-release needs updating for opam-file-format 2.1.3
 - opam-publish needs updating (including [#112](https://github.com/ocaml-opam/opam-publish/pull/112))
-- 
 
 # 1 Apr 2021
 
