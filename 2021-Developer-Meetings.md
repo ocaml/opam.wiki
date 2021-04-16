@@ -34,6 +34,10 @@
 - dune-release needs updating for opam-file-format 2.1.3
 - opam-publish needs updating (including [#112](https://github.com/ocaml-opam/opam-publish/pull/112))
 
+### Other news
+
+- @AltGr - some work with the [Software Heritage Foundation](https://www.softwareheritage.org) has been agreed (with funding for OCamlPro) archiving all packages from opam-repository there (not just the GitHub repos). Also looking at support for referencing SHF copies in the opam files themselves (i.e. with an ID) - could include falling back to their caches.
+
 # 1 Apr 2021
 
 ## Agenda
