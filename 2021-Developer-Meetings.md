@@ -1,3 +1,4 @@
+* [2021.04.16](#16-Apr-2021)
 * [2021.04.01](#1-Apr-2021)
 * [2021.03.26](#26-Mar-2021)
 * [2021.03.19](#19-Mar-2021)
@@ -9,6 +10,26 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 16 Apr 2021
+
+## Agenda
+
+### Remaining 2.1~rc issues
+
+- `--confirm-level` ([#4582](https://github.com/ocaml/opam/pull/4582)) or `--unsafe-depext-yes` ([#4563](https://github.com/ocaml/opam/pull/4563))
+- [#4636](https://github.com/ocaml/opam/issues/4636) needs implementing and back-porting for 2.0.9
+- Release opam-file-format and update opam to use it (closes [#4394](https://github.com/ocaml/opam/issues/4394))
+- Implement plugin symlink erasing at upgrade (closes [#4619](https://github.com/ocaml/opam/issues/4619))
+- Fast install ([#4494](https://github.com/ocaml/opam/pull/4494)) just needs the the conflict resolved, I think?
+- @AltGr/@kit-ty-kate time to rebase (closes [#4545](https://github.com/ocaml/opam/pull/4545))
+- An ocaml-mccs release is advisable to pick up #30 (4.12 support)
+
+### Release (candidate) steps
+
+- Merge [doc/release/readme.md](https://github.com/ocaml/opam/blob/master/doc/release/readme.md) into [release](https://github.com/ocaml/opam/tree/master/release), and ensure everything is correct
+- Branch 2.1 immediately after the rc is tagged
+- Checklist at https://github.com/ocaml/opam/wiki/Release-2.1.0#to-release-candidate
 
 # 1 Apr 2021
 
