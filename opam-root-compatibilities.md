@@ -36,4 +36,12 @@ Constraint of these versions
   * *readable version* <= *opam version*: read without error, and do the operation
   * *readable version* > *opam version*: error
 
+## Files affected
+
+- `$OPAMROOT/config`
+- `$OPAMROOT/repos/repos-config`
+- `$OPAMROOT/$OPAMSWITCH/.opam-switch/switch-state`
+- `$OPAMROOT/$OPAMSWITCH/.opam-switch/switch-config`
+- `$OPAMROOT/$OPAMSWITCH/.opam-switch/config/*.config`
+
 ### Fields to set up
