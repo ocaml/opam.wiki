@@ -45,3 +45,7 @@ Constraint of these versions
 - `$OPAMROOT/$OPAMSWITCH/.opam-switch/config/*.config`
 
 ### Fields to set up
+
+- `opam-version: "2.0"` for all the files in the root (change for root `config`, `switch-state` and `switch-config` files)
+- `opam-config-version: "2.1"` for root `config`, `switch-state` and `switch-config` files. There are no changes to `repos-config` and *.config so `opam-config-version: "2.0"` is taken as the default
+- `opam-root-version: "2.1"` for root `config`
