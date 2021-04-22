@@ -8,4 +8,22 @@ On 2.1 there was new fields (depext) in the config root file, so the *format ver
 ## What we want
 These mechanisms ease the use of a new binary with an old opam root. In the other way, opam directly fails. So with this new field we want to ease the reading of an opam root newer than the binary or library.
 
-## How
+## What is the status on versions
+There is several version that we need to consider:
+* *opam version*: the version of the binary or lib
+* *file format version*: the low level syntax, from `opam-file-format` parser
+* *format version*: the high level syntax, from `opam-format` parsers
+* *opam root version*: the version of the opam root structure (files syntax and directory structure)
+* *readable version*: last readable version for a file, ie since this version there was only field addition that are not understood/needed by an older *opam version*
+
+Constraint of these versions
+* *file format version* is related to `opam-file-format` release versioning 
+* *format version* bump for each changes in the file
+* *opam root version* bump for each update in the opam root structure
+
+`opam-file-format` and `opam-version` field
+* `opam-version` embed a readable version meaning according `opam-file-format` version
+* `opam-file-format` version is correlated to `opam` version
+* `opam-file-format.x` & `opam-version: "y" when `y<=x`: *normal* parsing
+* `opam-file-format.x` & `opam-version: "y" when `y>x`: best effort parsing
+* *the only thing `opam.x` should do once it sees `opam-version: "y"` where `y > x` is stop parsing. `opam.x` can only successfully parse `opam-version: "y"` files if it's built with `opam-file-format >= y`*
