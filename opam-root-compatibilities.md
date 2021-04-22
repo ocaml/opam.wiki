@@ -23,7 +23,16 @@ Constraint of these versions
 
 `opam-file-format` and `opam-version` field
 * `opam-version` embed a readable version meaning according `opam-file-format` version
-* `opam-file-format` version is correlated to `opam` version
+* `opam-file-format` major version is correlated to `opam` major version
 * `opam-file-format.x` & `opam-version: "y" when `y<=x`: *normal* parsing
 * `opam-file-format.x` & `opam-version: "y" when `y>x`: best effort parsing
-* *the only thing `opam.x` should do once it sees `opam-version: "y"` where `y > x` is stop parsing. `opam.x` can only successfully parse `opam-version: "y"` files if it's built with `opam-file-format >= y`*
+* @dra: *the only thing `opam.x` should do once it sees `opam-version: "y"` where `y > x` is stop parsing. `opam.x` can only successfully parse `opam-version: "y"` files if it's built with `opam-file-format >= y`*
+
+## The mechanism
+* *opam root version* < *opam version*: `FormatUpgrade`, as usual
+* *opam root version* = *opam version*:  nothing
+* *opam root version* > *opam version*: If write lock required error message. Otherwise (none or read lock)
+  * *readable version* <= *opam version*: read without error, and do the operation
+  * *readable version* > *opam version*: error
+
+### Fields to set up
