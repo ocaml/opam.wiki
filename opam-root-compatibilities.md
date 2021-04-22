@@ -20,13 +20,14 @@ Constraint of these versions
 * *file format version* is related to `opam-file-format` release versioning 
 * *format version* bump for each changes in the file
 * *opam root version* bump for each update in the opam root structure
+* *readable version* must be greater than equal to *file format version* for all config and state files in the root
 
 `opam-file-format` and `opam-version` field
 * `opam-version` embed a readable version meaning according `opam-file-format` version
 * `opam-file-format` major version is correlated to `opam` major version
-* `opam-file-format.x` & `opam-version: "y" when `y<=x`: *normal* parsing
-* `opam-file-format.x` & `opam-version: "y" when `y>x`: best effort parsing
-* @dra: *the only thing `opam.x` should do once it sees `opam-version: "y"` where `y > x` is stop parsing. `opam.x` can only successfully parse `opam-version: "y"` files if it's built with `opam-file-format >= y`*
+* the only thing `opam` version .x should do once it sees `opam-version: "y"` where `y > x` is stop parsing. `opam` version x could only successfully parse `opam-version: "y"` files if it's built with `opam-file-format >= y`
+* `opam-file-format.x` & `opam-version: "y"` when `y<=x`: *normal* parsing
+* `opam-file-format.x` & `opam-version: "y"` when `y>x`: *best effort* parsing
 
 ## The mechanism
 * *opam root version* < *opam version*: `FormatUpgrade`, as usual
