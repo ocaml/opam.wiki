@@ -32,7 +32,7 @@ Constraint of these versions
 ## The mechanism
 * *opam root version* < *opam version*: `FormatUpgrade`, as usual
 * *opam root version* = *opam version*:  nothing
-* *opam root version* > *opam version*: If write lock required error message. Otherwise (none or read lock)
+* *opam root version* > *opam version*: If write lock required (**on any file**) error message. Otherwise (none or read lock)
   * *readable version* <= *opam version*: read without error, and do the operation
   * *readable version* > *opam version*: error
 
