@@ -29,6 +29,7 @@
 - [#4642](https://github.com/ocaml/opam/pull/4642) (addresses [#4554](https://github.com/ocaml/opam/issues/4554)
   + Include in 2.1? Doesn't address the issue with opam-state 2.0.x and opam binary 2.0.x, but it would mean that plugins and tools using opam-state 2.0.x and opam binary 2.1.x won't see the same issue
 - ocaml-mccs release done - need to update lib-ext
+- [#4643](https://github.com/ocaml/opam/pull/4643) - OK to include, but `make cold` shouldn't include the solver, just as we're quite close to rc. No problem to add an additional cold target (e.g. `cold-0install`) then it can be added via that.
 
 ### Release (candidate) steps
 
