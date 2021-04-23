@@ -25,7 +25,7 @@
 - `--confirm-level` ([#4582](https://github.com/ocaml/opam/pull/4582))
 - Release opam-file-format and update opam to use it ([#4639](https://github.com/ocaml/opam/pull/4639) closes [#4394](https://github.com/ocaml/opam/issues/4394))
   + Two issues being worked by @dra27
-- [#4638](https://github.com/ocaml/opam/pull/4641) (closes [#4619](https://github.com/ocaml/opam/issues/4619))
+- [#4641](https://github.com/ocaml/opam/pull/4641) (closes [#4619](https://github.com/ocaml/opam/issues/4619))
 - [#4642](https://github.com/ocaml/opam/pull/4642) (addresses [#4554](https://github.com/ocaml/opam/issues/4554)
   + Include in 2.1? Doesn't address the issue with opam-state 2.0.x and opam binary 2.0.x, but it would mean that plugins and tools using opam-state 2.0.x and opam binary 2.1.x won't see the same issue
 - ocaml-mccs release done - need to update lib-ext
