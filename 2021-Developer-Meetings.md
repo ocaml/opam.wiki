@@ -20,7 +20,7 @@
 
 - [#4640](https://github.com/ocaml/opam/issues/4640) 😱
 - [#4638](https://github.com/ocaml/opam/pull/4638) (closes [#4636](https://github.com/ocaml/opam/issues/4636))
-  + See also [opam-root-compatibilities]
+  + See also [[opam-root-compatibilities]]
   + Agreeing on the which fields and where is the larger part of this - implementing it should be straightforward!
 - `--confirm-level` ([#4582](https://github.com/ocaml/opam/pull/4582))
 - Release opam-file-format and update opam to use it ([#4639](https://github.com/ocaml/opam/pull/4639) closes [#4394](https://github.com/ocaml/opam/issues/4394))
