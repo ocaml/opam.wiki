@@ -1,3 +1,4 @@
+* [2021.04.23](#23-Apr-2021)
 * [2021.04.16](#16-Apr-2021)
 * [2021.04.01](#1-Apr-2021)
 * [2021.03.26](#26-Mar-2021)
@@ -10,6 +11,29 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 23 Apr 2021
+
+## Agenda
+
+### Remaining 2.1~rc issues
+
+- [#4640](https://github.com/ocaml/opam/issues/4640) 😱
+- [#4638](https://github.com/ocaml/opam/pull/4638) (closes [#4636](https://github.com/ocaml/opam/issues/4636))
+  + See also [opam-root-compatibilities]
+  + Agreeing on the which fields and where is the larger part of this - implementing it should be straightforward!
+- `--confirm-level` ([#4582](https://github.com/ocaml/opam/pull/4582))
+- Release opam-file-format and update opam to use it ([#4639](https://github.com/ocaml/opam/pull/4639) closes [#4394](https://github.com/ocaml/opam/issues/4394))
+  + Two issues being worked by @dra27
+- [#4638](https://github.com/ocaml/opam/pull/4641) (closes [#4619](https://github.com/ocaml/opam/issues/4619))
+- [#4642](https://github.com/ocaml/opam/pull/4642) (addresses [#4554](https://github.com/ocaml/opam/issues/4554)
+  + Include in 2.1? Doesn't address the issue with opam-state 2.0.x and opam binary 2.0.x, but it would mean that plugins and tools using opam-state 2.0.x and opam binary 2.1.x won't see the same issue
+- ocaml-mccs release done - need to update lib-ext
+
+### Release (candidate) steps
+
+- dune-release is not yet compatible with opam-state 2.1 - [ocamllabs/dune-release#343](https://github.com/ocamllabs/dune-release/pull/343)
+- opam-publish is not yet compatible with opam-state 2.1 - no PR?
 
 # 16 Apr 2021
 
