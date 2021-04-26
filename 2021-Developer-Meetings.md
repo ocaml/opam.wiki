@@ -14,7 +14,7 @@
 
 # 23 Apr 2021
 
-## Agenda
+## Agenda + notes
 
 ### Remaining 2.1~rc issues
 
