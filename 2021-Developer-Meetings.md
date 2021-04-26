@@ -19,15 +19,19 @@
 ### Remaining 2.1~rc issues
 
 - [#4640](https://github.com/ocaml/opam/issues/4640) 😱
+  + @AltGr live-coded in the meeting...
 - [#4638](https://github.com/ocaml/opam/pull/4638) (closes [#4636](https://github.com/ocaml/opam/issues/4636))
   + See also [[opam-root-compatibilities]]
   + Agreeing on the which fields and where is the larger part of this - implementing it should be straightforward!
 - `--confirm-level` ([#4582](https://github.com/ocaml/opam/pull/4582))
 - Release opam-file-format and update opam to use it ([#4639](https://github.com/ocaml/opam/pull/4639) closes [#4394](https://github.com/ocaml/opam/issues/4394))
-  + Two issues being worked by @dra27
+  + Two issues being worked by @dra27 (PR by end Friday):
+    - It should be possible for opam 2.4, introducing new fields but no new syntax, to use opam-file-format 2.3 for its parsing (i.e. have no 2.4 release), but at present the future best-effort parser would mean that opam 2.4 wouldn't be able to tell the difference between a syntactically valid `opam-version: "2.4"` file and one which had a parsing/lexing error part-way through. Solved by inserting a sentinel group which can be detected as a syntax error (and has the right location information)
+    - The present implementation doesn't return the `opam-version` line if there's a lexing/parsing error very close (grammatically-speaking) to the version - i.e. `opam-version: "2.4" <`.
 - [#4641](https://github.com/ocaml/opam/pull/4641) (closes [#4619](https://github.com/ocaml/opam/issues/4619))
 - [#4642](https://github.com/ocaml/opam/pull/4642) (addresses [#4554](https://github.com/ocaml/opam/issues/4554)
   + Include in 2.1? Doesn't address the issue with opam-state 2.0.x and opam binary 2.0.x, but it would mean that plugins and tools using opam-state 2.0.x and opam binary 2.1.x won't see the same issue
+  + Agreed - low-risk internal change, which will stop the appearance of a performance regression (if opam-state 2.0.x starts fighting with opam 2.1 over the cache)
 - ocaml-mccs release done - need to update lib-ext
 - [#4643](https://github.com/ocaml/opam/pull/4643) - OK to include, but `make cold` shouldn't include the solver, just as we're quite close to rc. No problem to add an additional cold target (e.g. `cold-0install`) then it can be added via that.
 
