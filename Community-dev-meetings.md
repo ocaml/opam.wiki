@@ -1,9 +1,9 @@
 Note: **[TC]** is for To Confirm, default confirmed
 
-## [14/05/2021] conex
+## [11/06/2021] conex
 - Invited:
   * Hannes Menhert (conex)
-  * Thomas Leonard (ocurrent/0install) [TC]
+  * Thomas Leonard (ocurrent/0install)
 - discuss the integration plan for conex supply chain security in opam
 
 ## [09/10/2020] opam-bin/conex/orb
