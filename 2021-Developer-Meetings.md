@@ -1,3 +1,6 @@
+* [2021.05.14](#14-May-2021)
+* [2021.05.07](#7-May-2021)
+* [2021.04.30](#30-Apr-2021)
 * [2021.04.23](#23-Apr-2021)
 * [2021.04.16](#16-Apr-2021)
 * [2021.04.01](#1-Apr-2021)
@@ -11,6 +14,18 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 14 May 2021
+- `opam-root-version` change is nearly ready
+- [#4660](https://github.com/ocaml/opam/issues/4660) opened to track the issue of 2.1 CLI environment variables leaking into package builds (@dra27 will have a look)
+- @kit-ty-kate will rebase and update [ocamllabs/dune-release#343](https://github.com/ocamllabs/dune-release/pull/343) which should mean that both publishing tools are 2.1-ready
+
+# 7 May 2021
+_dra27 was a little lax on the note-taking - discussion of active PRs for the 2.1 release candidate_
+
+# 30 Apr 2021
+
+_dra27 was a little lax on the note-taking - discussion of active PRs for the 2.1 release candidate_
 
 # 23 Apr 2021
 
