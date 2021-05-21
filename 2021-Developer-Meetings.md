@@ -1,3 +1,4 @@
+* [2021.05.21](#21-May-2021)
 * [2021.05.14](#14-May-2021)
 * [2021.05.07](#7-May-2021)
 * [2021.04.30](#30-Apr-2021)
@@ -14,6 +15,38 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 21 May 2021
+
+## Agenda
+
+### Misc
+- [#4672](https://github.com/ocaml/opam/pull/4672) - switches to the dev profile in Dune for CI. Only questions are whether we use the release profile for the builds which run the testsuite and whether everyone's happy to go with it!
+
+### The nearly there
+- [#4663](https://github.com/ocaml/opam/pull/4663) - ready to merge?
+- [#4667](https://github.com/ocaml/opam/pull/4667) - ready to merge?
+- [ocaml/opam-file-format#45](https://github.com/ocaml/opam-file-format/pull/45) followed by a release should unblock [#4369](https://github.com/ocaml/opam/pull/4639)
+- [ocamllabs/dune-release#343](https://github.com/ocamllabs/dune-release/pull/343)
+
+### The still-to-decide
+- [#4668](https://github.com/ocaml/opam/pull/4668) - 2.0.9+, 2.1.0+ or 2.2.0+?
+- [#4673](https://github.com/ocaml/opam/issues/4673) - confirm that the original command was wrong (i.e. should it have worked)
+- [#4662](https://github.com/ocaml/opam/issues/4662) - original issue addressed by [#4671](https://github.com/ocaml/opam/pull/4671). MacPorts issue described at [#4662 (comment)](https://github.com/ocaml/opam/issues/4662#issuecomment-842629575)
+
+### On the subject of depexts and interactive prompts
+
+- [#4582](https://github.com/ocaml/opam/pull/4582) - PR itself is just about ready to go, modulo a couple of help messages and a function name
+- Are we strictly implementing the spec properly?
+  + In particular, `--yes` runs sudo commands (as `opam depext --yes` used to) but is this contrary to [[Spec for opam depext integration]]?
+  + Should `--yes` and`--confirm-level` <> `ask` imply non-interactive? i.e. do they answer no to the unsafe questions?
+  + (this was already an issue with depext and with `--unsafe-yes`, so it doesn't block #4582 itself)
+- [#4669](https://github.com/ocaml/opam/issues/4669) - does this count as a regression?
+- [#4670](https://github.com/ocaml/opam/issues/4670) - does this count as a regression?
+
+### New issues
+
+- [#4674](https://github.com/ocaml/opam/issues/4674) - proposal to allow packages to request sandbox disabling
 
 # 14 May 2021
 - `opam-root-version` change is nearly ready
