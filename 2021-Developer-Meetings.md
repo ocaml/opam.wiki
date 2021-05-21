@@ -59,12 +59,12 @@
 - 4662: original issue is that the depext on `"gcc"` was incorrect for Macports. Apparently you truly do have to specify the version now. `--assume-depexts` was the wrong switch to advise. Clarified that `--assume-depexts` still requires the depext to be _listed_ it just doesn't go ahead and install it. For example, this you allows you to build and make available your own libgmp, but the depext on gmp must still be _correct_ in the opam file.
 - 4671: worth advising there might be a problem with the package itself (i.e. that it's requesting the wrong thing) in addition to suggesting `--no-depexts`
 
-## depext prompting and other interaction
+### depext prompting and other interaction
 @AltGr and @dra27 in complete agreement: `sudo` should not be run without a prompt! It's possible that there may be prompts (e.g. sudo prompting for password, etc.). Shouldn't apt be running explicitly with -i if unsafe-yes is not enabled? Conclusion was no: the package manager will prompt if necessary, opam should pause before invoking it and that's enough.
 
 @AltGr that there's an additional confirmation level which is triggered by stdin being closed - it's then no to anything which wasn't being auto-answered. This seems to resolve the question of what should happen for `--yes` with unsafe questions. For now, they should be interactive, and you can explicitly close stdin (as you can in 2.0) to answer no to those questions. Interaction and confirmation level are not related features - it just happens to be that `--no` implies there will be no interaction. In 2.2 we might add a flag `--non-interactive` to allow triggering this behaviour _without_ closing stdin. The suggestion was made that `--yes --no` actually means "answer yes to safe questions and no to everything else", but even the Windows user vetoed this!
 
-## Alpine and EPEL
+### Alpine and EPEL
 Alpine issue - let's fix it (@kit-ty-kate looking into it); the alternate command is fast and stops what otherwise looks like a regression (since it works with `opam depext`).
 
 EPEL. We should view this as a regression simply because there was a hack in opam-depext 2.0 to deal with this. However, there's a simpler and cleaner solution for 2.1: we refine the error message so that if epel-release is mentioned and not installed then we can give me a more precise error message that the user needs to enable the EPEL repo by running `dnf install epel-release` and then running the opam command again.
