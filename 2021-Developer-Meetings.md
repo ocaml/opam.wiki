@@ -16,6 +16,13 @@
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
 
+# 11 Jun 2021
+
+## Agenda
+
+### New issues
+- [#4686](https://github.com/ocaml/opam/issues/4686) - when should opam lint warnings be being displayed to users.
+
 # 21 May 2021
 
 ## Agenda
