@@ -21,7 +21,7 @@
 
 ## Agenda
 
-- 2.1: confirm release schedule; double-check release criteria
+- 2.1.0: confirm release schedule; double-check release criteria
 - 2.0.9: remaining plans
 - LTS, minimum OCaml version and release speed
 - Project Goals
