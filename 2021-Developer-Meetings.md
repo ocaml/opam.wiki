@@ -21,8 +21,14 @@
 
 ## Agenda
 
-### New issues
-- [#4686](https://github.com/ocaml/opam/issues/4686) - when should opam lint warnings be being displayed to users.
+- 2.1: confirm release schedule; double-check release criteria
+- 2.0.9: remaining plans
+- LTS, minimum OCaml version and release speed
+- Project Goals
+- 2.2.0: collecting specs
+- New issue: [#4690](https://github.com/ocaml/opam/issues/4690) - tracking issue for Windows-specific problem.
+- New issue: [#4688](https://github.com/ocaml/opam/issues/4688) - `opam switch -` as restoring the previous switch.
+- New issue: [#4686](https://github.com/ocaml/opam/issues/4686) - when should opam lint warnings be being displayed to users.
 
 # 21 May 2021
 
