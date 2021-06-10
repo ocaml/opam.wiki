@@ -29,6 +29,7 @@
 - New issue: [#4690](https://github.com/ocaml/opam/issues/4690) - tracking issue for Windows-specific problem.
 - New issue: [#4688](https://github.com/ocaml/opam/issues/4688) - `opam switch -` as restoring the previous switch.
 - New issue: [#4686](https://github.com/ocaml/opam/issues/4686) - when should opam lint warnings be being displayed to users.
+- New issue: [#4705](https://github.com/ocaml/opam/issues/4705) - spaces in parent directory
 
 # 21 May 2021
 
