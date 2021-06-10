@@ -31,6 +31,61 @@
 - New issue: [#4686](https://github.com/ocaml/opam/issues/4686) - when should opam lint warnings be being displayed to users.
 - New issue: [#4705](https://github.com/ocaml/opam/issues/4705) - spaces in parent directory
 
+## Notes
+
+### 2.1.0
+ - @dra27 looking at a couple of minor Windows nits - PRs to come.
+ - [#4705](https://github.com/ocaml/opam/issues/4705) is serious (and has been present since OPAM 1.1.0!): @rjbou looking at it; @dra27 will sync up with Windows side of it
+ - Small display issue with opam lint --help and the lint codes which we happened to spot discussing something else!
+
+### 2.0.9
+ - @dra27 will cherry-pick https://github.com/ocaml/opam/pull/4668
+ - @rjbou finishing off the cherry-pick of `opam-root-version`
+ - It's then good to go
+
+### Minimum version / LTS / Release cadence
+ - opam-core and opam-format to 4.03
+ - Rest to 4.08
+ - opam-file-format can stay at 4.02.3, but it's on final warning... as soon as there's an issue, it gets bumped
+
+LTS ideas
+ - @rjbou: maintaining last release and a nominated LTS release
+ - @rjbou: Bug fixes then cause a decision - is master ready to be spun into a release; or do we back-port to last
+ - LTS: gets critical bug fixes only
+ - Previous release: all bug fixes
+ - Nominate at 2.1 as being an LTS, with a view to ensure a release prior to the _next_ Debian freeze (in 2024ish)
+
+### Goals
+- Aim to come up with some individual ideas and then go from there
+- If there's good agreement, we may even publish them!
+- Muriel had suggested last year having a poll of users
+  + The idea was discussed, but no questions determined 
+  + We could piggy-back on the OCaml Survey for 2021 - sync with Gabriel Scherer to see if there is going to be one
+
+### 2.2.0
+ - @dra27: Windows shell integration
+ - @dra27: https://github.com/ocaml/opam/wiki/Spec-for-opam-file-versioning
+ - @AltGr: semver and solver improvements
+ - @rjbou: https://github.com/ocaml/opam/wiki/Spec-for-opam-multi-packages-repo
+ - @rjbou: repository mirroring; treatment of Git archives
+ - @kit-ty-kate:
+   + https://github.com/ocaml/opam/issues/4688
+   + https://github.com/ocaml/opam/issues/4647
+   + https://github.com/ocaml/opam/issues/4633
+   + https://github.com/ocaml/opam/issues/4522
+   + https://github.com/ocaml/opam/issues/4048 - related https://github.com/ocaml/opam/issues/4099 - which also links to https://github.com/ocaml/opam/issues/4594
+	This feels like it may be a larger feature to design?
+
+### New issues
+- https://github.com/ocaml/opam/issues/4686
+- Should we be linting when pinning?
+  + @altgr - original intention was that the developer would be pinning; perhaps with CI it's less necessary
+  + @rjbou - could have an environment variable to list the lint warnings which are disabled (dune-release and opam-publish would need to explicitly disable this)
+  + @dra27 - wondering if we could make it that just pin-depends and --dev-repo don't lint?
+  + @kit-ty-kate - could display just the errors, not the warnings at pinning time?
+  + @altgr - could consider just displaying the errors on opam update (@rjbou - but a bit surprising if you pin in order to test everything's OK!)
+      @dra27 - or could have the linting for _local_ repos only?
+
 # 21 May 2021
 
 ## Agenda
