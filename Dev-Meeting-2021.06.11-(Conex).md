@@ -6,7 +6,7 @@ Overall goal today is just to sync up.
 
 - It's a shame that Conex isn't deployed yet!
 - So what are the next steps?
-  + OCSF (via Gabriel Scherer) happy to fund a month of Hannes's time this year in order to advance the integration of Conex with opam
+  + OCSF (via Gabriel Scherer) happy to fund four months of Hannes's time this year in order to advance the integration of Conex with opam
 - Primary aim of Conex is to ensure that packages installed are trusted and that compromise of a key is limited only to the packages which that key is permitted to sign (i.e. the entire repository does not become compromised)
 - Three "views"
   + Software user
