@@ -22,3 +22,5 @@ Overall goal today is just to sync up.
 - Story with pinning is not entirely clear yet: where does the signature get stored?
 - @avsm: overlap of opam pin and opam repo - can one be implemented with another? @dra27 repo feels like the larger feature. @avsm: however, does the other way around work better? @altgr: the main thing that's not available with overlays at the moment is that you can't directly hide other versions (which pinning does). Worth exploring the idea of making repos the first-class way of distributing sets of development (vs `pin-depends`).
 - @altgr: on the pinning workflow, an experimental tool could synthesise packages with pin-depends to an opam repository.
+
+[Slides](conex-slides-20210611.pdf)
