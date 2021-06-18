@@ -1,3 +1,4 @@
+* [2021.06.18](#18-Jun-2021)
 * [2021.06.10](#10-Jun-2021)
 * [2021.05.21](#21-May-2021)
 * [2021.05.14](#14-May-2021)
@@ -16,6 +17,12 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 18 Jun 2021
+
+The emergency of [#4713](https://github.com/ocaml/opam/issues/4713) stalled announcing the RC this week. The fix in [#4715](https://github.com/ocaml/opam/pull/4715) is passing CI - @rjbou just checking a few more things with registering local switches (e.g. via `--switch`) but once that's in we can tag rc2 and, in a nod to Groundhog Day, repeat!
+
+Brief discussion on mechanising the binary build process - @AltGr has done something similar with GitHub Actions for Learn OCaml, and is looking at using that for the bulk of the builds for opam as well. Some of the platforms may be trickier (OpenBSD) and either need doing manually, or possibly with custom runners in GHA?
 
 # 10 Jun 2021
 
