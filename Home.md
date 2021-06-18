@@ -4,8 +4,8 @@ and release processes.
 # Dev Meetings
 
 * [[2021 Developer Meetings]]
-* [[Community Dev Meetings]]
 * [[2020 Developer Meetings]]
+* [[Community Dev Meetings]]
 * [[Dev Meeting 2021.06.11 (Conex)]]
 * [[Dev Meeting 2020.12.04 (esy drom)]]
 * [[Dev Meeting 2020.11.20 (opam repo testing and bulk builds)]]
