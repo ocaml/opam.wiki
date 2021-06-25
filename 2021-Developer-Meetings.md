@@ -29,6 +29,28 @@
 - Issues
 - Bugs to fix in 2.2.0
   + [Tracker items tagged Bug]((https://github.com/ocaml/opam/issues?q=is%3Aissue+is%3Aopen+label%3A%22KIND%3A+BUG%22))
+  + Issues opened this year:
+    * [#4489](https://github.com/ocaml/opam/issues/4489)
+    * [#4490](https://github.com/ocaml/opam/issues/4490)
+    * [#4493](https://github.com/ocaml/opam/issues/4493)
+    * [#4495](https://github.com/ocaml/opam/issues/4495)
+    * [#4507](https://github.com/ocaml/opam/issues/4507)
+    * [#4516](https://github.com/ocaml/opam/issues/4516)
+    * [#4518](https://github.com/ocaml/opam/issues/4518)
+    * [#4519](https://github.com/ocaml/opam/issues/4519)
+    * [#4520](https://github.com/ocaml/opam/issues/4520)
+    * [#4521](https://github.com/ocaml/opam/issues/4521)
+    * [#4522](https://github.com/ocaml/opam/issues/4522)
+    * [#4526](https://github.com/ocaml/opam/issues/4526)
+    * [#4528](https://github.com/ocaml/opam/issues/4528)
+    * [#4541](https://github.com/ocaml/opam/issues/4541)
+    * [#4543](https://github.com/ocaml/opam/issues/4543)
+    * [#4555](https://github.com/ocaml/opam/issues/4555)
+    * [#4557](https://github.com/ocaml/opam/issues/4557)
+    * [#4558](https://github.com/ocaml/opam/issues/4558)
+    * [#4565](https://github.com/ocaml/opam/issues/4565)
+    * [#4566](https://github.com/ocaml/opam/issues/4566)
+
 - Goals
 
 # 18 Jun 2021
