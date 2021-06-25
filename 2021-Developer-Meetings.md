@@ -1,3 +1,4 @@
+* [2021.07.02](#2-Jul-2021)
 * [2021.06.25](#25-Jun-2021)
 * [2021.06.18](#18-Jun-2021)
 * [2021.06.10](#10-Jun-2021)
@@ -19,6 +20,23 @@
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
 
+# 2 Jul 2021
+
+## Agenda
+
+- ...
+- Issues
+    * [#4528](https://github.com/ocaml/opam/issues/4528)
+    * [#4541](https://github.com/ocaml/opam/issues/4541)
+    * [#4543](https://github.com/ocaml/opam/issues/4543)
+    * [#4555](https://github.com/ocaml/opam/issues/4555)
+    * [#4557](https://github.com/ocaml/opam/issues/4557)
+    * [#4558](https://github.com/ocaml/opam/issues/4558)
+    * [#4565](https://github.com/ocaml/opam/issues/4565)
+    * [#4566](https://github.com/ocaml/opam/issues/4566)
+- Goals
+- ...
+
 # 25 Jun 2021
 
 ## Agenda
@@ -27,7 +45,6 @@
 - Version policy on branches
 - External contributions
 - Issues
-- Bugs to fix in 2.2.0
   + [Tracker items tagged Bug]((https://github.com/ocaml/opam/issues?q=is%3Aissue+is%3Aopen+label%3A%22KIND%3A+BUG%22))
   + Issues opened this year:
     * [#4489](https://github.com/ocaml/opam/issues/4489)
@@ -50,8 +67,14 @@
     * [#4558](https://github.com/ocaml/opam/issues/4558)
     * [#4565](https://github.com/ocaml/opam/issues/4565)
     * [#4566](https://github.com/ocaml/opam/issues/4566)
-
 - Goals
+
+## Notes
+
+- 2.1.0: @rjbou and @AltGr will be on holiday at various points until during w/b 12 Jul. Assuming nothing explodes, we'll tag 2.1.0 next week before @rjbou is off with binaries and release announcement following during w/b 12 Jul.
+- 2.0.9: @dra27 forgot to ask!
+- Version policy for branches. The PR containing commits for releases has been quite useful. The only problem is that not all of us can push to `OCamlPro/`. Plan: `2.2.0~alpha~dev` version bump on `master` (as done) but _no_ direct pushes or intermediate merges to maintenance branches (apart from unrelated things such as CI fixes). The first person who wishes to cherry-pick to an old branch prepares a PR with the version bump and the cherry-pick and opens the PR; all subsequent cherry-picks are pushed to that PR until release (i.e. the maintenance branch is a series of merges).
+- External contributions/issues: PRs from external contributors all pinged/closed as appropriate. Issues down to #4528 above triaged/reviewed.
 
 # 18 Jun 2021
 
