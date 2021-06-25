@@ -1,3 +1,4 @@
+* [2021.06.25](#25-Jun-2021)
 * [2021.06.18](#18-Jun-2021)
 * [2021.06.10](#10-Jun-2021)
 * [2021.05.21](#21-May-2021)
@@ -17,6 +18,18 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 25 Jun 2021
+
+## Agenda
+
+- 2.1.0 / 2.0.9 status 🥳
+- Version policy on branches
+- External contributions
+- Issues
+- Bugs to fix in 2.2.0
+  + [Tracker items tagged Bug]((https://github.com/ocaml/opam/issues?q=is%3Aissue+is%3Aopen+label%3A%22KIND%3A+BUG%22))
+- Goals
 
 # 18 Jun 2021
 
