@@ -60,6 +60,7 @@ _Note: this can be used as a template for specific release_
 * [ ] opam-publish
 * [ ] dune-release
 * [ ] camelus
+* [ ] orb
 
 #### Opam dependencies up-to-date
 
