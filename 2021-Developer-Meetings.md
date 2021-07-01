@@ -34,35 +34,34 @@
     * [#4558](https://github.com/ocaml/opam/issues/4558)
     * [#4565](https://github.com/ocaml/opam/issues/4565)
     * [#4566](https://github.com/ocaml/opam/issues/4566)
-     * [#4573](https://github.com/ocaml/opam/issues/4573)
-     * [#4576](https://github.com/ocaml/opam/issues/4576)
-     * [#4578](https://github.com/ocaml/opam/issues/4578)
-     * [#4586](https://github.com/ocaml/opam/issues/4586)
-     * [#4594](https://github.com/ocaml/opam/issues/4594)
-     * [#4598](https://github.com/ocaml/opam/issues/4598)
-     * [#4608](https://github.com/ocaml/opam/issues/4608)
-     * [#4613](https://github.com/ocaml/opam/issues/4613)
-     * [#4617](https://github.com/ocaml/opam/issues/4617)
-     * [#4629](https://github.com/ocaml/opam/issues/4629)
-     * [#4633](https://github.com/ocaml/opam/issues/4633)
-     * [#4647](https://github.com/ocaml/opam/issues/4647)
-     * [#4649](https://github.com/ocaml/opam/issues/4649)
-     * [#4651](https://github.com/ocaml/opam/issues/4651)
-     * [#4661](https://github.com/ocaml/opam/issues/4661)
-     * [#4662](https://github.com/ocaml/opam/issues/4662)
-     * [#4670](https://github.com/ocaml/opam/issues/4670)
-     * [#4673](https://github.com/ocaml/opam/issues/4673)
-     * [#4674](https://github.com/ocaml/opam/issues/4674)
-     * [#4686](https://github.com/ocaml/opam/issues/4686)
-     * [#4688](https://github.com/ocaml/opam/issues/4688)
-     * [#4690](https://github.com/ocaml/opam/issues/4690)
-     * [#4718](https://github.com/ocaml/opam/issues/4718)
-     * [#4726](https://github.com/ocaml/opam/issues/4726)
-     * [#4727](https://github.com/ocaml/opam/issues/4727)
-     * [#4730](https://github.com/ocaml/opam/issues/4730)
-     * [#4734](https://github.com/ocaml/opam/issues/4734)
-     * [#4737](https://github.com/ocaml/opam/issues/4737)
-
+    * [#4573](https://github.com/ocaml/opam/issues/4573)
+    * [#4576](https://github.com/ocaml/opam/issues/4576)
+    * [#4578](https://github.com/ocaml/opam/issues/4578)
+    * [#4586](https://github.com/ocaml/opam/issues/4586)
+    * [#4594](https://github.com/ocaml/opam/issues/4594)
+    * [#4598](https://github.com/ocaml/opam/issues/4598)
+    * [#4608](https://github.com/ocaml/opam/issues/4608)
+    * [#4613](https://github.com/ocaml/opam/issues/4613)
+    * [#4617](https://github.com/ocaml/opam/issues/4617)
+    * [#4629](https://github.com/ocaml/opam/issues/4629)
+    * [#4633](https://github.com/ocaml/opam/issues/4633)
+    * [#4647](https://github.com/ocaml/opam/issues/4647)
+    * [#4649](https://github.com/ocaml/opam/issues/4649)
+    * [#4651](https://github.com/ocaml/opam/issues/4651)
+    * [#4661](https://github.com/ocaml/opam/issues/4661)
+    * [#4662](https://github.com/ocaml/opam/issues/4662)
+    * [#4670](https://github.com/ocaml/opam/issues/4670)
+    * [#4673](https://github.com/ocaml/opam/issues/4673)
+    * [#4674](https://github.com/ocaml/opam/issues/4674)
+    * [#4686](https://github.com/ocaml/opam/issues/4686)
+    * [#4688](https://github.com/ocaml/opam/issues/4688)
+    * [#4690](https://github.com/ocaml/opam/issues/4690)
+    * [#4718](https://github.com/ocaml/opam/issues/4718)
+    * [#4726](https://github.com/ocaml/opam/issues/4726)
+    * [#4727](https://github.com/ocaml/opam/issues/4727)
+    * [#4730](https://github.com/ocaml/opam/issues/4730)
+    * [#4734](https://github.com/ocaml/opam/issues/4734)
+    * [#4737](https://github.com/ocaml/opam/issues/4737)
 - Goals
 - ...
 
@@ -76,26 +75,15 @@
 - Issues
   + [Tracker items tagged Bug]((https://github.com/ocaml/opam/issues?q=is%3Aissue+is%3Aopen+label%3A%22KIND%3A+BUG%22))
   + Issues opened this year:
-    * [#4489](https://github.com/ocaml/opam/issues/4489)
-    * [#4490](https://github.com/ocaml/opam/issues/4490)
-    * [#4493](https://github.com/ocaml/opam/issues/4493)
-    * [#4495](https://github.com/ocaml/opam/issues/4495)
-    * [#4507](https://github.com/ocaml/opam/issues/4507)
-    * [#4516](https://github.com/ocaml/opam/issues/4516)
-    * [#4518](https://github.com/ocaml/opam/issues/4518)
-    * [#4519](https://github.com/ocaml/opam/issues/4519)
-    * [#4520](https://github.com/ocaml/opam/issues/4520)
-    * [#4521](https://github.com/ocaml/opam/issues/4521)
-    * [#4522](https://github.com/ocaml/opam/issues/4522)
-    * [#4526](https://github.com/ocaml/opam/issues/4526)
-    * [#4528](https://github.com/ocaml/opam/issues/4528)
-    * [#4541](https://github.com/ocaml/opam/issues/4541)
-    * [#4543](https://github.com/ocaml/opam/issues/4543)
-    * [#4555](https://github.com/ocaml/opam/issues/4555)
-    * [#4557](https://github.com/ocaml/opam/issues/4557)
-    * [#4558](https://github.com/ocaml/opam/issues/4558)
-    * [#4565](https://github.com/ocaml/opam/issues/4565)
-    * [#4566](https://github.com/ocaml/opam/issues/4566)
+    * [#4489](https://github.com/ocaml/opam/issues/4489) - partial fixes for 2.2.0
+    * [#4490](https://github.com/ocaml/opam/issues/4490) - for 2.2.0
+    * [#4493](https://github.com/ocaml/opam/issues/4493) - keep in ToDo
+    * [#4495](https://github.com/ocaml/opam/issues/4495) - closed
+    * [#4507](https://github.com/ocaml/opam/issues/4507) - for 2.2.0
+    * [#4516](https://github.com/ocaml/opam/issues/4516) - closed
+    * [#4518](https://github.com/ocaml/opam/issues/4518), [#4519](https://github.com/ocaml/opam/issues/4519), [#4520](https://github.com/ocaml/opam/issues/4520), [#4521](https://github.com/ocaml/opam/issues/4521) - at least add a lint warning for 2.2.0; remove when the opam format itself is bumped
+    * [#4522](https://github.com/ocaml/opam/issues/4522) - for 2.2.0
+    * [#4526](https://github.com/ocaml/opam/issues/4526) - for 2.2.0
 - Goals
 
 ## Notes
