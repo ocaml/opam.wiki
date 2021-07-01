@@ -26,42 +26,41 @@
 
 - ...
 - Issues
-    * [#4528](https://github.com/ocaml/opam/issues/4528)
-    * [#4541](https://github.com/ocaml/opam/issues/4541)
-    * [#4543](https://github.com/ocaml/opam/issues/4543)
-    * [#4555](https://github.com/ocaml/opam/issues/4555)
-    * [#4557](https://github.com/ocaml/opam/issues/4557)
-    * [#4558](https://github.com/ocaml/opam/issues/4558)
-    * [#4565](https://github.com/ocaml/opam/issues/4565)
-    * [#4566](https://github.com/ocaml/opam/issues/4566)
-    * [#4573](https://github.com/ocaml/opam/issues/4573)
-    * [#4576](https://github.com/ocaml/opam/issues/4576)
-    * [#4578](https://github.com/ocaml/opam/issues/4578)
-    * [#4586](https://github.com/ocaml/opam/issues/4586)
-    * [#4594](https://github.com/ocaml/opam/issues/4594)
-    * [#4598](https://github.com/ocaml/opam/issues/4598)
-    * [#4608](https://github.com/ocaml/opam/issues/4608)
-    * [#4613](https://github.com/ocaml/opam/issues/4613)
-    * [#4617](https://github.com/ocaml/opam/issues/4617)
-    * [#4629](https://github.com/ocaml/opam/issues/4629)
-    * [#4633](https://github.com/ocaml/opam/issues/4633)
-    * [#4647](https://github.com/ocaml/opam/issues/4647)
-    * [#4649](https://github.com/ocaml/opam/issues/4649)
-    * [#4651](https://github.com/ocaml/opam/issues/4651)
-    * [#4661](https://github.com/ocaml/opam/issues/4661)
-    * [#4662](https://github.com/ocaml/opam/issues/4662)
-    * [#4670](https://github.com/ocaml/opam/issues/4670)
-    * [#4673](https://github.com/ocaml/opam/issues/4673)
-    * [#4674](https://github.com/ocaml/opam/issues/4674)
-    * [#4686](https://github.com/ocaml/opam/issues/4686)
-    * [#4688](https://github.com/ocaml/opam/issues/4688)
-    * [#4690](https://github.com/ocaml/opam/issues/4690)
-    * [#4718](https://github.com/ocaml/opam/issues/4718)
-    * [#4726](https://github.com/ocaml/opam/issues/4726)
-    * [#4727](https://github.com/ocaml/opam/issues/4727)
-    * [#4730](https://github.com/ocaml/opam/issues/4730)
-    * [#4734](https://github.com/ocaml/opam/issues/4734)
-    * [#4737](https://github.com/ocaml/opam/issues/4737)
+    * [#4528](https://github.com/ocaml/opam/issues/4528) - for 2.2.0?
+    * [#4541](https://github.com/ocaml/opam/issues/4541) - @AltGr for 2.2.0?
+    * [#4543](https://github.com/ocaml/opam/issues/4543) - ?
+    * [#4555](https://github.com/ocaml/opam/issues/4555) - ?
+    * [#4557](https://github.com/ocaml/opam/issues/4557) - ?
+    * [#4558](https://github.com/ocaml/opam/issues/4558) - for 2.2.0?
+    * [#4565](https://github.com/ocaml/opam/issues/4565) - todo?
+    * [#4566](https://github.com/ocaml/opam/issues/4566) - ?
+    * [#4573](https://github.com/ocaml/opam/issues/4573) - Debian patch in this is kind of worrying!
+    * [#4576](https://github.com/ocaml/opam/issues/4576) - ?
+    * [#4578](https://github.com/ocaml/opam/issues/4578) - @AltGr for 2.2.0?
+    * [#4586](https://github.com/ocaml/opam/issues/4586) - for 2.2.0, as part of Git spec?
+    * [#4594](https://github.com/ocaml/opam/issues/4594) - possibly close or move to opam-test repo? (@dra27 will expand - to do with multicore)
+    * [#4598](https://github.com/ocaml/opam/issues/4598) - 2.2.0?
+    * [#4608](https://github.com/ocaml/opam/issues/4608) - ?
+    * [#4613](https://github.com/ocaml/opam/issues/4613) - ?
+    * [#4617](https://github.com/ocaml/opam/issues/4617) - todo?
+    * [#4629](https://github.com/ocaml/opam/issues/4629) - todo?
+    * [#4633](https://github.com/ocaml/opam/issues/4633) - 2.2.0?
+    * [#4647](https://github.com/ocaml/opam/issues/4647) - todo?
+    * [#4649](https://github.com/ocaml/opam/issues/4649) - 2.2.0?
+    * [#4651](https://github.com/ocaml/opam/issues/4651) - 2.2.0?
+    * [#4661](https://github.com/ocaml/opam/issues/4661) - 2.2.0?
+    * [#4662](https://github.com/ocaml/opam/issues/4662) - close and track in new?
+    * [#4670](https://github.com/ocaml/opam/issues/4670) - fixed?
+    * [#4673](https://github.com/ocaml/opam/issues/4673) - 2.2.0?
+    * [#4674](https://github.com/ocaml/opam/issues/4674) - close?
+    * [#4686](https://github.com/ocaml/opam/issues/4686) - todo?
+    * [#4688](https://github.com/ocaml/opam/issues/4688) - 2.2.0?
+    * [#4690](https://github.com/ocaml/opam/issues/4690) - 2.2.0 (for monitoring)
+    * [#4718](https://github.com/ocaml/opam/issues/4718) - ?
+    * [#4726](https://github.com/ocaml/opam/issues/4726) - 2.2.0 (@dra27)
+    * [#4727](https://github.com/ocaml/opam/issues/4727) - 2.2.0?
+    * [#4730](https://github.com/ocaml/opam/issues/4730) - 2.2.0?
+    * [#4737](https://github.com/ocaml/opam/issues/4737) - todo?
 - Goals
 - ...
 
