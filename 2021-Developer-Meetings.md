@@ -24,7 +24,8 @@
 
 ## Agenda
 
-- ...
+- 2.1.0 - good to go?!
+- 2.0.9
 - Issues
     * [#4528](https://github.com/ocaml/opam/issues/4528) - for 2.2.0?
     * [#4541](https://github.com/ocaml/opam/issues/4541) - @AltGr for 2.2.0?
@@ -62,7 +63,6 @@
     * [#4730](https://github.com/ocaml/opam/issues/4730) - 2.2.0?
     * [#4737](https://github.com/ocaml/opam/issues/4737) - todo?
 - Goals
-- ...
 
 # 25 Jun 2021
 
