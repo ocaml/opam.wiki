@@ -1,3 +1,5 @@
+* [2021.07.16](#2-Jul-2021)
+* [2021.07.08](#2-Jul-2021)
 * [2021.07.02](#2-Jul-2021)
 * [2021.06.25](#25-Jun-2021)
 * [2021.06.18](#18-Jun-2021)
@@ -19,6 +21,26 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 16 Jul 2021
+
+## Agenda
+
+### Remaining issues to look at for 2.2.0 planning:
+- [#4031](https://github.com/ocaml/opam/issues/4031) - system compilers upgrade behaviour
+- [#3997](https://github.com/ocaml/opam/issues/3997) - `OPAMPRECISETRACKING` issues. @dra27 thoughts (possibly posted elsewhere, or maybe I just mused):
+  + We could write a file in the opam root which is _required_ to have a non-integral of nanoseconds. Reading that file could confirm to opam that nanoseconds haven't been confirmed. Pros: really simple. Cons: bit hacky.
+  + Most files are installed now using opam .install files - i.e. we do read them. So we can compute checksums nearly for free. Why don't we _always_ write checksum and timestamp? In this case, if the timestamp doesn't match then we use the checksum. If that does match, and we have a write lock, we update the timestamp in the changes file? Pros: could be turned on by default. Cons: bit fiddlier to implement.
+- [#3983](https://github.com/ocaml/opam/issues/3983) - behaviour of `opam pin` when the pinned version matches upstream
+- [#3962](https://github.com/ocaml/opam/issues/3962) and [#3928](https://github.com/ocaml/opam/issues/3928) - issues with non-root use of `install.sh`. Is that worth looking at in more detail?
+- [#3876](https://github.com/ocaml/opam/issues/3876) - is there anything to do here?
+- [#3850](https://github.com/ocaml/opam/issues/3850) - @avsm's revulsion to `{build}`. Decision needed!
+- [#3849](https://github.com/ocaml/opam/issues/3849) - `csh` specific issue. Close?
+- [#3833](https://github.com/ocaml/opam/issues/3833) - I think the use-case is effectively a mixed pin, and so not likely to be supported. Close?
+- [#3793](https://github.com/ocaml/opam/issues/3793) - do we _really_ want to do this?
+- [#3737](https://github.com/ocaml/opam/issues/3737) - is this still an issue?
+- [#3586](https://github.com/ocaml/opam/issues/3586) - another system compilers one
+- [#3577](https://github.com/ocaml/opam/issues/3577) - signed sources
 
 # 8 Jul 2021
 
