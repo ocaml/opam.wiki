@@ -38,6 +38,7 @@
 - [#3849](https://github.com/ocaml/opam/issues/3849) - `csh` specific issue. Close?
 - [#3833](https://github.com/ocaml/opam/issues/3833) - I think the use-case is effectively a mixed pin, and so not likely to be supported. Close?
 - [#3793](https://github.com/ocaml/opam/issues/3793) - do we _really_ want to do this?
+- [#3766](https://github.com/ocaml/opam/issues/3766) - adopt XDG for `.opam`
 - [#3737](https://github.com/ocaml/opam/issues/3737) - is this still an issue?
 - [#3586](https://github.com/ocaml/opam/issues/3586) - another system compilers one
 - [#3577](https://github.com/ocaml/opam/issues/3577) - signed sources
