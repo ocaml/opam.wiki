@@ -40,6 +40,8 @@
 - [#3793](https://github.com/ocaml/opam/issues/3793) - do we _really_ want to do this?
 - [#3766](https://github.com/ocaml/opam/issues/3766) - adopt XDG for `.opam`
 - [#3737](https://github.com/ocaml/opam/issues/3737) - is this still an issue?
+- [#3722](https://github.com/ocaml/opam/issues/3722) - uninstalling packages too early when a dependency fails
+- [#3709](https://github.com/ocaml/opam/issues/3709) - ctrl+c in download phase is unreliable
 - [#3586](https://github.com/ocaml/opam/issues/3586) - another system compilers one
 - [#3577](https://github.com/ocaml/opam/issues/3577) - signed sources
 
