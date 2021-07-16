@@ -26,6 +26,8 @@
 
 ## Agenda
 
+### 2.1.0 / 2.0.9 status
+
 ### Remaining issues to look at for 2.2.0 planning:
 - [#4031](https://github.com/ocaml/opam/issues/4031) - system compilers upgrade behaviour
 - [#3997](https://github.com/ocaml/opam/issues/3997) - `OPAMPRECISETRACKING` issues. @dra27 thoughts (possibly posted elsewhere, or maybe I just mused):
