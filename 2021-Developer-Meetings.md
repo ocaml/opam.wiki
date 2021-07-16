@@ -71,6 +71,32 @@
 - [#4749](https://github.com/ocaml/opam/issues/4749) - sandbox update for CCACHE_DIR. @rjbou?
 - [#4528](https://github.com/ocaml/opam/issues/4528) - new warning when selecting `avoid-version` packages for the first time
 
+### Features without tracking issues (yet)
+- subpath pinning
+  + [Spec](https://github.com/ocaml/opam/wiki/Spec-for-opam-multi-packages-repo) - @rjbou to revise
+  + Implementer: @rjbou
+  + Reviewer: ??
+- opam file versioning
+  + [Spec](https://github.com/ocaml/opam/wiki/Spec-for-opam-file-versioning) written by @dra27
+  + Semi-open question as to how opam determines _where_ to get the plugin from
+  + Implementer: ??
+  + Reviewer: ??
+- Windows compiler support in opam-repository
+  + `ocaml-base-compiler` upgraded to cope with the two native Windows ports
+  + Implementer: @dra27 
+  + Reviewer: ??
+- Windows depext support
+  + Add support for driving Cygwin setup to depext
+  + Implementer: @dra27 
+  + Reviewer: ??
+- Windows shell integration
+  + Full support for `opam init` from the Command Processor and PowerShell
+  + Implementer: @dra27 
+  + Reviewer: ??
+- Semantic Versioning operator
+  + Spec required: @AltGr (from issue?)
+  + Implementer: ??
+  + Reviewer: ??
 
 # 8 Jul 2021
 
