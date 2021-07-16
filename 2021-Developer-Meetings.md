@@ -45,6 +45,33 @@
 - [#3586](https://github.com/ocaml/opam/issues/3586) - another system compilers one
 - [#3577](https://github.com/ocaml/opam/issues/3577) - signed sources
 
+### Unassigned issues in 2.2.0 project
+- [#4489](https://github.com/ocaml/opam/issues/4489) - Tasks in [comment](https://github.com/ocaml/opam/issues/4489#issuecomment-868430947); docs and minor CLI
+- [#4490](https://github.com/ocaml/opam/issues/4490) - Tasks in [comment](https://github.com/ocaml/opam/issues/4490#issuecomment-868433344); triage and a relatively small tweak
+- [#4411](https://github.com/ocaml/opam/issues/4411) - archive-mirrors tweak
+- [#4543](https://github.com/ocaml/opam/issues/4543) - opam list `--recurse` default change
+- [#4555](https://github.com/ocaml/opam/issues/4555) - opam init `--repositories`
+- [#4647](https://github.com/ocaml/opam/issues/4647) - ignoring `depends`, `depopts`, `conflicts`, `conflict-class` etc. for rebuilds
+- [#4576](https://github.com/ocaml/opam/issues/4576) - Document OPAMEDITOR
+- [#4598](https://github.com/ocaml/opam/issues/4598) + [#4613](https://github.com/ocaml/opam/issues/4613) - lint on missing `license` + SPDX
+- [#4629](https://github.com/ocaml/opam/issues/4629) - `opam install --stop-on-error` feature
+- [#4649](https://github.com/ocaml/opam/issues/4649) - PATH manipulation bug
+- [#4686](https://github.com/ocaml/opam/issues/4686) - linting on pin
+- [#4688](https://github.com/ocaml/opam/issues/4688) - `opam switch -` feature
+- [#4737](https://github.com/ocaml/opam/issues/4737) - checksum on `pin-depends`
+- [#4455](https://github.com/ocaml/opam/issues/4455) - switch creation when cwd erased bug
+- [#4446](https://github.com/ocaml/opam/issues/4446) - `opam list --depends-on` including package itself
+- [#4419](https://github.com/ocaml/opam/issues/4419) + [#4207](https://github.com/ocaml/opam/issues/4207)- stale files on upgrade bug; repro case to verify and fix to do
+- [#4389](https://github.com/ocaml/opam/issues/4389) - macOS sandbox issue
+- [#4305](https://github.com/ocaml/opam/issues/4305) - parsing invalid hashes in opam file
+- [#4277](https://github.com/ocaml/opam/issues/4277) - testing http backend in CI
+- [#4272](https://github.com/ocaml/opam/issues/4272) - Documentation of the version comparison operator; @AltGr?
+- [#4239](https://github.com/ocaml/opam/issues/4239) - Documentation of exactly how opam determines versions; @AltGr?
+- [#4201](https://github.com/ocaml/opam/issues/4201) - Misconfigured shell scripts - 
+- [#4749](https://github.com/ocaml/opam/issues/4749) - sandbox update for CCACHE_DIR. @rjbou?
+- [#4528](https://github.com/ocaml/opam/issues/4528) - new warning when selecting `avoid-version` packages for the first time
+
+
 # 8 Jul 2021
 
 ## Agenda
