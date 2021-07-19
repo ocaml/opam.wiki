@@ -1,5 +1,3 @@
-# Spec for opam file generation
-
 In 2019 there were various proposals for allowing opam files to be automatically generated. The principal aim was to allow generated opam files not be committed into project repositories.
 
 Two issues tracked designs around this:
