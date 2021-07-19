@@ -1,5 +1,6 @@
-* [2021.07.16](#2-Jul-2021)
-* [2021.07.08](#2-Jul-2021)
+* [2021.07.23](#23-Jul-2021)
+* [2021.07.16](#16-Jul-2021)
+* [2021.07.08](#8-Jul-2021)
 * [2021.07.02](#2-Jul-2021)
 * [2021.06.25](#25-Jun-2021)
 * [2021.06.18](#18-Jun-2021)
@@ -22,11 +23,27 @@
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
 
+# 23 Jul 2021
+
+## Agenda
+
+### Remaining issues to look at for 2.2.0 planning (from last week):
+
+- [#3737](https://github.com/ocaml/opam/issues/3737) - is this still an issue?
+- [#3722](https://github.com/ocaml/opam/issues/3722) - uninstalling packages too early when a dependency fails
+- [#3709](https://github.com/ocaml/opam/issues/3709) - ctrl+c in download phase is unreliable
+- [#3586](https://github.com/ocaml/opam/issues/3586) - another system compilers one
+- [#3577](https://github.com/ocaml/opam/issues/3577) - signed sources
+
 # 16 Jul 2021
 
 ## Agenda
 
 ### 2.1.0 / 2.0.9 status
+
+_Notes from meeting_:
++ @rjbou will check through #4742 (`opam-version` optional field for .changes in 2.0.x) on Monday. cf. OpamFormat.opam_version and it's call in OpamFile.ml (for undefined / defined opam-version fields)
++ At this stage, with other fixes to go, #4744 and #4743 (back-porting the fish fix) can definitely go in
 
 ### Remaining issues to look at for 2.2.0 planning:
 - [#4031](https://github.com/ocaml/opam/issues/4031) - system compilers upgrade behaviour
@@ -41,11 +58,14 @@
 - [#3833](https://github.com/ocaml/opam/issues/3833) - I think the use-case is effectively a mixed pin, and so not likely to be supported. Close?
 - [#3793](https://github.com/ocaml/opam/issues/3793) - do we _really_ want to do this?
 - [#3766](https://github.com/ocaml/opam/issues/3766) - adopt XDG for `.opam`
-- [#3737](https://github.com/ocaml/opam/issues/3737) - is this still an issue?
-- [#3722](https://github.com/ocaml/opam/issues/3722) - uninstalling packages too early when a dependency fails
-- [#3709](https://github.com/ocaml/opam/issues/3709) - ctrl+c in download phase is unreliable
-- [#3586](https://github.com/ocaml/opam/issues/3586) - another system compilers one
-- [#3577](https://github.com/ocaml/opam/issues/3577) - signed sources
+
+#### Notes from meeting
+
+- 4031: @kit-ty-kate will double-check and then close/escalate as appropriate
+- 3997: possibly the second option should be easy; @AltGr to implement (possibly)?
+- 3850: add a new flag which can be used in `dune` which indicates to opam that `{build}` should never be used with it (moves an opam- repo-ci lint check back into opam). @dra27 suggested a global setting to _disable_ the use of `{build}` attributes completely (for power users). @AltGr not comfortable with this setting. @emillon - we should at least improve the documentation for `{build}` so that it's easier to understand precisely what it's for.
+- 3793: open a spec for this, but have the links to the (closed) issues in order not to lose the issue.
+- 3766: double-check whether the download-cache should be going in the CACHE part of XDG (the repositories can't). @AltGr warning whether blowing away the Git cache might be an issue.
 
 ### Unassigned issues in 2.2.0 project
 - [#4489](https://github.com/ocaml/opam/issues/4489) - Tasks in [comment](https://github.com/ocaml/opam/issues/4489#issuecomment-868430947); docs and minor CLI
