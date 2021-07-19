@@ -43,7 +43,11 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 ## Proposal
 
 * [[New 'revision' field and variable]]
- 
+
+## Abandoned
+
+* [[Spec for opam file generation]]
+
 # Release Management
 
 * [General Release Process](https://github.com/ocaml/opam/wiki/Release-process)
