@@ -43,6 +43,7 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 ## Proposal
 
 * [[New 'revision' field and variable]]
+* [[Spec for GNU make jobserver support]]
 
 ## Abandoned
 
