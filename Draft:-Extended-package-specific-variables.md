@@ -22,7 +22,7 @@ This would make the behaviour independent of the version of opam as undefined va
 
 This would be very useful for:
 * Making packages unavailable: changing the package for it to be `available: _:manual | !(os-family = "alpine" | os-distribution = "centos")` for instance so that people can still install it if they have things set up locally, but would be unavailable by default. People would just have to call `opam install --set manual <pkg>` if they sure they really want it. This would also remove any use for `x-ci-accept-failures` in  CIs that support it.
-* This would make opam finally on-par with gentoo's USE flags (https://www.gentoo.org/support/use-flags/) and would open possibilities such as: `opam switch create --set use-flambda 4.12.0` and would remove any use of `conf-option-*` packages.
+* This would make opam finally on-par to gentoo's USE flags (https://www.gentoo.org/support/use-flags/) — superior even, as USE flags do not carry values — and would open possibilities such as: `opam switch create --set use-flambda 4.12.0` and would remove any use of `conf-option-*` packages.
 
 ## Related issues
 
