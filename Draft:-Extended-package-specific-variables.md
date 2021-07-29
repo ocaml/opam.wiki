@@ -27,3 +27,4 @@ This would be very useful for:
 ## Related issues
 
 * https://github.com/ocaml/opam/issues/2247
+* https://github.com/ocaml/opam/issues/4526
