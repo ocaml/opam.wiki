@@ -5,15 +5,18 @@ This would make the behaviour independent of the version of opam as undefined va
 ## Proposal
 
 * Add a new option `--set <var>[=<value>]` to `opam install`, `opam reinstall`, `opam upgrade` and `opam switch` which would:
-- set a variable defined only for the packages listed explicitly by the command above used
-- said variable would be stored in `<switch-prefix>/.opam-switch/config/<pkg>.config` the same way `<pkg>.config` are. The variables passed as argument would override any variables from the `<pkg>.config` file if there is any.
-- said variable would be treated the same way as usual packages variables (coming from .config files)
+  - set a variable defined only for the packages listed explicitly by the command above used
+  - said variable would be stored in `<switch-prefix>/.opam-switch/config/<pkg>.config` the same way `<pkg>.config` are. The variables passed as argument would override any variables from the `<pkg>.config` file if there is any.
+  - said variable would be treated the same way as usual packages variables (coming from .config files)
 
 * Broader changes to packages variables:
-- packages variable can now be used in the `available` field
-- `with-test` and `with-doc` would become shorthands for `_:with-test` and `_:with-doc` respectively and the --with-{test,doc} argument would become shorthands for `--set with-{test,doc}`
-- Package variables can also be set before even installing the package with `opam var pkg:var=value`. However trying to do that on currently installed packages would result in an error.
-- Default global values for package variable could be added as a feature later (e.g. `opam var _:with-test=true` would make any future packages compile the tests as well)
+  - packages variable can now be used in the `available` field
+  - `with-test` and `with-doc` would become shorthands for `_:with-test` and `_:with-doc` respectively and the --with-{test,doc} argument would become shorthands for `--set with-{test,doc}`
+  - Package variables can also be set before even installing the package with `opam var pkg:var=value`. However trying to do that on currently installed packages would result in an error.
+
+* Later features:
+  - Default global values for package variable could be added as a feature later (e.g. `opam var _:with-test=true` would make any future packages compile the tests as well)
+  - We could detect new values when calling `opam install --set var=new-value pkg` and rebuild pkg if the value of `var` is different from the one installed.
 
 ## Usage
 
