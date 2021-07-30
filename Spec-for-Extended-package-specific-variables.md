@@ -10,7 +10,7 @@ This would make the behaviour independent of the version of opam as undefined va
   - said variable would be treated the same way as usual packages variables (coming from .config files)
 
 * Broader changes to packages variables:
-  - packages variable can now be used in the `available` field
+  - packages variable from the current package (aka. `_:var`) can now be used in the `available` field
   - `with-test` and `with-doc` would become shorthands for `_:with-test` and `_:with-doc` respectively and the --with-{test,doc} argument would become shorthands for `--set with-{test,doc}`
   - Package variables can also be set before even installing the package with `opam var pkg:var=value`. However trying to do that on currently installed packages would result in an error.
 
