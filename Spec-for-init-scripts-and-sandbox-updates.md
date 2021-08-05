@@ -45,4 +45,18 @@ init-scripts: [
     """\
 #!/usr/bin/env bash
 
-. "$(dirname "$0")/scripts/sandboxes/bubblewrap.sh"
+. "$(dirname "$0")/scripts/sandboxes/bwrap.sh"
+"""
+  ] {os = "linux"}
+  [
+    "sandbox.sh"
+    """\
+#!/usr/bin/env bash
+
+. "$(dirname "$0")/scripts/sandboxes/sandbox-exec.sh"
+"""
+  ] {os = "macos"}
+]
+```
+
+and the two scripts presently in `src/state/shellscripts` get moved to `/sandboxes` in the new `scripts` branch.
