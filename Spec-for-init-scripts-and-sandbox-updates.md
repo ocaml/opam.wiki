@@ -14,6 +14,8 @@ This spec proposes moving the scripts and shell data to a separate repository wh
 
 # Implementation
 
+## `init` and `update`
+
 A new root branch `scripts` is added to [ocaml/opam](https://github.com/ocaml/opam.git). Commits to this branch should be signed with the same GPG key as opam binaries. The branch should have linear history (i.e. no merge commits).
 
 `opam init` gains a new `--init-scripts <giturl>[#<branch>]` parameter whose default value is `https://github.com/ocaml/opam.git#scripts`. If no <branch> is given then `main` is assumed (NOT the default branch of the repo). Two fields are added to `.opam/config`:
@@ -45,7 +47,7 @@ init-scripts: [
     """\
 #!/usr/bin/env bash
 
-. "$(dirname "$0")/scripts/sandboxes/bwrap.sh"
+. "$(dirname "$0")/scripts/sandboxes-v1/bwrap.sh"
 """
   ] {os = "linux"}
   [
@@ -53,10 +55,126 @@ init-scripts: [
     """\
 #!/usr/bin/env bash
 
-. "$(dirname "$0")/scripts/sandboxes/sandbox-exec.sh"
+. "$(dirname "$0")/scripts/sandboxes-v1/sandbox-exec.sh"
 """
   ] {os = "macos"}
 ]
 ```
 
-and the two scripts presently in `src/state/shellscripts` get moved to `/sandboxes` in the new `scripts` branch.
+and the two scripts presently in `src/state/shellscripts/` get moved to `sandboxes-v1/` in the new `scripts` branch.
+
+**Note**: versioning is achieved here by changing the name of sandbox scripts and updating the path in `opamrc` to point to it.
+
+## Shells
+
+The shells are a little more involved. The existing `env_hook` and `complete` scripts get moved from `src/state/shellscripts/` to `env/` and `complete/` in the new `scripts` branch.
+
+The root of the scripts branch then contains a single `config` file:
+
+```
+opam-version: "2.2"
+shells: [
+  "bash" {opam-version >= "4.0"}
+  "sh"
+  "csh"
+  "zsh"
+  "fish" {os = "macos"}
+]
+shell "bash" {
+  command: "bash"
+  profile: [ ".bash_profile" ".bash_login" ".profile" ".bash_profile" ]
+  profile-message: "Make sure that ~/%{profile}% is well sourced in your ~/.bashrc" {profile != ".bashrc}
+  eval: "eval $(%{cmd}%)"
+  variables: "variables.sh"
+  init: "init.sh"
+  complete: [
+    "complete/2.0-complete.sh" {opam-version = "2.0"}
+    "complete/2.1-complete.sh" {opam-version = "2.1"}
+  ]
+  env-hook: "env/hook.sh"
+  comment: "# "
+  export: "%{name}%=%{value}; export %{name}%;"
+  source: "test -r %{name}% && . %{name}% > /dev/null 2> /dev/null || true"
+  tty: [ "if [ -t 0 ]; then" "else" "fi" ]
+  env_updates: [
+    "%{single-quote-value}%" # =
+    "%{single-quote-value}%:\"$%{name}%\"" # += / := / =+=
+    "\"$%{name}%\":%{single-quote-value}%" # =: =+
+  ]
+}
+shell "sh" {
+  command: "sh"
+  profile: ".profile"
+  eval: "eval $(%{cmd}%)"
+  init: "init.sh"
+  complete: "complete/complete.sh"
+  env-hook: "env/hook.sh"
+  comment: "# "
+  export: "%{name}%=%{value}; export %{name}%;"
+  source: "test -r %{name}% && . %{name}% > /dev/null 2> /dev/null || true"
+  tty: [ "if [ -t 0 ]; then" "else" "fi" ]
+  env_updates: [
+    "%{single-quote-value}%" # =
+    "%{single-quote-value}%:\"$%{name}%\"" # += / := / =+=
+    "\"$%{name}%\":%{single-quote-value}%" # =: =+
+  ]
+}
+shell "csh" {
+  command: "csh"
+  aliases: [ "tcsh" "bsd-csh" ]
+  profile: [ ".cshrc" ".tcshrc" ]
+  eval: "eval `%{cmd}%`"
+  init: "init.csh"
+  env-hook: "env/hook.csh"
+  comment: "# "
+  export: """\
+if ( ! ${?%{name}%} ) setenv %{name}% ""
+setenv %{name}% %{value}%
+"""
+  source: "if ( -f %{name}% ) source %{name}% >& /dev/null"
+  tty: [ "if ( $?prompt ) then" "else" "endif" ]
+  env_updates: [
+    "%{single-quote-value}%" # =
+    "%{single-quote-value}%:\"$%{name}%\"" # += / := / =+=
+    "\"$%{name}%\":%{single-quote-value}%" # =: =+
+  ]
+}
+shell "zsh" {
+  command: "zsh"
+  profile: ".zshrc"
+  eval: "eval $(%{cmd}%)"
+  variables: "variables.sh"
+  init: "init.zsh"
+  complete: "complete/complete.zsh"
+  env-hook: "env/hook.zsh"
+  comment: "# "
+  export: "%{name}%=%{value}; export %{name}%;"
+  source: "[[ ! -r %{name}% ]] || source %{name}% > /dev/null 2> /dev/null"
+  tty: [ "if [[ -o interactive ]] then" "else" "fi" ]
+  env_updates: [
+    "%{single-quote-value}%" # =
+    "%{single-quote-value}%:\"$%{name}%\"" # += / := / =+=
+    "\"$%{name}%\":%{single-quote-value}%" # =: =+
+  ]
+}
+shell "fish" {
+  command: "fish"
+  profile: ".config/fish/config.fish"
+  eval: "eval (%{cmd}%)"
+  init: "init.fish"
+  env-hook: "env/hook.fish"
+  comment: "# "
+  export: [
+    "set -gx %{name}% %{fish-array-value}%;" {name = "PATH"}
+    "if [ (count $MANPATH) -gt 0 ]; set -gx MANPATH %{fish-array-value}%; end;" {name = "MANPATH"}
+    "set -gx %{name}% %{value}%"
+  ]
+  source: "source %{name}% > /dev/null 2> /dev/null; or true"
+  tty: [ "if isatty" "else" "end" ]
+  env_updates: [
+    "%{fish-single-quote-value}%" # =
+    "%{fish-single-quote-value}%:\"$%{name}%\"" # += / := / =+=
+    "\"$%{name}%\":%{fish-single-quote-value}%" # =: =+
+  ]
+}
+```
