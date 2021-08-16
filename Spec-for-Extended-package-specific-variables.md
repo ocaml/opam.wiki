@@ -32,4 +32,6 @@ This would be very useful for:
 ## Design issues
 
 * `_:var` in `available:` will return an error when added using opam 2.0 and 2.1
+  * To test: Is `var` a shorthand for `_:var`?
 * `_:var` isn't `false` by default, it's undefined. Which means that in opam 2.0 and 2.1, `build: ["true"] {_:var}` and `build: ["true"] {!_:var}` will do the exact same thing (not do anything)
+  * Solution: `?var & var` will give the right result
