@@ -28,3 +28,8 @@ This would be very useful for:
 
 * https://github.com/ocaml/opam/issues/2247
 * https://github.com/ocaml/opam/issues/4526
+
+## Design issues
+
+* `_:var` in `available:` will return an error when added using opam 2.0 and 2.1
+* `_:var` isn't `false` by default, it's undefined. Which means that in opam 2.0 and 2.1, `build: ["true"] {_:var}` and `build: ["true"] {!_:var}` will do the exact same thing (not do anything)
