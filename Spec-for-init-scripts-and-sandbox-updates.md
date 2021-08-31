@@ -18,7 +18,7 @@ This spec proposes moving the scripts and shell data to a separate repository wh
 
 A new root branch `scripts` is added to [ocaml/opam](https://github.com/ocaml/opam.git). Commits to this branch should be signed with the same GPG key as opam binaries. The branch should have linear history (i.e. no merge commits).
 
-`opam init` gains a new `--init-scripts <giturl>[#<branch>]` parameter whose default value is `https://github.com/ocaml/opam.git#scripts`. If no <branch> is given then `main` is assumed (NOT the default branch of the repo). Two fields are added to `.opam/config`:
+`opam init` gains a new `--init-scripts <giturl>[#<branch>]` parameter whose default value is `https://github.com/ocaml/opam.git#scripts`. If no `<branch>` is given then `main` is assumed (NOT the default branch of the repo). Two fields are added to `.opam/config`:
 
 ```
 scripts-repository: "https://github.com/ocaml/opam.git"
