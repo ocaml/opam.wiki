@@ -49,6 +49,12 @@
 - @emillon - what about user's who don't want to ugprade the sandbox.
 - Can change it so that the sandbox is _never_ automatically installed, but there's _always_ a warning (and a global option to control its installation and which defaults to off)
 
+## Other discussions
+
+@kit-ty-kate brought up an issue with the maintenance branches having a single PR with the changes. The problem is that it's very difficult to suggest to people to test a maintenance release. The sandbox change in 2.0.9 for example, was difficult for users to check (the PR ends up hidden in the list as well). Could we instead have a meta-issue which gets updated with the details, but the change is either pushed directly or done by individual PR.
+
+@rjbou concerned not to lose a central place for the information. @dra27 - we could have it the commit messages when cherry-pick to 2.1 branch reference the meta issue, which would cause GitHub to refer to them. So `git cherry-pick -m1 -x`.
+
 # 5 Aug 2021
 
 - Notes not taken 😲
