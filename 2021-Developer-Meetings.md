@@ -28,7 +28,7 @@
 
 ## Agenda
 
-- PackagingCon 2021 submission
+- [PackagingCon 2021](https://packaging-con.org/) submission
 - External PRs
   + Volunteer to rebase and merge [#4039](https://github.com/ocaml/opam/pull/4039)
   + Split off the uncontested part of [#4421](https://github.com/ocaml/opam/pull/4421) and try to conclude the rest of the discussion on the remain bit?
