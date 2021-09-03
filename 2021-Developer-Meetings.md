@@ -47,6 +47,7 @@
 - local switches - less usual to run `opam upgrade` here, so may want `opam switch create` to advise that the scripts are out of date (in the same way as the opam repositories not having been updated is warned)
 - @rjbou - further warning could be for any action which writes the switch state to warn that the scripts are out of date. For example, allowing `opam install` wants to check that the sandbox is up-to-date too.
 - @emillon - what about user's who don't want to ugprade the sandbox.
+- Can change it so that the sandbox is _never_ automatically installed, but there's _always_ a warning (and a global option to control its installation and which defaults to off)
 
 # 5 Aug 2021
 
