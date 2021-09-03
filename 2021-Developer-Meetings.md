@@ -1,3 +1,4 @@
+* [2021.09.03](#3-Sep-2021)
 * [2021.07.23](#23-Jul-2021)
 * [2021.07.16](#16-Jul-2021)
 * [2021.07.08](#8-Jul-2021)
@@ -22,6 +23,30 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 3 Sep 2021
+
+## Agenda
+
+- PackagingCon 2021 submission
+- External PRs
+  + Volunteer to rebase and merge [#4039](https://github.com/ocaml/opam/pull/4039)
+  + Split off the uncontested part of [#4421](https://github.com/ocaml/opam/pull/4421) and try to conclude the rest of the discussion on the remain bit?
+  + Reviewer for [#4803](https://github.com/ocaml/opam/pull/4803) - @AltGr?
+  + Conclusion for [#4804](https://github.com/ocaml/opam/pull/4804) - further changes for @AltGr?
+- Issues
+  + [#4809](https://github.com/ocaml/opam/issues/4809) - `opam source` working in a bare opam root
+- Specs
+  + [Shell and Sandbox updates](https://github.com/ocaml/opam/wiki/Spec-for-init-scripts-and-sandbox-updates) (@dra27)
+    * Obviates [#4414](https://github.com/ocaml/opam/pull/4414) and [#4816](https://github.com/ocaml/opam/pull/4816). This change should make dealing with changes in the _external_ environment for opam easier to deal with. If accepted, it's worth using as the Windows shells go in for 2.2
+
+# 5 Aug 2021
+
+- Notes not taken 😲
+
+# 30 Jul 2021
+
+- Notes not taken 😲
 
 # 23 Jul 2021
 
