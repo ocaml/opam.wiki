@@ -40,6 +40,14 @@
   + [Shell and Sandbox updates](https://github.com/ocaml/opam/wiki/Spec-for-init-scripts-and-sandbox-updates) (@dra27)
     * Obviates [#4414](https://github.com/ocaml/opam/pull/4414) and [#4816](https://github.com/ocaml/opam/pull/4816). This change should make dealing with changes in the _external_ environment for opam easier to deal with. If accepted, it's worth using as the Windows shells go in for 2.2
 
+## Notes on the spec
+
+- `opam update -u` => should not by default update the scripts
+- `opam upgrade` => the question for updating should not default to yes - so a single question if interactive but with `--yes` the sandbox upgrade question should be separate and default to no
+- local switches - less usual to run `opam upgrade` here, so may want `opam switch create` to advise that the scripts are out of date (in the same way as the opam repositories not having been updated is warned)
+- @rjbou - further warning could be for any action which writes the switch state to warn that the scripts are out of date. For example, allowing `opam install` wants to check that the sandbox is up-to-date too.
+- @emillon - what about user's who don't want to ugprade the sandbox.
+
 # 5 Aug 2021
 
 - Notes not taken 😲
