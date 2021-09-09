@@ -1,3 +1,4 @@
+* [2021.09.10](#10-Sep-2021)
 * [2021.09.03](#3-Sep-2021)
 * [2021.07.23](#23-Jul-2021)
 * [2021.07.16](#16-Jul-2021)
@@ -23,6 +24,15 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 10 Sep 2021
+
+## Agenda
+
+- External PRs
+- Issues
+- Other discussions
+  + `opam-test` plugin and [#4594](https://github.com/ocaml/opam/issues/4594)
 
 # 3 Sep 2021
 
