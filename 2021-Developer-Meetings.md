@@ -29,8 +29,12 @@
 
 ## Agenda
 
-- External PRs
+- opam.ocaml.org server
+- opam 2.1.1
 - Issues
+  + [#4828](https://github.com/ocaml/opam/issues/4828) - any ideas how this is triggering?
+  + [#4829](https://github.com/ocaml/opam/issues/4829) - feasible feature?
+  + [#4832](https://github.com/ocaml/opam/issues/4832) - additional linting?
 - Other discussions
   + `opam-test` plugin and [#4594](https://github.com/ocaml/opam/issues/4594)
 
