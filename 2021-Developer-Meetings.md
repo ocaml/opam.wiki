@@ -35,6 +35,7 @@
   + [#4828](https://github.com/ocaml/opam/issues/4828) - any ideas how this is triggering?
   + [#4829](https://github.com/ocaml/opam/issues/4829) - feasible feature?
   + [#4832](https://github.com/ocaml/opam/issues/4832) - additional linting?
+  + [#3741](tps://github.com/ocaml/opam/issues/3741) - shared fetch
 - Other discussions
   + `opam-test` plugin and [#4594](https://github.com/ocaml/opam/issues/4594)
 
