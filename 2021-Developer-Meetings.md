@@ -30,12 +30,19 @@
 ## Agenda
 
 - opam.ocaml.org server
+  + opam2web had updates, but wasn't compiling on the aged opam.ocaml.org VM
+  + opam was updated, but the opam2web binary wasn't built against 2.0.9, so wasn't loading the state
+  + Manually downgraded the root on the VM and some other cleaning up
+  + Looks like @avsm has the new machine working - but is it deployed?
+  + @dra27 - worth adding a firehose for updates, e.g. a slack channel? @emillon's - could also use [Dead Man's Snith](https://deadmanssnitch.com)
 - opam 2.1.1
+  + Waiting on [#4833](https://github.com/ocaml/opam/pull/4833)
+  + Waiting on [#4791](https://github.com/ocaml/opam/pull/4791) - @dra27 will check the AppVeyor failure
 - Issues
-  + [#4828](https://github.com/ocaml/opam/issues/4828) - any ideas how this is triggering?
-  + [#4829](https://github.com/ocaml/opam/issues/4829) - feasible feature?
-  + [#4832](https://github.com/ocaml/opam/issues/4832) - additional linting?
-  + [#3741](tps://github.com/ocaml/opam/issues/3741) - shared fetch
+  + [#4828](https://github.com/ocaml/opam/issues/4828) - any ideas how this is triggering? _
+  + [#4829](https://github.com/ocaml/opam/issues/4829) - feasible feature? _Yes - added to Features project_
+  + [#4832](https://github.com/ocaml/opam/issues/4832) - additional linting? Improve the warning?
+  + [#3741](https://github.com/ocaml/opam/issues/3741) - shared fetch? @rjbou started working on it.
 - Other discussions
   + `opam-test` plugin and [#4594](https://github.com/ocaml/opam/issues/4594)
 
