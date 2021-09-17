@@ -1,3 +1,4 @@
+* [2021.09.17](#17-Sep-2021)
 * [2021.09.10](#10-Sep-2021)
 * [2021.09.03](#3-Sep-2021)
 * [2021.07.23](#23-Jul-2021)
@@ -24,6 +25,19 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 17 Sep 2021
+
+## Last week
+- David: relocatable compiler demo uncovered two little bugs in opam. [#4326](https://github.com/ocaml/opam/pull/4326) wasn't cherry-picked from the 2.0 branch (fix included in 2.0.8) so is missing in 2.1 (see [#4840](https://github.com/ocaml/opam/pull/4840)) and a bug with `setenv` when a package is installed (see [#4841](https://github.com/ocaml/opam/pull/4841)).
+- Louis: just back from holidays, and been on OCaml this week.
+- Raja: working on deduplicating fetches ([#3741](https://github.com/ocaml/opam/issues/3741) and [#4056](https://github.com/ocaml/opam/issues/4056)) and debugging sandboxing issues on macOS (see [#4797 (comment)](https://github.com/ocaml/opam/pull/4797#issuecomment-920215901)). Looking at a bug Fabrice hit with working directory paths - rsync failing because an absolute path had been prefixed with the working directory. Discussions with Léo (@zapashcanon) over updating source links to use Software Heritage as a backend.
+
+## Issues & PRs
+
+- [#4841](https://github.com/ocaml/opam/pull/4841) - @dra27 proposes putting this in 2.0.10 as this is probably the cause of some weird bug reports in the past relating to stublibs etc. and especially affects first time users of OCaml (who may have `init`'d opam but not yet installed a package).
+- [#4830](https://github.com/ocaml/opam/pull/4830) - @AltGr: the original idea here is that the repository cache was likely to be better if you have more than one repository configured (e.g. Coq). The only downside to the change is the extra round-trip to miss the global cache if it doesn't have it. @dra27: wasn't the original use-case here to avoid network access - could we instead consider having a setting which disables repository caches or which adds a global override cache? @AltGr: there is the related quirk that git remotes don't use the cache configuration. @dra27: is that the same for local remotes? **Action:** @dra27 will check 2020 notes and see what else was discussed.
+- [#4838](https://github.com/ocaml/opam/issues/4838) - the first part is a feature, it's a legacy of OPAM 1.2.2 that only one repo and one package can be given (it made no sense to specify multiple repositories in OPAM 1.2.2 when you could only install a single compiler description as part of `opam init`); @dra27 will open an issue to track the second part, which is a CLI versioning bug and which we should squash for 2.1.1.
 
 # 10 Sep 2021
 
