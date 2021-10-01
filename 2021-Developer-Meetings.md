@@ -1,3 +1,4 @@
+* [2021.10.01](#1-Oct-2021)
 * [2021.09.17](#17-Sep-2021)
 * [2021.09.10](#10-Sep-2021)
 * [2021.09.03](#3-Sep-2021)
@@ -25,6 +26,30 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 1 Oct 2021
+
+## Last week
+- David: translating relocatable compiler demo to Windows revealed a couple more little things which are worth looking at: there's a long-standing bug with environment updates which themselves include multiple items (i.e. contain an embedded colon or semicolon) - they don't revert. It's also worth adding some detection with local switches to regenerate the `environment` file if the switch's directory has changed.
+- Raja: first cut of de-duplicating fetches done. Still various things to be done to it (code duplication); opened #4853 with the CLI versioning fix for 2.1.1. Also discussions with Léo this week on the PRs for changes required for Software Heritage.
+- Louis: no opam this week
+
+## 2.1.1
+- @dra27 opened [#4854](https://github.com/ocaml/opam/issues/4854) to track updating opam-depext in sync with the 2.1.1 release; the aim is that `OPAMCLI=2.0 opam depext` should be able to work as expected to install depexts as inefficiently as in 2.0, but to allow CI systems to use it.
+- [#4841](https://github.com/ocaml/opam/pull/4841) needs merging and then cherry-pick to 2.0.10 and 2.1.1
+- @dra27 will spin the `opam env --revert` fix into a PR for 2.0.10/2.1.1 as well (same basis as #4841 - it's probably the underlying cause of previous strange bug reports!)
+- @AltGr will review [#4853](https://github.com/ocaml/opam/pull/4853) - discussed various levels of deprecation (keeping `--packages` in 2.1+ CLI). `--packages` is a useful idiom for users (and scripts) which don't need the full power of `--formula` (which has complex escaping requirements, especially in scripts) but being able to mix `--packages` and a list of normal positional parameters is just unclear. So, as in the PR, that mode will be kept for the 2.0 CLI only, and the error message will remain if both packages and `--packages` are specified in the default CLI (and 2.1+)
+
+## Global formulae
+- Discussion around generalising switch invariants further. The motivation would be to allow users to specify packages to be installed in switches by default.
+- `opam init` would by default leave this invariant empty - it would be advertised as a useful feature, for example, to have `merlin` and `ocamlformat` automatically added to new switches. The invariant would be added to the switch invariant.
+- From the user's perspective, it's useful to have the same `--formula` and `--packages` modes as for `opam switch create` - most users will want to specify a list of default packages.
+- @rjbou: installing the default invariant as best-effort (before fixing the invariant, therefore) would allow having the tools you want listed, but still be able to create switches where some of those tools can't be installed
+- @dra27: could also look at additional `opam switch` commands for updating the invariant: e.g. something like `opam switch add-invariant` to append additional packages to the invariant, rather than having to re-write the entire invariant (e.g. `opam switch add-invariant merlin`)
+
+# 24 Sep 2021
+
+_There was no meeting_
 
 # 17 Sep 2021
 
