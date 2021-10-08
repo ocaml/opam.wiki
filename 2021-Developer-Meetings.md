@@ -1,3 +1,4 @@
+* [2021.10.08](#8-Oct-2021)
 * [2021.10.01](#1-Oct-2021)
 * [2021.09.17](#17-Sep-2021)
 * [2021.09.10](#10-Sep-2021)
@@ -26,6 +27,21 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 8 Oct 2021
+
+## Agenda
+
+- PackagingCon 2021
+- OCaml Café Introduction to opam
+- OCaml Users Survey / opam survey
+- Issue: [#4856](https://github.com/ocaml/opam/issues/4856) - certificate issue, so close?
+- Issue: [#4860](https://github.com/ocaml/opam/issues/4860) - opam-repo-ci CI for depexts?
+- New opam.ocaml.org VM status
+- opam 2.0.10 / 2.1.1 status
+  + [#4841](https://github.com/ocaml/opam/pull/4841) - good to go?
+  + [#4853](https://github.com/ocaml/opam/pull/4853) - tweak to message, but good to go?
+  + [#4861](https://github.com/ocaml/opam/pull/4861) - agree on where to place test; @dra27 to triple-check that it actually works on Windows again, but otherwise good to go?
 
 # 1 Oct 2021
 
