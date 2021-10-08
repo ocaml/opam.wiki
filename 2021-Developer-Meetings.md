@@ -43,6 +43,21 @@
   + [#4853](https://github.com/ocaml/opam/pull/4853) - tweak to message, but good to go?
   + [#4861](https://github.com/ocaml/opam/pull/4861) - agree on where to place test; @dra27 to triple-check that it actually works on Windows again, but otherwise good to go?
 
+## Last week
+- Raja: depext work; working with @zapashcanon on Software Heritage: simplified some of what's being proposed, with some PRs now open. For now, it will be a fallback mechanism only and it can be very slow at the moment.
+- Louis: mainly learn-ocaml this week, but also reviewing opam PRs.
+- David: rewrote the hacked revert-env fix and opened a PR for it (mainly on other things too)
+
+## Notes
+- OCaml Café - demonstrate switch creation improvements (can mention opam update speed as well) in particular upgrading compilers, integrated depext (MariaDB/MySQL) and lockfiles. Can also demonstrate fast switch creation from the relocation work and discuss other new features planned for 2.2.
+- OCaml Survey - let's aim for three questions to be added to the main one and then use the feedback from that (possibly if we can have a "Would you fill in a full opam survey (yes/no)" too!)
+  + A check-all-that-apply question for use of top-level commands (i.e. "I use opam for:...")
+  + Global vs Local switches (might be a radio + textbox or perhaps a radio + some checkboxes, e.g. "I mainly use: <select>" and "I have at least once: <checkboxes>" or even a matrix of radio options (Never/Sometimes/Often, etc.)
+  + Usage of pinning (check all that apply: version pins, pin-depends, pinning local sources, pinning remote sources, etc.)
+- Bigger survey might be possible in conjunction with other tools?
+- opam-dev.ocaml.org - @dra27 will see where we are with upgrading the VM next week
+- opam.ocaml.org - @AltGr and @rjbou will sort out a cron job for backing up the cache (as it's rapidly becoming an archive rather than a cache!)
+
 # 1 Oct 2021
 
 ## Last week
