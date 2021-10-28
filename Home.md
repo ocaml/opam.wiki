@@ -17,15 +17,12 @@ and release processes.
 
 ## Opam 2.1
 
-### In Progress
+### Committed
 
 * [[Spec for opam file versioning]]
 * [[Spec for opam lock integration]]
 * [[Spec for working with the OCaml compiler]]
 * [[Spec for opam CLI versioning]]
-
-### Committed
-
 * [[Spec for opam depext integration]]
 
 ### Pushed to opam 2.2
@@ -58,3 +55,5 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 
 * [[How to test an opam feature]]
 
+# Others
+* [[Reftests mechanism enhancements]]
