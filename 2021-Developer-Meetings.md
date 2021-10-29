@@ -44,7 +44,8 @@
   - Note that the opam-depext fix is quite urgent: cf. things like [tezos/tezos#3542](https://gitlab.com/tezos/tezos/-/merge_requests/3542) which is _erroneously_ trying to support opam 2.0 and 2.1 by detecting which one is there. With the depext plugin working, we can propose using CLI versioning properly (if they really need to support opam 2.0 as well)
 - opam.ocaml.org
 - [#4875](https://github.com/ocaml/opam/issues/4875) - slow `opam list`; isn't this being tracked elsewhere, too?
-- opam 2.2
+- opam 2.2 ([project board](https://github.com/ocaml/opam/projects/2))
+  - Unassigned (and implemented) issues: [filtered project view](https://github.com/ocaml/opam/projects/2?card_filter_query=is%3Aissue+no%3Aassignee+-linked%3Apr)
 
 # 22 Oct 2021
 
