@@ -1,3 +1,5 @@
+* [2021.10.29](#29-Oct-2021)
+* [2021.10.15](#15-Oct-2021)
 * [2021.10.08](#8-Oct-2021)
 * [2021.10.01](#1-Oct-2021)
 * [2021.09.17](#17-Sep-2021)
@@ -27,6 +29,35 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 29 Oct 2021
+
+## Last week
+
+## Agenda
+- Releases:
+  - opam 2.0.10: CI is green on [#4874](https://github.com/ocaml/opam/pull/4874)!
+  - opam 2.1.1: CI should shortly be green on [#4792](https://github.com/ocaml/opam/pull/4792)
+  - opam-depext 1.2.0: What still needs doing? [ocaml-opam/opam-depext#142](https://github.com/ocaml-opam/opam-depext/pull/142)
+    + Version in opam file is out of sync with https://github.com/ocaml-opam/opam-depext/blob/2.0/depext.ml#L525
+    + Bump to 1.2.0?
+  - Note that the opam-depext fix is quite urgent: cf. things like [tezos/tezos#3542](https://gitlab.com/tezos/tezos/-/merge_requests/3542) which is _erroneously_ trying to support opam 2.0 and 2.1 by detecting which one is there. With the depext plugin working, we can propose using CLI versioning properly (if they really need to support opam 2.0 as well)
+- opam.ocaml.org
+- [#4875](https://github.com/ocaml/opam/issues/4875) - slow `opam list`; isn't this being tracked elsewhere, too?
+- opam 2.2
+
+# 22 Oct 2021
+
+_dra27 failed to take notes_
+
+# 15 Oct 2021
+_Short update_
+- Raja: mainly CI related. Looking at the depexts GHA workflow. Updating the subpath pinning spec and ensuring the reftests are up-to-date. Working with Leo on the paper for Software Heritage work. Also dealing with opam.ocaml.org VM issues.
+- David: OCaml Cafe talk - being reminded of all the nice things added in opam 2.1 🙂
+- Louis: not too much opam. Helping with adding software heritage information to opam files. A fake URL feels like the best way of doing this.
+- Etienne: some work on opam-monorepo and CI, but nothing on opam specifically.
+
+## Last week
 
 # 8 Oct 2021
 
