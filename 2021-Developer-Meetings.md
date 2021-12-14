@@ -1,3 +1,8 @@
+* [2021.12.03](#3-Dec-2021)
+* [2021.11.26](#26-Nov-2021)
+* [2021.11.19](#19-Nov-2021)
+* [2021.11.12](#12-Nov-2021)
+* [2021.11.05](#5-Nov-2021)
 * [2021.10.29](#29-Oct-2021)
 * [2021.10.15](#15-Oct-2021)
 * [2021.10.08](#8-Oct-2021)
@@ -30,9 +35,112 @@
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
 
+# 3-Dec-2021
+
+## Last week
+- Kate: PR for opam-0install-cudf for supporting the `avoid-version` flag - implemented by looking if there's an `avoid-version` flag. It does a double-solve if an `avoid-version` package was detected. Tweaked opam state to check for updates more frequently (ocaml/opam#4935).
+- Raja: Versioning pinning questions for archives. Related to that, found some bugs in pinning when using lockfiles (starting from ocaml/opam#4936). Currently working on a change to the reftest driver for handling URLs in opam files for testing (not yet pushed)
+- Louis: Progress on `install --formula` and re-implementing `--deps-only` and working out handling for corner-cases. Working on tests for other corner-cases arising from going from a list of atoms to a general formula. Found some quirky code in `--assume-build` which may want cleaning up: it's only referenced in OCaml's hacking documentation. Did some experiments with git-lfs and managed to have a branch on OCamlPro's GitLab clone of opam-repository which includes all the tarballs.
+
+### Notes
+- Software Heritage: @AltGr reported that it's moving along nicely. Library in OCaml for generating the hashes and handling the URLs. All looking on track for 2.2
+- 2.1.2: #4908 is ready to go in and then back-port to 2.1
+- Camelus: @AltGr: Camelus has no longer been maintained, is this worth trying to resurrect? @dra27 - it'd be nicer to be putting the actual checks into opam-repo-ci and then separate out surfacing the result into the PR (i.e. commenting instead of having it with logs). @kit-ty-kate - `opam admin check --installability` is available which could be dispatched as a build job and parse the logs. @AltGr - this could possibly be extended to allow the dependency cone to be limited for performance? @AltGr - it's possible that the old installability check was run too often before (for example, it should possibly only be run for _changed_ packages). At present, opam-repo-ci clearly handles when a single package is not installable at all (since the tests will fail overall) but if multiple packages are in a single PR and only one of them isn't installable (or at least one of them is) then you have to remember to check the logs.
+- Question from Khady regarding unexpectedly unconfigured environment (ssh from within VS Code): this harks back to lots of previous issues on the subject. @dra27 - why don't we improve the env sync warning at this point, for when we're non-interactive AND there's nothing in the environment to suggest that it may be that your shell is not configured.
+
+# 26-Nov-2021
+
+## Last week
+Raja: Installed opam on Windows! Allowed a failing test to be identified - problem of escaping backslashes. The other problem is the old chestnut of double-printing of commands. Going to be having a look at recpin on Windows next. Added PRs for other 2.2 issues.
+Louis: Continued a little on `opam install --formula`. Quite a lot of questions still to resolve on exactly how the feature is equivalent (for example, there's a lot of processing done on a list of atoms and it's not clear if those should be applied when the list is part of a formula). For example, there's automatic update of pinned packages which are specified on the command line, but now they could be part of an or branch, for example.
+Kate: opam-build and opam-test plugins. Becoming more familiar with the opam API. Under the hood the two plugins are doing similar things, so the aim now is a third plugin (`opam check-constraints`) which would:
+ - Create a local switch (if not present)
+ - Install the package with most recent versions of everything
+ - Install the package with most recent versions + tests (and run them)
+ - Repeat those two steps with _lower bounds_
+This is blocked at a failure at the moment with an inconsistency in `opam-client`.
+
+## Notes
+### [4932](https://github.com/ocaml/opam/issues/4932)
+  XXX
+
+### [4925](https://github.com/ocaml/opam/issues/4925)
+Two possible issues:
+ - It's not clear from the opam display that the package is pinned
+ - Could we add a version?
+
+We could change the `*` to be something clearer like " (pinned)" and then *also* consider adding a suffix to the version itself (with the potential for breakage with that being that you have to either specify the version directly on the pin command or have a version field in the opam file in the repo).
+
+## [4928](https://github.com/ocaml/opam/issues/4928)
+@kit-ty-kate - xref'ing https://github.com/ocaml/opam/issues/4647 will of course reduce these reinstalls. `--skip-reinstalls`
+@AltGr - some installations (e.g. from file-depends) are "mandatory" @dra27 - although even then do they have to be?
+
+## Notes
+Kate's plugin work - are the caches working side-by-side
+	e.g. opam-dune-lint with 2.0.9 library and 2.1.0 switch?
+@dra27 will check - it sounds like something isn't working correctly with the side-by-side repo caches.
+
+## PR 4933
+Could possibly add a flag internally so that we can identify the first `opam update` since the url was set so that the warning could be better (to differentiate, say, the network being down and not warning about all the URLs).
+
+# 19-Nov-2021
+
+## Last week
+Louis: Adding ability for dependency requests into the solver. At the moment, the invariant is only possible as a list of packages. Motivation for this is the `--deps-only` feature and the number of issues which are affected by it. The present implementation works by solving the packages and then filtering out the packages themselves - new approach is instead to ask the solver to solve the dependency list directly. Discussion on this feature: @dra27: could we introduce this experimentally to start with, just to ensure there's an escape hatch if issues are found (and then aim to switch over in a release or two's time).
+Raja: Working on the bug-fix version of the `--deps-only` fix. New option for `opam clean --untracked`. Eliminated polymorphic compare in various places (at the moment for hygiene, rather than necessarily for performance) - underlying problem was wanting directory comparison.
+Kate: Various PR reviews; new PR for making 0install solver mandatory (just waiting for review); new PR to implement `opam switch -`.
+
+## Notes
+- @kit-ty-kate had a discussion with @c-cube on opam pain-points. Issue with lock-files: opam-repository can end up breaking existing lockfiles because dependencies break. In this case, the problem had happened because a package had been edited.
+
+# 12-Nov-2021
+
+## Last week
+
+Louis: Nothing to report on a quiet week
+David: Working with Raja on the blog post; having a look at the posix sh sandbox rewrite
+Kate: Lots of PR reviewing. Started working on the branch to bring in 0install solver as a full dependency.
+Raja: Sweeping through issues to look at for 2.2. 2.0.10/2.1.1/1.2.0 releases. Had a look at adding configuration information to the debug logging - slight recursive problem because the configuration is initialised higher up than the debugging. PR rebasings.
+
+## Loose-ish agenda:
+- PackagingCon
+- opam.ocaml.org
+- Blog post
+- Status of [#4900](https://github.com/ocaml/opam/issues/4900)
+- Question from setup-ocaml - should we make `--assume-depext` the default in CLI 2.0? - @dra27 do a quick PR?
+
+## Notes
+
+Faster releases:
+- Use a staging repo for the tag so that one person can set-up the tag and kick off the builds so that the script is done in one place and the tag and release binaries are pushed at once.
+- Signing key needs to be shared with a couple of people
+- Replicating the VMs
+
+Discussions around 4891 -> 4831 -> 4781 -> 4419
+- @dra27: do we possibly need to look at ways of _syncing_ the .changes files (so update the time-stamps to reflect what's there)
+- @kit-ty-kate: we could in these situations move the files/directories to a save place and then the warning can be that the files were saved
+
+# 5-Nov-2021
+
+_Slightly chaotic notes from @dra27!_
+
+## Last week
+- Raja: debugging refactored parallel fetch... almost finished. Doing some more testing - expecting PR later today. Discussions on [#4885](https://github.com/ocaml/opam/issues/4885) - looking at alternatives to [#4886](https://github.com/ocaml/opam/pull/4886). 2.0.10 and 2.1.1 tagged!
+- David - opam-depext review + opam-sources
+
+## Notes
+- Release process
+  + Perhaps @AltGr should move towards having `Dockerfile`s and scripts to generate the release artefacts?
+  + @dra27 - can we trust GHA to do the builds? @AltGr had a wip branch (literally) on ocaml/opam from June which could be continued.
+- opam-version downgrade - with a sync'd repo for strictly < 2.0.11 (or whatever) and between (2.1.0 and whatever). Idea here would be to include the simplest possible in a 2.0.x and 2.1.x and 2.2.x release that `opam-version` not recognised is simply translated to `available: false`. We can maintain a redirected repository for the older opam releases (at least for the _default_ http remotes) because in this case the rewrite is completely mechanical (no need to be using opam itself to upgrade the file, etc.)
+
 # 29 Oct 2021
 
 ## Last week
+- Louis: is back! Looking at solver-relating things. Big improvement to the Z3 solver (including a correctness fix). Need to double-check if the correctness bug is in 2.1 - it might be tricky to separate it from the performance improvement. At the moment of course the major use-cases of Z3 have switched to 0Install, so we're not seeing as much continuous testing of it. The Z3 solver has the big advantage over the other solvers that it can abort with a non-optimal solution instead of timing out, so it remains worth maintaining in case we hit the wall again! Discussion on 4880 - @dra27 quite keen that we could look at parallelising the checks - we can terminate the Dose thread easily and default mccs can be terminated and just ignore the thread otherwise. @kit-ty-kate - can also do both; so we have the control of the preemptive check and then have parallel version on top.
+- Raja: working on some fixes for the working directory checkout corner cases and for checking the sandbox (4879). Spotted while testing that the macOS sandbox is able to write to the global root configuration during an install, but the Linux sandbox. Also cleaning up the code for parallel fetch. Subpath pinning and opam-file-format - recalling the concern that even though the syntax is meant to be used internally that it being there might mean that people want to use it in repos.
+- Kate: Less eventful opam week - PR on improving the interaction of `opam init`
+- David: 4841 rebased on to 2.0.10. Working on glibc 2.34+
 
 ## Agenda
 - Releases:
