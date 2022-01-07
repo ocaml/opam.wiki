@@ -1,3 +1,4 @@
+* [2021.12.17](#17-Dec-2021)
 * [2021.12.03](#3-Dec-2021)
 * [2021.11.26](#26-Nov-2021)
 * [2021.11.19](#19-Nov-2021)
@@ -34,6 +35,18 @@
 * [2021.01.22](#22-Jan-2021)
 * [2021.01.15](#15-Jan-2021)
 * [2021.01.08](#8-Jan-2021)
+
+# 17-Dec-2021
+
+## Last week
+- David: glibc 2.34 back-ports for ocaml in opam-repository. Also working on GHA Windows - mingw-w64 working to the point that the error is actually a "real" fault. Cygwin needs an irritating, but obvious tweak, and msvc64 needs an OCaml fix to be forward-ported.
+- Louis: Exiting the rabbit hole gradually. PR opened to change orphan-handling! Little bit of extra work needed to handle "post"-dependencies, but it's working nicely. Ported a lot of the old tests from opam-rt to the reftests framework which exposed a few weirdnesses. Would like to finish this off with `opam pin add --current` which allows you to recover an orphaned package by promoting the orphaned package description to a pin. Once that's done, will be back to `--deps-only`
+- Raja: many tests and fixes! Tests for opam lock and pinning lockfiles which found some bugs (which got fixes). Tests added for all linting steps - which also revealed some unreachable linting errors. Fixes to archive checking - one was checking extension-only and the other part checking the file; both now check the file is it exists. `opam repo set-url` with a fetch-failure would leave the repository in an empty state (whereas `opam repo add` reverts adding the repository).
+- Kate: `opam exec --revert-env` PR; fix `OpamSystem.real_path` on newer systems (@dra27 to check what's going on with Cygwin). Looking into issue with main instance of opam-health-check crashing - suspicious initially of opam libraries, but they're now vindicated! 
+
+## Notes
+- Release plan for 2.2 drafted (@dra27 to publish to wiki)
+- Various PR discussions (notes on PRs)
 
 # 3-Dec-2021
 
