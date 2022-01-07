@@ -3,6 +3,7 @@ and release processes.
 
 # Dev Meetings
 
+* [[2022 Developer Meetings]]
 * [[2021 Developer Meetings]]
 * [[2020 Developer Meetings]]
 * [[Community Dev Meetings]]
