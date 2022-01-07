@@ -8,3 +8,13 @@
 - [#4977](https://github.com/ocaml/opam/issues/4977) - `opam pin add <archive url>` should read package descriptions from archive
 - [#4984](https://github.com/ocaml/opam/issues/4984) - tracking git branches following `opam switch create .`
 - [#4985](https://github.com/ocaml/opam/issues/4985) - permit `opam switch export --freeze` with path pins (adding `--force`, `--permissive` or something)
+
+_Notes added on issues_
+
+## Last week
+
+- Louis / Raja / Kate code walk-through of the solver
+- Kate: following this, deep into a rabbit hole looking at the empty conflict resolutions. Looking at pulling in 0install's conflict resolution solver instead.
+- Raja: updated software heritage PRs - fallback mechanism should be ready later today. Had another look at [#4967](https://github.com/ocaml/opam/pull/4967): several issues are masked by E3 ("format error") where the actual error is then just displayed as a string. Can look at propagating the precise error from `OpamFile`. For `opam repo set-url`, implemented the restoring of the backup if the new URL fails. Worked on tests for lock file / rec-pin (which are strangely intertwined!). Spotted that `opam upgrade` completely ignores lock files - branch in progress to fix that.
+- Louis: adding some (more) tests. Finally merged `opam pin --current` and the refactoring ([#4973](https://github.com/ocaml/opam/pull/4973) and [#4969](https://github.com/ocaml/opam/pull/4969)) and so coming back to `opam install --formula` ([#4975](https://github.com/ocaml/opam/pull/4975)). Been looking at the issues discussed at the previous meeting with the `--deps-only` issues - various solutions explored - arrived at a working branch which needs cleaning up and then PR opening
+- David: deployment of glibc 2.34 opam-repository patches should be finalised for next week; MSVC patches are now merged upstream and deployed to Docker images (so our CI can adopt them as well)
