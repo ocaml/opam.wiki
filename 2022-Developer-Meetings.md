@@ -1,4 +1,26 @@
+* [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 14-Jan-2022
+
+## Agenda
+
+### Towards a 2.2 release plan
+
+Sweep through these issues (and others in the "Bump to 2.3?" [project column](https://github.com/ocaml/opam/projects/2), as necessary)
+- [#4518](https://github.com/ocaml/opam/issues/4518), [#4519](https://github.com/ocaml/opam/issues/4519), [#4520](https://github.com/ocaml/opam/issues/4520), [#4521](https://github.com/ocaml/opam/issues/4521) (deprecated fields - this was gated on there being a visible format upgrade in opam 2.2)
+- [#4543](https://github.com/ocaml/opam/issues/4543) (non-recursive `--with-test` / `--with-doc` in `opam list`)
+- [#4727](https://github.com/ocaml/opam/issues/4727) - status?
+- [#4649](https://github.com/ocaml/opam/issues/4649) - status?
+- [#4686](https://github.com/ocaml/opam/issues/4686) (linting on pinning) - status? previous discussion?
+- [#4419](https://github.com/ocaml/opam/issues/4419) and [#4207](https://github.com/ocaml/opam/issues/4207) - status?
+- [#4311](https://github.com/ocaml/opam/issues/4311) - status?
+- [#4272](https://github.com/ocaml/opam/issues/4272) - status?
+- [#4541](https://github.com/ocaml/opam/issues/4541) - status?
+- [#3722](https://github.com/ocaml/opam/issues/3722) - status?
+- [#4762](https://github.com/ocaml/opam/issues/4762) - status?
+- [#4890](https://github.com/ocaml/opam/issues/4890) - status?
+- [#4959](https://github.com/ocaml/opam/issues/4959) - someone happy to implement?
 
 # 7-Jan-2022
 
