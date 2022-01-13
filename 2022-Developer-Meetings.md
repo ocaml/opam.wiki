@@ -22,6 +22,11 @@ Sweep through these issues (and others in the "Bump to 2.3?" [project column](ht
 - [#4890](https://github.com/ocaml/opam/issues/4890) - status?
 - [#4959](https://github.com/ocaml/opam/issues/4959) - someone happy to implement?
 
+### New issues
+
+- [#4992](https://github.com/ocaml/opam/issues/4992) - opam root message in `opam init`
+- [#4991](https://github.com/ocaml/opam/issues/4991) - `doas` support (esp. for Alpine)
+
 # 7-Jan-2022
 
 ## Agenda
