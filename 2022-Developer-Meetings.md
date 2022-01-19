@@ -1,5 +1,12 @@
+* [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 21-Jan-2022
+
+## Agenda
+
+- @NathanReb: Downloading and caching opam repositories
 
 # 14-Jan-2022
 
