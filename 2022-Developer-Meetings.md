@@ -10,7 +10,22 @@
 - @dra27: opam-dev team visibility, `MAINTAINERS`, etc.
 - @dra27: who goes in `AUTHORS`!
 - @dra27: opam-depext release needed for 5.00.0 compatibility (see the horror of [ocaml-opam/opam-depext#147](https://github.com/ocaml-opam/opam-depext/pull/147)
-- @dra27: Any other "definitely not going to do now issues" to bump to 2.3? (Kate's list to go through)
+- @dra27: Any other "definitely not going to do now issues" to bump to 2.3?
+  + Kate's list to go through:
+  + Critical:
+    - [#4526](https://github.com/ocaml/opam/issues/4526)
+    - [#4586](https://github.com/ocaml/opam/issues/4586)
+    - [#4936](https://github.com/ocaml/opam/issues/4936)
+  + Bumping:
+    - [#4454](https://github.com/ocaml/opam/issues/4454)
+    - [#4727](https://github.com/ocaml/opam/issues/4727)
+    - [#4576](https://github.com/ocaml/opam/issues/4576)
+    - [#4686](https://github.com/ocaml/opam/issues/4686)
+    - [#4419](https://github.com/ocaml/opam/issues/4419)
+    - [#4272](https://github.com/ocaml/opam/issues/4272)
+    - [#4207](https://github.com/ocaml/opam/issues/4207)
+    - [#4749](https://github.com/ocaml/opam/issues/4749)
+    - [#4759](https://github.com/ocaml/opam/issues/4759)
 
 ## New issues
 
