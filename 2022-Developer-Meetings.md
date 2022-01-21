@@ -7,6 +7,17 @@
 ## Agenda
 
 - @NathanReb: Downloading and caching opam repositories
+- @dra27: opam-dev team visibility, `MAINTAINERS`, etc.
+- @dra27: who goes in `AUTHORS`!
+- @dra27: opam-depext release needed for 5.00.0 compatibility (see the horror of [ocaml-opam/opam-depext#147](https://github.com/ocaml-opam/opam-depext/pull/147)
+
+## New issues
+
+- [#4994](https://github.com/ocaml/opam/issues/4994)
+- [#5010](https://github.com/ocaml/opam/issues/5010)
+- [#5011](https://github.com/ocaml/opam/issues/5011)
+- [#5012](https://github.com/ocaml/opam/issues/5012)
+- [#5013](https://github.com/ocaml/opam/issues/5013)
 
 # 14-Jan-2022
 
