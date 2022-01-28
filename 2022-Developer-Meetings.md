@@ -1,6 +1,33 @@
+* [2022.01.28](#28-Jan-2022)
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 28-Jan-2022
+
+## Agenda
+
+- [#5030](https://github.com/ocaml/opam/pull/5030) and the need for full PR descriptions (@dra27)
+- [#5031](https://github.com/ocaml/opam/pull/5031), [#5022](https://github.com/ocaml/opam/pull/5022), [#4901](https://github.com/ocaml/opam/pull/4901) and the need to talk to each other
+- opam 2.1.3 ([#5000](https://github.com/ocaml/opam/issues/5000))
+- opam 2.2.0 release criteria
+  + Review of features added today
+  + Fix feature requirements by 4 Feb
+  + Focus to alpha
+
+## New issues (inc. last week's)
+
+- [#4994](https://github.com/ocaml/opam/issues/4994)
+- [#5010](https://github.com/ocaml/opam/issues/5010)
+- [#5011](https://github.com/ocaml/opam/issues/5011)
+- [#5012](https://github.com/ocaml/opam/issues/5012)
+- [#5013](https://github.com/ocaml/opam/issues/5013)
+- [#5020](https://github.com/ocaml/opam/issues/5020)
+- [#5023](https://github.com/ocaml/opam/issues/5023)
+- [#5025](https://github.com/ocaml/opam/issues/5025)
+- [#5026](https://github.com/ocaml/opam/issues/5026)
+- [#5028](https://github.com/ocaml/opam/issues/5028)
+- [#5029](https://github.com/ocaml/opam/issues/5029)
 
 # 21-Jan-2022
 
@@ -34,6 +61,16 @@
 - [#5011](https://github.com/ocaml/opam/issues/5011)
 - [#5012](https://github.com/ocaml/opam/issues/5012)
 - [#5013](https://github.com/ocaml/opam/issues/5013)
+
+### opam-monorepo repository caching
+- opam-monorepo repository caching (@NathanReb). opam-monorepo uses your switch to get the repository information from the current switch. This first step is an issue, since configuration of the switch can vary between users. Idea is to be able to include a list of repositories in the lockfile and some opam configuration variables and have this as metadata in the lockfile.
+- @AltGr: there is a cache for git objects, but it's very hacky (no nice OCaml modules!). It uses gits plumbing to share commits between everything.
+- @dra27: it should be possible to plumb in additional repositories manually to the user's state (given that the opam libraries are already being used) - i.e. load the user's state, but then link in additional repositories which are maintained by opam-monorepo. In this case, you get the benefit of opam's caching, without exposing the extra repositories to the user and so forth
+
+### This week
+- Raja: cleaned up and finalised PRs from last week (recpin, lock and sw heritage ID) - all ready for review. PR and issue sweeping.
+- Louis: Also more work on last week's PRs :) Worked on some more optimisations in the solver - computing reverse dependencies it turns out that the graphs were too big! Looking at general costs of installability and co-installability checks for Kate - working assumption that 2.0 was better because the trimming was being done at a higher level. More information is now being propagated down which allows this to be improved (back to 2.0 levels). Requests which had started taking 5 minutes now back to 16 seconds!
+- David: sigaltstack stuff about to be merged! Windows CI next!
 
 # 14-Jan-2022
 
