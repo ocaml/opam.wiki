@@ -5,6 +5,16 @@
 
 # 28-Jan-2022
 
+## Notes
+
+- Various needed discussions! 2.1.3/2.2.0 and issue sweep to next week, as we ran out of time.
+
+### This week
+- Louis: `opam list` optimisation fixes are done and 2.1/2.2 is back down to 2.0's speeds. Tidied up code and accidentally broke the optimisation, but that's now fixed again (all part of [#4172](https://github.com/ocaml/opam/issues/4172)). Some time also on `opam-custom-install` (https://gitlab.ocamlpro.com/louis/opam-custom-install/-/issues/1).
+- Raja: Fixes for `opam var` and `opam option` (springing from [#5025](https://github.com/ocaml/opam/issues/5025)) - rather more critical bug found which needs back-porting. Some more work on `--with-dev` - need to be clear in documentation which of `dev` and `with-dev` to use.
+- Kate: Looked at state of opam in Linux distros; it's depressing! Alpine is easy to contribute to - now the maintainer for Alpine! 
+- David: hot-fixes to `make cold` for base image builder for sigaltstack. Windows GitHub Actions!
+
 ## Agenda
 
 - [#5030](https://github.com/ocaml/opam/pull/5030) and the need for full PR descriptions (@dra27)
