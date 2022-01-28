@@ -62,6 +62,8 @@
 - [#5012](https://github.com/ocaml/opam/issues/5012)
 - [#5013](https://github.com/ocaml/opam/issues/5013)
 
+## Notes
+
 ### opam-monorepo repository caching
 - opam-monorepo repository caching (@NathanReb). opam-monorepo uses your switch to get the repository information from the current switch. This first step is an issue, since configuration of the switch can vary between users. Idea is to be able to include a list of repositories in the lockfile and some opam configuration variables and have this as metadata in the lockfile.
 - @AltGr: there is a cache for git objects, but it's very hacky (no nice OCaml modules!). It uses gits plumbing to share commits between everything.
