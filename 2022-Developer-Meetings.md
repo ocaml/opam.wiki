@@ -1,7 +1,34 @@
+* [2022.02.04](#4-Feb-2022)
 * [2022.01.28](#28-Jan-2022)
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 4-Feb-2022
+
+## Agenda
+
+- opam 2.1.3 ([#5000](https://github.com/ocaml/opam/issues/5000))
+- opam 2.2.0 release criteria
+  + Review of features added today
+  + Fix feature requirements by 4 Feb
+  + Focus to alpha
+
+## New(ish) issues (inc. last week's)
+
+- [#4994](https://github.com/ocaml/opam/issues/4994)
+- [#5010](https://github.com/ocaml/opam/issues/5010)
+- [#5011](https://github.com/ocaml/opam/issues/5011)
+- [#5012](https://github.com/ocaml/opam/issues/5012)
+- [#5013](https://github.com/ocaml/opam/issues/5013)
+- [#5020](https://github.com/ocaml/opam/issues/5020)
+- [#5023](https://github.com/ocaml/opam/issues/5023)
+- [#5025](https://github.com/ocaml/opam/issues/5025)
+- [#5026](https://github.com/ocaml/opam/issues/5026)
+- [#5028](https://github.com/ocaml/opam/issues/5028)
+- [#5029](https://github.com/ocaml/opam/issues/5029)
+- [#5034](https://github.com/ocaml/opam/issues/5034)
+- [#5037](https://github.com/ocaml/opam/issues/5037)
 
 # 28-Jan-2022
 
