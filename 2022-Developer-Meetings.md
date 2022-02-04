@@ -13,6 +13,7 @@
   + Review of features in-progress
   + Fix feature requirements / release criteria
   + Focus to alpha
+- sigstore
 
 ## New(ish) issues (inc. last week's)
 
