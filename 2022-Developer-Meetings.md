@@ -10,8 +10,8 @@
 
 - opam 2.1.3 ([#5000](https://github.com/ocaml/opam/issues/5000))
 - opam 2.2.0 release criteria
-  + Review of features added today
-  + Fix feature requirements by 4 Feb
+  + Review of features in-progress
+  + Fix feature requirements / release criteria
   + Focus to alpha
 
 ## New(ish) issues (inc. last week's)
