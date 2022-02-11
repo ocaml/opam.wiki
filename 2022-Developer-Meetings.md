@@ -9,6 +9,8 @@
 
 ## Agenda
 
+- New Issue
+  + [#5050](https://github.com/ocaml/opam/issues/5050)
 - opam 2.1.3 ([#5000](https://github.com/ocaml/opam/issues/5000))
 - opam 2.2.0 release criteria
   + Review of features in-progress
