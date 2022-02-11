@@ -31,6 +31,13 @@
 - [#5034](https://github.com/ocaml/opam/issues/5034)
 - [#5037](https://github.com/ocaml/opam/issues/5037)
 
+## This week
+
+- Raja: worked on unsetting variables rather than setting empty strings and reverting `opam env`. Some writing for a blog post about opam. More work on the disabling of repo tarring [#5015](https://github.com/ocaml/opam/pull/5015).
+- Louis: cleaning up existing PRs - all PRs ready to green. Popped back to previous stack, therefore - looking at `--deps-only`-handling and installing with `--formula`. Given up using an identical code path for each, as it's simply not the same! Rewrite worked well, but in the process the reasons for actions got lost - recovered those. In fact, that fix could be on `master` now as it involves keeping more information and filtering out the irrelevant parts earlier on. Question on handling of `--with-doc`, etc. at opam install. At the moment, they're not applied to the `--formula`. Some more work on the opam-custom-install plugin which is now waiting for feedback from the flambda team.
+- Kate: Mostly busy around OCaml 5 / CI other things. Some time spent helping out and testing [#5015](https://github.com/ocaml/opam/pull/5015)!
+- David: CI work, but not as much as wanted.
+
 # 28-Jan-2022
 
 ## Notes
