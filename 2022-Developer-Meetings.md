@@ -1,8 +1,20 @@
+* [2022.02.11](#11-Feb-2022)
 * [2022.02.04](#4-Feb-2022)
 * [2022.01.28](#28-Jan-2022)
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 11-Feb-2022
+
+## Agenda
+
+- opam 2.1.3 ([#5000](https://github.com/ocaml/opam/issues/5000))
+- opam 2.2.0 release criteria
+  + Review of features in-progress
+  + Fix feature requirements / release criteria
+  + Focus to alpha
+- sigstore
 
 # 4-Feb-2022
 
