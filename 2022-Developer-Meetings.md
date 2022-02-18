@@ -1,9 +1,37 @@
+* [2022.02.18](#18-Feb-2022)
 * [2022.02.11](#11-Feb-2022)
 * [2022.02.04](#4-Feb-2022)
 * [2022.01.28](#28-Jan-2022)
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 18-Feb-2022
+
+## Notes
+
+### On depext ui
+* add command display
+* check if need to display sudo need
+* ote: homebrew don't ask for confirmation
+
+### New issues
+* #5058: cwe can add a test target, for home we already do the expansion in opam , & dose w already have it in 2.2
+* #5059: @raja try to add a test, why the reinstall is not triggered
+* #5060: @raja pr is coming
+* #5061: add in config or as a label of the fetch function (invasive)
+
+### Prs
+* #5055: There is a comment with the test of the test to ensure that it works. @raja want to test all cases to be able to switch the new system directly. @kate can't we drop win 32 ? 
+* #5002: *"la magie c'est bien, mais ça peut être embêtant" (adage des sables)*
+* #5024: is there a reason to not merge ? comment in issue
+* #4975: to review
+
+## This week
+* Louis: Finalise depext & init ui, PR reviews, & new experimental version of opam-custom-install that have a better internal handling of opam files (pin, update deps)
+* Kate: review shared fetch & finalisation opam `opam sitwch -`
+* Raja: Some help on opam lib use in marracheck, rework of shared fetch, working dir fixes (#5060), some tests of gha PR #5055
+
 
 # 11-Feb-2022
 
