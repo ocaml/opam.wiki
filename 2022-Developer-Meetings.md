@@ -1,3 +1,4 @@
+* [2022.03.11](#11-Mar-2022)
 * [2022.03.04](#04-Mar-2022)
 * [2022.02.25](#25-Feb-2022)
 * [2022.02.18](#18-Feb-2022)
@@ -7,6 +8,12 @@
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 11-Mar-2022
+## Notes
+Louis: Discussions last week with Armael on the solver work and looking at cycles. PR reviews.
+Kate: Not too much opam this week - BSD fix and then the follow-up on shebang with opam-repository
+David: Going through updates on the GHA PR
 
 # 04-Mar-2022
 
