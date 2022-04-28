@@ -1,3 +1,4 @@
+* [2022.04.28](#28-Apr-2022)
 * [2022.03.11](#11-Mar-2022)
 * [2022.03.04](#04-Mar-2022)
 * [2022.02.25](#25-Feb-2022)
@@ -8,6 +9,20 @@
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+# 28-Apr-2022
+
+- #5042 - ready to go with one minor tweak; @dra27 proposes a separate PR to rip out the lib-pkg system, because it's wasting too much time maintaining it
+- There's an issue with the depext menu which is temporarily delaying #5057
+- #4816 - find a half-way house where the C stubs library. @dra27 to push suggestions for the reset
+- #4817 rebased and ready to merge
+- 2.1.3 - back-port PR in #5125. Just wants #5117 and #5027 added to it.
+- Caching idemptoency for the Cygwin cache - it's definitely happening where it's either uploaded or downloaded a zero bytes cache
+  + e.g. https://github.com/ocaml/opam/actions/runs/2196399151. Start from why that Cygwin cache isn't found
+- Turn off AppVeyor on master - disable after #4817 is done
+- Messages for the experimental CLI flags in Element to review
+- #4981 - let's use the Discussions feature to create a URL, rather than the issue tracker. Main idea being to ensure that new issues aren't constantly opened for an identical issue.
+- #4932 - this is the half-way solution where we detect that the program has disappeared, but not necessarily changed. This doesn't really fix the original issue, though.
 
 # 11-Mar-2022
 ## Notes
