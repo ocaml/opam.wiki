@@ -2,7 +2,7 @@
 
 ## Pre-alpha TODO
 
-- [ ] `opam init` menus ([ocaml/opam#5057](https://github.com/ocaml/opam/pull/5057); (@AltGr/@rjbou)
+- [X] `opam init` menus ([ocaml/opam#5057](https://github.com/ocaml/opam/pull/5057); (@AltGr/@rjbou)
 - [ ] Compiler/base packages bug (ultimately fixing [ocaml/opam#5201](https://github.com/ocaml/opam/issues/5201); @rjbou)
 - [ ] Software Heritage fallback ([ocaml/opam#4859](https://github.com/ocaml/opam/pull/4859); @rjbou)
 - [ ] Resolving variables before polling system ([ocaml/opam#4892](https://github.com/ocaml/opam/pull/4892); @rjbou)
