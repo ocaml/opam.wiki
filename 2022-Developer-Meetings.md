@@ -1,3 +1,7 @@
+* [2022.08.01](#1-Aug-2022)
+* [2022.07.25](#25-Jul-2022)
+* [2022.07.19](#19-Jul-2022)
+* [2022.07.08](#8-Jul-2022)
 * [2022.04.28](#28-Apr-2022)
 * [2022.03.11](#11-Mar-2022)
 * [2022.03.04](#04-Mar-2022)
@@ -9,6 +13,39 @@
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+## 1-Aug-2022
+- Raja: compiler package changes almost there. Tried the idea from last week with having the `compiler` but ignoring it - however, this was too invasive. Returned to the original idea - the `compiler` was the dependency cone of the _compiler_ packages, but it's now - more correctly - the dependency cone of the _invariant_. That's used when we load the switch state and it's recomputed on each potential change of up-to-date (on install/remove, etc.). Internally, the base packages set is gone, as it's unused (and removing it gets rid of all temptation to use). `opam list` has a `--base` option - it now gives the full dependency cone of the invariant and has been renamed. The switch synopsis has been altered for when it's not set so that it's now the switch invariant formula. The changes are all interconnected, so the changes are sat in one PR (ocaml/opam#5208). There's then a small follow-up for opam switch to have the invariant column. For the system polling PR, the assert failure comes on Windows because the `os` has been manually overridden which means it ignores the bypass. Fix will be to use a non-overridden version of `os` when polling those variables. Software Heritage is ready to be reviewed (ocaml/opam#4859).
+- Kate: merge fest! `opam-repo-ci` is now testing opam master by default (with 2.0 and 2.1 as an additional test).
+
+## 25-Jul-2022
+- Kate: mainly reviewing. Got maintainer rights to cudf, so made a Dune-compatible and 5.0-compatible release.
+- Raja: Looking at where compiler+base packages are used in opam. There's just one place in the switch state for the check where the invariant needs to be recorded. Proposing to remove the `compiler` field from the `switch-state` file. @dra27 vaguely remembers there being a problem with base packages beforehand (either in opam itself or in a plugin)
+
+## 19-Jul-2022
+- David: Fixed AppVeyor for 2.1 branch
+- Raja: looking at tests for the 2.1.3 backport PR. It's just waiting on [ocaml/opam#5176](https://github.com/ocaml/opam/pull/5176), which itself could just do with a test. Fixed the issue with switch import ([ocaml/opam#5181](https://github.com/ocaml/opam/pull/5181)). Updated and finalised software heritage PR ([ocaml/opam#4859](https://github.com/ocaml/opam/pull/4859))
+- Kate: Added a test for #4501 ([ocaml/opam#5183](https://github.com/ocaml/opam/pull/5183)). Reviewing and answering questions (which led to another test in [ocaml/opam#5179](https://github.com/ocaml/opam/pull/5179) showing that 2.2 fixes #5178)!
+
+## 8-Jul-2022
+
+### Agenda
+- [ocaml/opam#5002](https://github.com/ocaml/opam/pull/5002) - removing the "cute" logic in switch invariant resolution.
+  - One idea: remove it, but use the idea as a hint when `opam upgrade` fails
+  - Better idea: I think that the `n <= 1` case _exactly_ catches `opam-system` (and definitely won't catch `ocaml-base-compiler`). If that's the case, why don't we keep the `n <= 1` which fixes the actual issue (upgrading a system compiler) but remove the `>= version` step which is what's causing the problem? That seems viable for 2.1 - I think it's reasonable to see it as a bug... the invariant was supposed to fix ocaml-system upgrading
+  - **From meeting** The second proposal doesn't fix Kate's original issue - `ocaml-base-compiler` because of the pin. Further up the file in `compute_available_packages` the pinned packages are filtered - this can be flipped into two which should then solve the problem? This can also be tested against our Docker base images by loading in a new opam binary.
+- [ocaml/opam#5163](https://github.com/ocaml/opam/issues/5163) - an old warning to do with spaces in commands. Added a very long time ago. Definitely propose we suppress it on Windows, but this shouldn't be an issue on Linux either - I expect it's to do with the worry of passing it to `Sys.command` (or the higher-level `Unix` process functions which go via the shell), but opam doesn't do that anymore.
+- [ocaml/opam#5173](https://github.com/ocaml/opam/issues/5173) - repro in place, does this want fixing with 2.2?
+- Steps to 2.2
+  - Clear issues which don't have to be addressed right now (including some of mine)
+  - Is everything on the board - i.e. do we have tracking issues for everything which needs to be done
+
+### This Week
+- Raja: getting back into the swing of things, reviewing the `opam tree` PR ([ocaml/opam#5171](https://github.com/ocaml/opam/pull/5171)). Looking at switch import/export issues - Daniel's issue and also [ocaml/opam#5173](https://github.com/ocaml/opam/issues/5173).
+- David: re-checked the compiler-related patches in opam-repository-mingw (last done in April, I think)
+  - Default init repo to be git+https://github.com/ocaml/opam-repository.git
+    - Can't do this in a filtered way in `opamInitDefaults.ml` but we could do this "hackily" (so Windows just reports a different default)
+    - Can the redirect in a repository change the backend - so can we redirect to git+https://github.com/ocaml/opam-repository.git in the opam.ocaml.org tarball for Windows only? At present the redirection is for the URL only? What happens with a redirect which includes an opam git+ style URL? Actually, this should work.
 
 # 28-Apr-2022
 
