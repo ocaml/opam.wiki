@@ -1,3 +1,4 @@
+* [2022.09.26](#26-Sep-2022)
 * [2022.08.01](#1-Aug-2022)
 * [2022.07.25](#25-Jul-2022)
 * [2022.07.19](#19-Jul-2022)
@@ -13,6 +14,27 @@
 * [2022.01.21](#21-Jan-2022)
 * [2022.01.14](#14-Jan-2022)
 * [2022.01.07](#7-Jan-2022)
+
+## 26-Sep-2022
+
+### Agenda
+- Previous week
+- 2.1.4 backports issue
+  - Add [#5293](https://github.com/ocaml/opam/pull/5293) to the list?
+- 2.2 release plan
+  - Remove the warning in [#5163](https://github.com/ocaml/opam/issues/5163)?
+  - Remaining issues in "To do" are all tied in to the Windows depext support in some way or another!
+  - Status of `s/--with-tools/--for-dev/` ([#5214](https://github.com/ocaml/opam/pull/5214))
+  - Mergeability of Software Heritage PR ([#4859](https://github.com/ocaml/opam/pull/4859)) and status of documentation requests from @avsm
+  - [#5297](https://github.com/ocaml/opam/pull/5297) looks good to go?
+  - Not-yet-tracked issue list
+    - Windows depext support (@dra27)
+    - opam-repository packages for Windows (@dra27)
+- New issues
+  - [#5298](https://github.com/ocaml/opam/issues/5298) - JSON output for `opam tree`
+  - [#5294](https://github.com/ocaml/opam/issues/5294) - work needed?
+  - [#5288](https://github.com/ocaml/opam/issues/5288) - menus?
+  - [#5283](https://github.com/ocaml/opam/issues/5283) - more ways of ignoring constraints?
 
 ## 1-Aug-2022
 - Raja: compiler package changes almost there. Tried the idea from last week with having the `compiler` but ignoring it - however, this was too invasive. Returned to the original idea - the `compiler` was the dependency cone of the _compiler_ packages, but it's now - more correctly - the dependency cone of the _invariant_. That's used when we load the switch state and it's recomputed on each potential change of up-to-date (on install/remove, etc.). Internally, the base packages set is gone, as it's unused (and removing it gets rid of all temptation to use). `opam list` has a `--base` option - it now gives the full dependency cone of the invariant and has been renamed. The switch synopsis has been altered for when it's not set so that it's now the switch invariant formula. The changes are all interconnected, so the changes are sat in one PR (ocaml/opam#5208). There's then a small follow-up for opam switch to have the invariant column. For the system polling PR, the assert failure comes on Windows because the `os` has been manually overridden which means it ignores the bypass. Fix will be to use a non-overridden version of `os` when polling those variables. Software Heritage is ready to be reviewed (ocaml/opam#4859).
