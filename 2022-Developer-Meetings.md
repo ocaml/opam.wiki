@@ -36,6 +36,17 @@
   - [#5288](https://github.com/ocaml/opam/issues/5288) - menus?
   - [#5283](https://github.com/ocaml/opam/issues/5283) - more ways of ignoring constraints?
 
+## Notes
+
+- Empty issue for 2.1.4 and add #5293
+- [#5163](https://github.com/ocaml/opam/issues/5163) - remove the warning completely; it's only a warning so shouldn't be recognisable impact
+- [#5214](https://github.com/ocaml/opam/pull/5214) - comment in [#4659](https://github.com/ocaml/opam/issues/4959#issuecomment-1222296296) - rename to `--with-dev-setup`
+- [#4859](https://github.com/ocaml/opam/pull/4859) - add a small chunk of text to the manual with the technical background; `opam option` to control globally turning it off (this implies opam root fixes becoming more urgent; IPFS is about distribution SWH is about persistence; work forthcoming for the deployment through opam-publish/dune-release + opam-repository switch-over + CI for opam-repository checking that they're given.
+- Other items:
+  - Solution for opam-state not depending on opam-solver
+  - opam-root fixes
+- [#5283](https://github.com/ocaml/opam/issues/5283) - consider adding `--ignore-availability` and possibly `ignore-conflicts-with`
+
 ## 1-Aug-2022
 - Raja: compiler package changes almost there. Tried the idea from last week with having the `compiler` but ignoring it - however, this was too invasive. Returned to the original idea - the `compiler` was the dependency cone of the _compiler_ packages, but it's now - more correctly - the dependency cone of the _invariant_. That's used when we load the switch state and it's recomputed on each potential change of up-to-date (on install/remove, etc.). Internally, the base packages set is gone, as it's unused (and removing it gets rid of all temptation to use). `opam list` has a `--base` option - it now gives the full dependency cone of the invariant and has been renamed. The switch synopsis has been altered for when it's not set so that it's now the switch invariant formula. The changes are all interconnected, so the changes are sat in one PR (ocaml/opam#5208). There's then a small follow-up for opam switch to have the invariant column. For the system polling PR, the assert failure comes on Windows because the `os` has been manually overridden which means it ignores the bypass. Fix will be to use a non-overridden version of `os` when polling those variables. Software Heritage is ready to be reviewed (ocaml/opam#4859).
 - Kate: merge fest! `opam-repo-ci` is now testing opam master by default (with 2.0 and 2.1 as an additional test).
