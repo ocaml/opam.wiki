@@ -1,3 +1,39 @@
+## 2023-01-23
+Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+### General triage of issues for clearing the 2.2.0 project
+- Issue [#4989](https://github.com/ocaml/opam/issues/4989) and PR [#5069](https://github.com/ocaml/opam/pull/5069) - ready to merge, but needs an issue to add a warning for when synopsis is empty.
+- PR [#5039](https://github.com/ocaml/opam/pull/5039) - bump to 2.3 as an improvement to `OPAM_LAST_ENV`.
+- Issue [#5421](https://github.com/ocaml/opam/issues/5421) - not sure this needs to be addressed for 2.2, given that upstream OCaml doesn't officially support MSYS2. Bumped to 2.3.
+- PR [#5381](https://github.com/ocaml/opam/pull/5381) - resolution for next steps on 14 Dec. Bumped to 2.3.
+- Issue [#5339](https://github.com/ocaml/opam/issues/5339) - worth pushing [djs55/ocaml-sha#58](https://github.com/djs55/ocaml-sha/pull/58) along; possibly also worth putting in a src_ext patch so that `make cold` works for OpenBSD. Yes - this should be patched. Upstream PR merged during the meeting! So just a `src_ext` version bump needed.
+- PR [#5260](https://github.com/ocaml/opam/pull/5260) - silencing errors on env_hooks
+  - @kit-ty-kate: not at all sure that this is a good idea
+  - @rjbou: there could be reasonable use-cases for suppressing errors, but in the absence of one, not objecting to leaving the PR unmerged.
+  - @dra27: uneasy that hiding errors here would result in a more cross user at not receiving error messages, than a cross user at receiving too many!
+  - **Action**: @dra27 to close PR
+- Issue [#5163](https://github.com/ocaml/opam/issues/5163)
+  - @dra27: easy to implement (certainly for Windows). I (still) think we should do this for 2.2.0
+  - Agreed!
+- Issue [#4891](https://github.com/ocaml/opam/issues/4891) - have we done everything we intend for 2.2?
+  - Indeed - looking at adding `--force` (or changing the default and adding `--keep` or some such) to fix this properly in 2.3
+- Issue [#4361](https://github.com/ocaml/opam/issues/4361), Issue [#4406](https://github.com/ocaml/opam/issues/4406) and PR [#4414](https://github.com/ocaml/opam/pull/4414) - bump to 2.3.
+- Issue [#4608](https://github.com/ocaml/opam/issues/4608) and PR [#4931](https://github.com/ocaml/opam/pull/4931) - bump to 2.3
+- Issue [#4373](https://github.com/ocaml/opam/issues/4373) - have we done everything we intend for 2.2?
+  - Indeed
+- Issue [#4272](https://github.com/ocaml/opam/issues/4272) and PR [#4996](https://github.com/ocaml/opam/pull/4996) - bump to 2.3.
+  - @kit-ty-kate - we should sort out the internal representation of versions as part of this as well (they're stored as strings and then converted _every_ time they're compared)
+- Issue [#5012](https://github.com/ocaml/opam/issues/5012) and PR [#5014](https://github.com/ocaml/opam/pull/5014) - bump to 2.3.
+
+### General discussion
+- @dra27: will try to convert TODO items (especially for Windows) which don't yet have issues into notes on the project board
+- @kit-ty-kate: would like to ensure that opam 2.2.0 has the ability to warn the user of the need to run `opam init --reinit` (because users don't)
+  - Suggestion here would be to write the _precise_ (i.e. `2.2.0~alpha`) version as a new field in the root config as part of the root upgrade
+  - Future point releases inspect this and warn that `opam init --reinit` is required
+- @rjbou: will need to check the workflows involving multiple root versions, etc.
+- @dra27: should be just the client doing this; so sounds like it should be fine, and a good stop-gap until something like [#4414](https://github.com/ocaml/opam/pull/4414) reliably warns when scripts/hooks are out-of-date.
+
+Next meeting: 2023-01-30 19:00 UTC
+
 ## 2023-01-17
 Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
 - Issue [#5415](https://github.com/ocaml/opam/issues/5415) - `opam list --external` returning too many depexts
