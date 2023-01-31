@@ -1,3 +1,25 @@
+## 2023-01-30
+Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+- Issue [#5426](https://github.com/ocaml/opam/issues/5426) - producing a lockfile without installing the package
+  - @rjbou: definitely easy to have it that the package itself isn't installed, but the switch needs the dependencies installed
+  - @dra27: is this more that it's a outputting the solver results?
+  - @rjbou: this is possible, but the current lock implementation provides the assurance that the lockfile works (because it was installed in the switch)
+  - @kit-ty-kate: what if that assurance has come from, say, CI, i.e. is verified externally?
+  - @rjbou: this could be done, yes - it's a new locking mechanism, though
+  - @dra27: I think if we do this it would be an _alternate_ way of locking, rather than replacing the existing switch-based mechanism
+  - Conclusion: it's a good feature; but it's a different locking mechanism from the current one. No issue if the dependencies are already installed in the switch.
+  - **Action**: @dra27 write back on the issue
+- PR [#4859](https://github.com/ocaml/opam/pull/4859) - Software Heritage PR; in particular [the recent comment from @rdicosmo](https://github.com/ocaml/opam/pull/4859#issuecomment-1403300200)
+  - Standardisation effort for SWHID
+  - Something to be looking at post 2.2.0 when it's actually deployed
+  - At present, the packages are uploaded (as part of @zapaschcanon's work). They are *already* crawling opam-repository (this was the backdrop for the previous opam-repository PRs). The opam side is then what we're adding in 2.2.0.
+  - Key point (previously missed by @dra27) is that the archives are _already_ being constantly archived, the infrastructure to add SWHIDs to opam files will then allow opam users to retrieve them (i.e. we don't actually need to do anything at the moment to keep the archive alive)
+- `.ocamlinit` issue from OPAM 1.x (`Unbound module Topdirs` error from OPAM-generated `.ocamlinit`)
+  - While explaining that the issue should be affecting OCaml 5.0 as well, @dra27 realised the PR in trunk OCaml that's triggered this
+  - Suggest bouncing this back to ocaml/ocaml in order to allow possible changes before 5.1 is branched (@kit-ty-kate opened [ocaml/ocaml#11979](https://github.com/ocaml/ocaml/issues/11979)).
+
+Next meeting: 2023-02-06 13:00 UTC
+
 ## 2023-01-23
 Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
 ### General triage of issues for clearing the 2.2.0 project
