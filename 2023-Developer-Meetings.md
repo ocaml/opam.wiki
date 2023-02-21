@@ -1,3 +1,32 @@
+## 2023-02-21
+Present: 
+- Issue [#5439](https://github.com/ocaml/opam/issues/5439) - `configure` issue spotted dealing with PR [#5437](https://github.com/ocaml/opam/pull/5437)
+- Issue [#5440](https://github.com/ocaml/opam/issues/5440) - corrupt root following out-of-disk condition
+  - Can be mitigated as part of PR [#5417](https://github.com/ocaml/opam/pull/5417) adding atomic updates to files?
+- Issue [#5443](https://github.com/ocaml/opam/issues/5443) - possible issue with parallel download code on Windows?
+- Issue [#5445](https://github.com/ocaml/opam/issues/5445) - no-op when local vcs directory doesn't have an opam file
+- Issue [#5446](https://github.com/ocaml/opam/issues/5446) - change default behaviour for `opam` command
+- @dra27: wind minimum version of OCaml forward to 4.08?
+  - Previously looked at July 2021, with 4.08 for the state, repository and client libraries; 4.03 for core, format and installer
+  - Impact now looks near-zero, looking at revdeps in opam-repository
+Next meeting: 2023-02-27 13:00 UTC
+
+## 2023-02-06
+Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
+- Issue [#5432](https://github.com/ocaml/opam/issues/5432) `opam pin` failing in snapcraft
+  - Quick comment back to make progress - it really doesn't appear to be `opam` issuing the exit code
+- PR [#5436](https://github.com/ocaml/opam/pull/5436) - `sys-pkg-manager-cmd` field replacing global variable
+  - Discussion on implementation - referred back to notes from 6 Jan
+  - @dra27: that field then gives the place for Cygwin setup as well.
+- Active branches:
+  - @rjbou: `:installed` variable for depexts: implementation in progress
+  - @rjbou: redirection of opam roots when the default path has a space: implementation in progress
+  - @dra27: having a look at delaying the Cygwin installation to later in `opam init` (ultimate aim would be to install it just as the first switch is created).
+- PR [#5374](https://github.com/ocaml/opam/pull/5374) is blocking [#5356](https://github.com/ocaml/opam/pull/5356)
+  - The latter (fixing case-preserving environment updates for Windows) needs custom comparison functions for some of the `List` functions which is part of #5374.
+
+Next meeting: 2023-02-13 13:00 UTC
+
 ## 2023-01-30
 Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
 - Issue [#5426](https://github.com/ocaml/opam/issues/5426) - producing a lockfile without installing the package
