@@ -1,6 +1,6 @@
 ## 2023-02-27
 
-Present: David ([@dra27](https://github.com/dra27)), Hannes ([@hannesm](https://github.com/hannesm), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Reynir ([@reynir](https://github.com/reynir))
+Present: David ([@dra27](https://github.com/dra27)), Hannes ([@hannesm](https://github.com/hannesm)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Reynir ([@reynir](https://github.com/reynir))
 
 ### opam security review
 _This meeting was entirely focused on opam security, following a review of opam by [Robur](https://robur.io/) as part of ongoing work to deploy Conex repository signing_.
