@@ -48,7 +48,7 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
       - FreeBSD - 4.07
       - Debian old-stable - 4.05
       - Ubuntu 18.04 - 4.05
-## Backlog
+### Backlog
   - PR [#5305](https://github.com/ocaml/opam/pull/5305) - awaiting final review
   - @rjbou finishing off compiler package invariants (PR [#5308](https://github.com/ocaml/opam/pull/5308)
   - @rjbou - added issue for `opam admin add-constraint` for specific packages (Issue [#5386](https://github.com/ocaml/opam/issues/5386)) to 2.2 milestone. Queued on admin reftest (PR [#5285](https://github.com/ocaml/opam/pull/5285)) which is queued on the cygpath chain (PR [#5286](https://github.com/ocaml/opam/pull/5286)).
