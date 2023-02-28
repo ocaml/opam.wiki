@@ -1,15 +1,69 @@
+## 2023-02-27
+
+Present: David ([@dra27](https://github.com/dra27)), Hannes ([@hannesm](https://github.com/hannesm), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Reynir ([@reynir](https://github.com/reynir))
+
+### opam security review
+_This meeting was entirely focused on opam security, following a review of opam by [Robur](https://robur.io/) as part of ongoing work to deploy Conex repository signing_.
+- Security of CI systems w.r.t. to binaries being distributed. Major concern here as to whether any systems could be distributing binaries created on a system where opam's download cache should not be trusted
+  - ocaml-ci / opam-repo-ci both neither distribute binaries and are in fact using opam's sandbox, so the platform's systems aren't affected
+  - **Action**: publicise that the download cache is untrusted?
+- Checksums: linting check, and consistent handling of multiple checksum definitions for the algorithm to an issue
+- Requiring checksums: changing `--require-checksums` to be the default option for the default and 2.2 CLI
+- Could we have `opam lint` require a tarball - so a lint warning/error. Stick with a warning
+- @dra27: could suggest the conversion of a tarball with no checksum to a git branch as appropriate?
+- @rjbou: just need to be careful to differentiate release tarballs
+- **Action** Issue to track updating the linting rules for tarball sources with no checksums + repository update
+- Local caching: at the moment a weak hash algorithm can be used to perform a gradual denial of service on the download cache as the first hashing algorithm is used for the actual file, and the others symlink it. Open issue for storing files in the cache with the strongest checksum (or even computing it by default, e.g. for files which just specify md5, etc.)
+- Trusting the local cache: should measure the performance impact of verifying the files on each load, but should be OK (especially when considering future work integrating ocaml-tar, etc., where the checksum could be being trivially computed as the file is processed)
+- Add unified error messages for mis-matching checksums (and possibly doing the check only once - the fear is of code smell meaning that checksums aren't necessarily being recorded elsewhere). This likely won't be possible for 2.2, but the primary aim would be to restructure the code so that extraction from the download cache always goes through exactly the same code path.
+- extra-files checksums - switch the default to a hard-error with `--require-checksums`
+- Switch from warning to error for missing checksums on extra-files. Lint needs to have a hard error for this - then opam-repo-ci keeps the repository in that state. `opam lint` should have full checking the files directory and opam file are _completely_ in sync
+- opam lint should warn if either `extra-files`, `extra-source` or `url` conflict on basenames.
+- Further discussion on the `extra-files` section - final conclusion was that it could be completely removed from opam-repository with no impact to Conex.
+- Open an issue proposing the removing of `extra-files`
+- Add `--require-checksums` to `opam source` for consistency with `opam install`
+- `opam lint` step to warn on just md5, then sweep opam-repository to ensure it passes
+- Would also be good to have a feature that allows specifying which hash algorithms are ignored - disabled ones would act as if they're not there at all
+
+Most of these issues should be possible to add to the opam 2.2 slate. Suggest meeting on 27 March to review where things are with them.
+
+Next meeting: 2023-03-06 13:00 UTC
+
 ## 2023-02-21
-Present: 
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/rikusilvola))
 - Issue [#5439](https://github.com/ocaml/opam/issues/5439) - `configure` issue spotted dealing with PR [#5437](https://github.com/ocaml/opam/pull/5437)
+  - To be dealt with "at some point"!
 - Issue [#5440](https://github.com/ocaml/opam/issues/5440) - corrupt root following out-of-disk condition
   - Can be mitigated as part of PR [#5417](https://github.com/ocaml/opam/pull/5417) adding atomic updates to files?
+  - Also discussed last week: whichever PR is completed first can include the atomic updates part of `OpamFile`!
 - Issue [#5443](https://github.com/ocaml/opam/issues/5443) - possible issue with parallel download code on Windows?
 - Issue [#5445](https://github.com/ocaml/opam/issues/5445) - no-op when local vcs directory doesn't have an opam file
 - Issue [#5446](https://github.com/ocaml/opam/issues/5446) - change default behaviour for `opam` command
+  - @dra27 There are of plans to have a workflow like this, but there woll never be the `opam` command
 - @dra27: wind minimum version of OCaml forward to 4.08?
   - Previously looked at July 2021, with 4.08 for the state, repository and client libraries; 4.03 for core, format and installer
   - Impact now looks near-zero, looking at revdeps in opam-repository
-Next meeting: 2023-02-27 13:00 UTC
+  - Could possibly also be done in parallel with a PR to do it?
+  - @dra27: which distros are still on less than 4.08?
+      - FreeBSD - 4.07
+      - Debian old-stable - 4.05
+      - Ubuntu 18.04 - 4.05
+## Backlog
+  - PR [#5305](https://github.com/ocaml/opam/pull/5305) - awaiting final review
+  - @rjbou finishing off compiler package invariants (PR [#5308](https://github.com/ocaml/opam/pull/5308)
+  - @rjbou - added issue for `opam admin add-constraint` for specific packages (Issue [#5386](https://github.com/ocaml/opam/issues/5386)) to 2.2 milestone. Queued on admin reftest (PR [#5285](https://github.com/ocaml/opam/pull/5285)) which is queued on the cygpath chain (PR [#5286](https://github.com/ocaml/opam/pull/5286)).
+  - PR [#5380](https://github.com/ocaml/opam/pull/5380) - reducing the number of repository hashes in the testsuite
+    - @kit-ty-kate: why do we need this?
+    - @rjbou: ideally we'd have none, using simulated repositories for the reproduction cases
+    - @kit-ty-kate: but we'll always need these, won't we? reftests only take 2.5 mins from cold locally
+    - @rjbou: seeing 15 mins even initialised, surely? Concerned that this will only grow if we don't prune them back
+    - (@dra27: we should apparently get @rjbou a new laptop...)
+    - @rjbou: but what's the issue with changing the hash for a test when the output doesn't change?
+    - @kit-ty-kate: say with `opam list` where these things can change. So the absence of some lines can also be part of the test.
+    - @rjbou (and @dra27): 💡! This particular PR has now become obsolete (one of the commits is being used in another PR; the other is the kind of `list` commit @kit-ty-kate is concerned about)
+    - @rjbou: for the future, when we're particularly concerned about the output, let's add a comment with the repo commit
+
+Next meeting: 2023-02-27 12:00 UTC
 
 ## 2023-02-06
 Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
