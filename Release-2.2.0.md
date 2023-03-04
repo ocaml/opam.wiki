@@ -19,3 +19,7 @@
 - [ ] Conflict error messages improvements ([ocaml/opam#4373](https://github.com/ocaml/opam/issues/4373))
 
 _Remainder of the project board can be bumped to 2.3 if necessary_
+
+## Post-RC TODO
+
+- [ ] Ensure [ocaml/setup-ocaml#647](https://github.com/ocaml/setup-ocaml/pull/647) gets reverted once it's adopted opam 2.2
