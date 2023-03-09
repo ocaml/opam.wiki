@@ -1,3 +1,40 @@
+## 2023-03-06
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+- Issue [#5448](https://github.com/ocaml/opam/issues/5448) - space saving in opam switches
+  - Suggestions already in the issue for future work (2.3+)
+- Issue [#5450](https://github.com/ocaml/opam/issues/5450) - macOS sandboxing issue
+  - Already has a PR (which was merged!)
+- Issue [#5454](https://github.com/ocaml/opam/issues/5454) - shell scripting shims when installing on Windows
+  - @dra27 can't remember which bits of previous OPAM 1.3 Windows shims are merged and which aren't. The aim was to warn when shell scripts get installed (as they're not that usable). Will return to it.
+- Issue [#5460](https://github.com/ocaml/opam/issues/5460) - utop issue opened in the wrong repo
+  - Transfer manually over to ocaml-community/utop
+- Issue [#5461](https://github.com/ocaml/opam/issues/5461) - opam env output even with no switch selected
+  + Seems reasonable, and maybe even comes with the Windows changes (Cygwin bin directory needs to be added globally)
+- Issue [#5463](https://github.com/ocaml/opam/issues/5463) - fewer interactive prompts when installing
+  - `safe-yes` looks like a possibility (sitting between no and yes).
+  - Can simply check the solution on opam install to ensure no downgrades as suggested
+  - @rjbou: need to worry about falling back to `ask` for questions which haven't been upgraded.
+  - @dra27: that said, falling back to "ask" means that those would be OK
+- Issue [#5462](https://github.com/ocaml/opam/issues/5462)
+  - _Long discussion on options, some live-coding, but no notes - to be updated with summary_
+### Backlog
+- @rjbou: Test file completely up-to-date with test cases for all the security issues discussed last week
+- PR [#5452] - it's slightly strange to do, but a `private` variant type side-steps all the accessor questions
+- @dra27: Confused at the commits from PR [#4926](https://github.com/ocaml/opam/pull/4926) still present in PR [#5436](https://github.com/ocaml/opam/pull/5436), but with no conflict?
+- @rjbou: on this rare occasion, the commits are _identical_ to the original PR, so GitHub actually offers merge without conflict (including on master_changes). Will rebase to remove them.
+- @dra27: PR [#5286](https://github.com/ocaml/opam/pull/5286) - anything to discuss on the review of this?
+- @rjbou: It's _not_ on the critical path of other fixes anymore, so not as urgent to deal with.
+- @dra27 to review PR [#5457](https://github.com/ocaml/opam/pull/5457) urgently (progress blocking on decisions).
+- PR [#5453](https://github.com/ocaml/opam/pull/5453) (depext testing) needs reviewing to unblock PR [#5455](https://github.com/ocaml/opam/pull/5455)
+- @dra27: do the changes in PR [#5208](https://github.com/ocaml/opam/pull/5208) include outputting invariant packages in `opam config report`
+- @rjbou: not at the moment, no!
+- @dra27: especially with the Windows compiler on their way (both from opam-repository-mingw and upstream) and also with bytecode-only architectures now becoming more common, `opam config report` should include the list of compiler packages. The ideal would be to include the compiler packages selected by the invariant along with their dependencies, but not post dependencies (i.e. `ocaml`, `ocaml-base-compiler`, `ocaml-option-*`, etc. but _not_ `base-*`) but displaying all of the packages captured by the invariant would be fine too.
+- @kit-ty-kate: that should also be on the error screen when a package fails
+- @dra27: this can either be added to the PR, or we can track that as a request separately
+
+Next meeting: 2023-03-13 13:00 UTC
+
 ## 2023-02-27
 
 Present: David ([@dra27](https://github.com/dra27)), Hannes ([@hannesm](https://github.com/hannesm)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Reynir ([@reynir](https://github.com/reynir))
