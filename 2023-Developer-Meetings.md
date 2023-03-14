@@ -1,3 +1,62 @@
+## 2023-03-14
+Present: Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Riku ([@rikusilvola](https://github.com/rikusilvola))
+
+### Issues
+  - Issue [#5479](https://github.com/ocaml/opam/issues/5479) - opam is utterly slow on basic errors
+    - already fixed on master with [#5297](https://github.com/ocaml/opam/pull/5297), some discussions on what can be done more
+  - Issue [#5478](https://github.com/ocaml/opam/issues/5478) - Include invariant packages in opam config report and error messages
+    - Pr opened for config report [#5480](https://github.com/ocaml/opam/pull/5480), to open for error messages [@rjbou](https://github.com/rjbou)
+  - Issue [#5472](https://github.com/ocaml/opam/issues/5472) - opam pin foo ./vcs-local-path : rsync error on non versioned files
+    - We need optimise that copy, tokeep only opam files, postponed to after 2.2
+  - Issue [#5469](https://github.com/ocaml/opam/issues/5469) - Pinning local package warns of rsync permission error
+    - Check rsync option to minimise error output (and link it to opam verbosity ?)
+  - Issue [#5425](https://github.com/ocaml/opam/issues/5425) - opam lock . creates lock files for opam files that aren't in the current directory
+    - Change default to generate near opam file, add a `--lock-file-location` option, keep same behaviour for older cli by using that option internally
+
+### Backlog
+  - PR [#5036](https://github.com/ocaml/opam/pull/5036) - init scripts: revert environment before settings new one, on session loading
+    - bump to 2.3,
+  - PR [#5456](https://github.com/ocaml/opam/pull/5456) - init: change shell setup defaut to true
+    - keep in 2.2, to updated with notes, assigned to [@kit-ty-kate](https://github.com/kit-ty-kate)
+  - PR [#4933](https://github.com/ocaml/opam/pull/4933) - repo add/set-url: add --no-action
+    - bump to 2.3
+  - PR [#5468](https://github.com/ocaml/opam/pull/5468) - Lock: remove url section from generated lock file
+    - good to go
+  - PR [#5480](https://github.com/ocaml/opam/pull/5480) - config report: add invariant and compiler packages
+    - some typo, and good to go
+  - PR [#4903](https://github.com/ocaml/opam/pull/4903) - More accurate error message on not found (package) variable with opam var
+    - bump to 2.3, until review suggestions are applied
+  - PR [#4904](https://github.com/ocaml/opam/pull/4904) - On variables that shadow options
+    - bump to 2.3
+  - PR [#5377](https://github.com/ocaml/opam/pull/5377) & [#5286](https://github.com/ocaml/opam/pull/5286) - Reftests: handle cygwin paths & add test for `build-env` that overwrite opam vars
+    - bump to 2.3
+  - PR [#5385](https://github.com/ocaml/opam/pull/5385) & [#5386](https://github.com/ocaml/opam/pull/5386) - Add test for `opam admin` & add package selection for `opam admin add-constraint`
+    - Fix test output for [#5385](https://github.com/ocaml/opam/pull/5385)
+    - keep [#5386](https://github.com/ocaml/opam/pull/5386) on 2.2, and no more depends on [#5386](https://github.com/ocaml/opam/pull/5386)
+  - PR [#5476](https://github.com/ocaml/opam/pull/5476) - Support atomic environment updates in OpamFile
+    - PR ok, we are not sure about `--read-only` removal in hook scripts
+    - Proposal: add hook specific option to permit read-only except for environment file ; it resolves switch lock issue in the same time as there is no clash possible on environment files name (temporary files)
+    - warn users on release note for hook update (option not available on cli < 2.2)
+  - PR [#5417](https://github.com/ocaml/opam/pull/5417) - Fully revertible environment updates
+    - not blocking for 2.2~alpha, we need to have for final release
+  - PR [#5438](https://github.com/ocaml/opam/pull/5438) - Stop using `mv` and switch to `robocopy` on Windows
+    - assigned to [@rjbou](https://github.com/rjbou)
+  - PR [#5220](https://github.com/ocaml/opam/pull/5220) - `opam init` for Windows shells
+    - assigned to rjbou, once depending PRs merged ([#5438](https://github.com/ocaml/opam/pull/5438) & [#5476](https://github.com/ocaml/opam/pull/5476))
+  - PR [#5457](https://github.com/ocaml/opam/pull/5457) - windows: opam root redirection when path contains spaces
+    - very good to have for 2.2, but not blocking
+  - PR [#5453](https://github.com/ocaml/opam/pull/5453) - depexts: add more precise depext testing family
+    - to update with new syntax and good to go
+  - PR [#5455](https://github.com/ocaml/opam/pull/5455) - Depext filter enhancement: resolve package variables
+    - to review & test
+  - add `--avoid-checksum-algorithm` option
+    - have it at parsing level for all files
+    - add a warning on ignored checksum algorithm found
+  - extra-files & extra-sources: parsing error if `..` encountered in path
+  - make extra-files field mandatory: ftm opam get on its own when extra-files are found but not specified, or erroneously in opam file. 
+
+Next meeting: 2023-03-20 13:00 UTC
+
 ## 2023-03-06
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
@@ -33,7 +92,7 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 - @kit-ty-kate: that should also be on the error screen when a package fails
 - @dra27: this can either be added to the PR, or we can track that as a request separately
 
-Next meeting: 2023-03-13 13:00 UTC
+Next meeting: 2023-03-14 13:00 UTC
 
 ## 2023-02-27
 
