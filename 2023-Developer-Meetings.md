@@ -1,3 +1,33 @@
+## 2023-03-20
+
+Present: Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+
+### Backlog
+  - #[#5480](https://github.com/ocaml/opam/pull/5480) - config report: add invariant and compiler packages
+    - merged
+  - #[#5453](https://github.com/ocaml/opam/pull/5453) - depexts: add more precise depext testing family
+    - merged
+  - #[#5386](https://github.com/ocaml/opam/pull/5386) - Add package selection for opam admin add-constraint
+    - merged
+  - #[#5468](https://github.com/ocaml/opam/pull/5468) - Lock: remove url section from generated lock file
+    - merged
+  - #[#5476](https://github.com/ocaml/opam/pull/5476) - Support atomic environment updates in OpamFile
+    - all discussion are more about #[#5417](https://github.com/ocaml/opam/pull/5417) (witch lock, write, etc.)
+    - [@rjbou](https://github.com/rjbou) to check for change dir, rebase & good to go
+  - #[#5417](https://github.com/ocaml/opam/pull/5417) - Fully revertible environment updates
+    - [@rjbou](https://github.com/rjbou): writing last env files at each prompt is conceavable, it's not consuming, and they are reused
+  - #[#5486](https://github.com/ocaml/opam/pull/5486) - No opam init hook eval when .envrc from direnv
+    - Check if it is global or local config
+    - to be discussed with [jonahbeckford](https://github.com/jonahbeckford)
+  - #[#5456](https://github.com/ocaml/opam/pull/5456) - init: change shell setup defaut to true
+    - to updated with notes, assigned to [@kit-ty-kate](https://github.com/kit-ty-kate)
+  - #[#5455](https://github.com/ocaml/opam/pull/5455) - Depext filter enhancement: resolve package variables
+    - to review & test
+  - hash/extra-files : [@rjbou](https://github.com/rjbou)' todo
+  - [@kit-ty-kate](https://github.com/kit-ty-kate): want to add time test for solver timeouts
+    - proposal to use [timeout](https://github.com/kit-ty-kate/ocaml-timeout)) library
+    - addition of specific reftest that uses it, and a dedicated github action job
+
 ## 2023-03-14
 Present: Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Riku ([@rikusilvola](https://github.com/rikusilvola))
 
