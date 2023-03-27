@@ -35,3 +35,25 @@ This would be very useful for:
   * To test: Is `var` a shorthand for `_:var`?
 * `_:var` isn't `false` by default, it's undefined. Which means that in opam 2.0 and 2.1, `build: ["true"] {_:var}` and `build: ["true"] {!_:var}` will do the exact same thing (not do anything)
   * Solution: `?var & var` will give the right result
+
+## WIP design whiteboard
+
+Statically known variables:
+* Defined in advance (it's better if there are listed in a new "vars" field for example but not mendatory)
+* Can be used to mess with dependencies safely (known before solver call)
+* `<pkg>:name`
+* `<pkg>:pinned`
+* `<pkg>:bin` & `<pkg>:sbin` & `<pkg>:lib` & `<pkg>:man` & `<pkg>:doc` & `<pkg>:share` & `<pkg>:etc`
+
+Dynamically known variables:
+* Unsafe to use in `depends`, `depexts`, `depopts` and `conflicts` (requires multi solver calls)
+* e.g. everything set on the fly in `<pkg>.config` files
+* `<pkg>:version`
+* `<pkg>:depends`
+* `<pkg>:installed`
+* `<pkg>:enabled`
+* `<pkg>:build`
+* `<pkg>:hash`
+* `<pkg>:dev`
+* `<pkg>:build-id`
+* `<pkg>:opamfile`
