@@ -1,27 +1,82 @@
+## 2023-04-03
+
+Present: Kate ([@kit-ty-kate](https://github:.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Issues:
+  - [#5495](https://github.com/ocaml/opam/issues/5495) - vendoring: Inaccurate error message when an archive fails to download
+    - cf. [#4260](https://github.com/ocaml/opam/pull/4260) ? to check
+
+### Backlog:
+  - [#5455](https://github.com/ocaml/opam/pull/5455) - Depext filter enhancement: resolve package variables
+    - [@rjbou](https://github.com/rjbou) can we have those information (depext filter that depends on installed opam package) as a solver entry
+    - [@kit-ty-kate](https://github.com/kit-ty-kate) to check
+  - [#5496](https://github.com/ocaml/opam/pull/5496) - Add package stanza on all rules that depend on `opamMain.exe.exe`
+    - good to go
+  - [#5497](https://github.com/ocaml/opam/pull/5497) -  Check for the presence of `swhid_core` in the configure script
+    - good to go
+  - [#5499](https://github.com/ocaml/opam/pull/5499) : depexts: reword message
+    - good to go
+  - [#5498](https://github.com/ocaml/opam/pull/5498) - Replace usage of CPPO by dune features and small helper
+    - it won't complexify
+    - good to go once opam file changed
+  - [#5494](https://github.com/ocaml/opam/pull/5494) - `src_ext`: Remove unused/untested Makefile targets
+    - postpone to 2.3
+  - opam lib & printing
+    - when using opam lib, it can be needed to pass the printer to opam lib, for specific display handling
+    - functorise all opam lib -> not really wanted
+    - functorise only `OpamConsole`, and permit to instantiate it with specific printer: how to handle that ?
+
+## 2023-03-27
+
+Present: Hannes ([@hannesm](https://github.com/hannesm)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Reynir ([@reynir](https://github.com/reynir)), Riku ([@rikusilvola](https://github.com/rikusilvola))
+
+### Security review
+We reviewed what have been done from security review: a reftest added addressing for all points, some of them already addressed.
+  - On tests, we need to add extra-sources check
+  - We need to look at some tests on 2.1 branch
+  - Some of PRs will be backported into 2.1
+
+### Issues
+  - [#5493](https://github.com/ocaml/opam/issues/5493) - opam tree <pkgname>.<version> isn't supported
+    - in 2.2, post alpha
+  - [#5491](https://github.com/ocaml/opam/issues/5491) - Invariant syntax in opam config report doesn't match the expected syntax by --invariant
+    - in 2.2, post alpha
+
+## Backlog
+  - [#5492](https://github.com/ocaml/opam/pull/5492) - Fix parsing of OPAMFETCH (support quotes / proper POSIX shell syntax)
+    - [@rjbou](https://github.com/rjbou): can we not use `astring`?
+    - [@kit-ty-kate](https://github.com/kit-ty-kate): proposal to replace `OpamStd.String` by `astring`
+    - we need to check performance before that
+  - [#5487](https://github.com/ocaml/opam/pull/5487) - No documentation on loading state & their lock leads to read-only access to the opam 2.2 state fails when opam-state 2.1.* is used
+    - [@rjbou](https://github.com/rjbou) to look at lock kind for `is_newer_than_self`
+  - [#5455](https://github.com/ocaml/opam/pull/5455): Depext filter enhancement: resolve package variables
+    - [@kit-ty-kate](https://github.com/kit-ty-kate) why not use package variables, or global variables, in order to not have resolving variables after solver outputted a solution
+
+
 ## 2023-03-20
 
-Present: Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 ### Backlog
-  - #[#5480](https://github.com/ocaml/opam/pull/5480) - config report: add invariant and compiler packages
+  - [#5480](https://github.com/ocaml/opam/pull/5480) - config report: add invariant and compiler packages
     - merged
-  - #[#5453](https://github.com/ocaml/opam/pull/5453) - depexts: add more precise depext testing family
+  - [#5453](https://github.com/ocaml/opam/pull/5453) - depexts: add more precise depext testing family
     - merged
-  - #[#5386](https://github.com/ocaml/opam/pull/5386) - Add package selection for opam admin add-constraint
+  - [#5386](https://github.com/ocaml/opam/pull/5386) - Add package selection for opam admin add-constraint
     - merged
-  - #[#5468](https://github.com/ocaml/opam/pull/5468) - Lock: remove url section from generated lock file
+  - [#5468](https://github.com/ocaml/opam/pull/5468) - Lock: remove url section from generated lock file
     - merged
-  - #[#5476](https://github.com/ocaml/opam/pull/5476) - Support atomic environment updates in OpamFile
+  - [#5476](https://github.com/ocaml/opam/pull/5476) - Support atomic environment updates in OpamFile
     - all discussion are more about #[#5417](https://github.com/ocaml/opam/pull/5417) (witch lock, write, etc.)
     - [@rjbou](https://github.com/rjbou) to check for change dir, rebase & good to go
-  - #[#5417](https://github.com/ocaml/opam/pull/5417) - Fully revertible environment updates
+  - [#5417](https://github.com/ocaml/opam/pull/5417) - Fully revertible environment updates
     - [@rjbou](https://github.com/rjbou): writing last env files at each prompt is conceavable, it's not consuming, and they are reused
-  - #[#5486](https://github.com/ocaml/opam/pull/5486) - No opam init hook eval when .envrc from direnv
+  - [#5486](https://github.com/ocaml/opam/pull/5486) - No opam init hook eval when .envrc from direnv
     - Check if it is global or local config
     - to be discussed with [jonahbeckford](https://github.com/jonahbeckford)
-  - #[#5456](https://github.com/ocaml/opam/pull/5456) - init: change shell setup defaut to true
+  - [#5456](https://github.com/ocaml/opam/pull/5456) - init: change shell setup defaut to true
     - to updated with notes, assigned to [@kit-ty-kate](https://github.com/kit-ty-kate)
-  - #[#5455](https://github.com/ocaml/opam/pull/5455) - Depext filter enhancement: resolve package variables
+  - [#5455](https://github.com/ocaml/opam/pull/5455) - Depext filter enhancement: resolve package variables
     - to review & test
   - hash/extra-files : [@rjbou](https://github.com/rjbou)' todo
   - [@kit-ty-kate](https://github.com/kit-ty-kate): want to add time test for solver timeouts
@@ -29,7 +84,7 @@ Present: Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https:/
     - addition of specific reftest that uses it, and a dedicated github action job
 
 ## 2023-03-14
-Present: Raja ([@rjbou](https://github.com/rjbou)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Riku ([@rikusilvola](https://github.com/rikusilvola))
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/rikusilvola))
 
 ### Issues
   - Issue [#5479](https://github.com/ocaml/opam/issues/5479) - opam is utterly slow on basic errors
