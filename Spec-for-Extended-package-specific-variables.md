@@ -57,3 +57,12 @@ Dynamically known variables:
 * `<pkg>:dev`
 * `<pkg>:build-id`
 * `<pkg>:opamfile`
+
+Could default values for dynamically set variables help? Something like:
+```
+variables: [
+  [bytecode-only = false]
+  32bit
+  ...
+]
+```
