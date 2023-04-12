@@ -1,3 +1,29 @@
+## 2023-04-11
+Present: Kate ([@kit-ty-kate](https://github:.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Issues
+  - [#5506](https://github.com/ocaml/opam/issues/5506) - opam 2.1.3 wants to recompile a lot of packages upon removal of an unused package
+    - fixed by [#5118](https://github.com/ocaml/opam/pull/5118)
+  - [#5505](https://github.com/ocaml/opam/issues/5505) - opam install should ignore certain environment variables
+    - add sandboxed environment, whitelisted env variables, with a command to add whitelisted ones
+    - `wrap-*-commands` until implemented
+  - [#5504](https://github.com/ocaml/opam/issues/5504) - resolution of the request timed out" even with OPAMSOLVERTIMEOUT=1200
+    - known issue, cf [#5353](https://github.com/ocaml/opam/issues/5353)
+    - proposal to have a z3 binary to download, need to adapt release scripts
+
+### Backlog
+  - [#5503](https://github.com/ocaml/opam/pull/5503) - Fix performance regression in opam install/remove/upgrade/reinstall
+    - [@rjbou](https://github.com/rjbou) to review
+    - look at variable resolution removal, its origin
+    - note for future: look at `universe` computation for `Query`, and split them into several functions if needed
+  - [#5501](https://github.com/ocaml/opam/pull/5501) - Run opam init for a fresh install
+    - ok for opam init, but ask carefully
+  - [#5500](https://github.com/ocaml/opam/pull/5500) - explicitly connect /dev/tty. Allows running via sh
+    - good for [@kit-ty-kate](https://github.com/kit-ty-kate), to review for [@rjbou](https://github.com/rjbou)
+  - cygwin
+    - split branch into several PRs : one for cygwin only, one for update, one for opam-cygwin
+    - discussions about the need to have opam managing a cygwin install
+
 ## 2023-04-03
 
 Present: Kate ([@kit-ty-kate](https://github:.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
