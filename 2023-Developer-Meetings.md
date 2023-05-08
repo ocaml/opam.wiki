@@ -38,7 +38,7 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
   - [#5526](https://github.com/ocaml/opam/pull/5526) - Move the .ocamlinit script out of the root directory
     - [x] good to merge
   - [#5512](https://github.com/ocaml/opam/pull/5512) - doc: ? evaluates to true if defined 
-    - [ ] good to merge, [@kate](https://github.com/kit-ty-kate) to rebase
+    - [x] good to merge, [@kate](https://github.com/kit-ty-kate) to rebase
   - [#5510](https://github.com/ocaml/opam/pull/5510) - Add the OPAMSOLVERTOLERANCE environment variable to allow users to fix solver timeouts for good
     - mccs PRs merged
     - [ ] needs an mccs release
