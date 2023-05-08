@@ -1,5 +1,106 @@
+## 2023-05-08
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+  - [#5538](https://github.com/ocaml/opam/pull/5538) - Fix opam installing packages without checking their checksum when the local cache is corrupted in some cases
+    - Main critical security issue
+    - [ ] [@kate](https://github.com/kit-ty-kate) to debug output (ci failing) and good to merge
+  - [#4823](https://github.com/ocaml/opam/pull/4823) - Use OCaml code to copy/move/remove directories instead of unix commands
+    - [x] good to go, to test in real condition this week
+  - [#5417](https://github.com/ocaml/opam/pull/5417) - Fully revertible environment updates
+    - [x] good to merge
+  - [#5220](https://github.com/ocaml/opam/pull/5220) - opam init for Windows shells
+    - some item still to be done in this PR
+    - [ ] [@rjbou](https://github.com/rjbou) to open a new PR with a subset of this PR
+  - Windows support - cygwin
+    - queued on [#4823](https://github.com/ocaml/opam/pull/4823) & [#5417](https://github.com/ocaml/opam/pull/5417) & [#5520](https://github.com/ocaml/opam/pull/5520) (new)
+    - [ ] [@rjbou](https://github.com/rjbou) to split the branch into several commits/PR
+  - Variable resolution with backslashes into slashes, for windows
+    - to look at, confirm
+  - [#5456](https://github.com/ocaml/opam/pull/5456) - init: change shell setup defaut to true
+    - [x] to test & good to merge
+  - [#5522](https://github.com/ocaml/opam/pull/5522) - configure: Ensure a complementary (32bit on 64bit platforms and 64bit on 32bit platforms) C compiler is installed on Windows
+    - to review after alpha
+  - [#5534](https://github.com/ocaml/opam/pull/5534) - Unset OPAM_SWITCH_PREFIX when using make cold
+    - [ ] good to go, [@kate](https://github.com/kit-ty-kate) to update message (not touching just make cold)
+  - [#5455](https://github.com/ocaml/opam/pull/5455) -  Depext filter enhancement: resolve package variables
+    - after alhpa, to look to another solution maybe
+  - [#5438](https://github.com/ocaml/opam/pull/5438) - Stop using mv and switch to robocopy on Windows
+    - [x] superseed by [#4823](https://github.com/ocaml/opam/pull/4823)
+  - [#5535](https://github.com/ocaml/opam/pull/5535) - The conflicts field's filter does not support package variables
+     - [@rjbou](https://github.com/rjbou) to look at if there is time before release
+  - [#5532](https://github.com/ocaml/opam/pull/5532) - Ensure all make targets are run serially
+    - [x] good to go, [@kate](https://github.com/kit-ty-kate) to update
+  - CI: cache generation broken with [#5511](https://github.com/ocaml/opam/pull/5511) (`configure --with-vendored-deps`)
+    - [x] [@rjbou](https://github.com/rjbou) to open PR with a fix ([#5539](https://github.com/ocaml/opam/pull/5539))
+  - [#5527](https://github.com/ocaml/opam/pull/5527) - Do not silently disable mccs if a C++ compiler is not present
+    - [x] good to have, [@kate](https://github.com/kit-ty-kate) to update
+  - [#5526](https://github.com/ocaml/opam/pull/5526) - Move the .ocamlinit script out of the root directory
+    - [x] good to merge
+  - [#5512](https://github.com/ocaml/opam/pull/5512) - doc: ? evaluates to true if defined 
+    - [ ] good to merge, [@kate](https://github.com/kit-ty-kate) to rebase
+  - [#5510](https://github.com/ocaml/opam/pull/5510) - Add the OPAMSOLVERTOLERANCE environment variable to allow users to fix solver timeouts for good
+    - mccs PRs merged
+    - [ ] needs an mccs release
+    - [ ] good to go
+  - [#5503](https://github.com/ocaml/opam/pull/5503) - Fix performance regression in opam install/remove/upgrade/reinstall
+    - [ ] god to have ; [@rjbou](https://github.com/rjbou) to review, if there is time
+
+## 2023-05-01
+No meeting
+
+## 2023-04-24
+
+Present: Kate ([@kit-ty-kate](https://github.com/kyyit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Issues
+  - [#5513](https://github.com/ocaml/opam/issues/5513) - Output of opam pin list should indicate whether a local pin is using the working state of the directory
+    - feature wish
+  - [#5517](https://github.com/ocaml/opam/issues/5517) - opam is not installing 'with-test' dependencies unless invoked with '--with-test' flag
+    - resolved with extended package variables, at install set on cli with-test to true
+    - Does it work on config ? no
+    - Anyway, possible to set `OPAMTEST`
+    - redirect to plugins opam-build & opam-test
+  - [#5519](https://github.com/ocaml/opam/issues/5519) - Feature request: add an option for opam lock to exclude packages from the locked file
+    - no objection
+  - [#5520](https://github.com/ocaml/opam/issues/5520) - opam lock does not exit with an error code after displaying an error
+    - bug
+  - [#5521](https://github.com/ocaml/opam/issues/5521) - opam install --locked behavior may not be the one expected by users
+    - no objection
+
+### Backlog
+  - Windows ocaml package compiling, not dune
+  - [#5438](https://github.com/ocaml/opam/pull/5438) - Stop using mv and switch to robocopy on Windows
+    - for move, check robocopy doc: `/mov /L /COPYALL /E` ; or `move` tool
+  - [#5514](https://github.com/ocaml/opam/pull/5514) - Update to latest msvs-detect
+    - good o go
+  - [#5518](https://github.com/ocaml/opam/pull/5518) - Speedup OpamVersionCompare by 15%
+    - on the idea, ok
+
+
+## 2023-04-17
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Issues
+  - [#5509](https://github.com/ocaml/opam/issues/5509) - Warn and document about url fields in source repositories
+    - Need to see where to add the lint, as it is only for pinned packages
+
+### Backlog
+  - [#5507](https://github.com/ocaml/opam/pull/5507) - Fix linting on opam-crowbar.opam
+    - Update message & good to go
+  - [#5510](https://github.com/ocaml/opam/pull/5510) - Add the OPAMSOLVERTOLERANCE environment variable to allow users to fix solver timeouts for good
+    - waiting [mccs PR](https://github.com/AltGr/ocaml-mccs/pull/40), and good to go
+  - [#5508](https://github.com/ocaml/opam/pull/5508) - Remove preprocessing of backwards-compatibility code
+    - good to go
+  - [#5511](https://github.com/ocaml/opam/pull/5511) - Stop the configure script from downloading and vendoring dependencies by default
+    - good to go
+  - [#5512](https://github.com/ocaml/opam/pull/5512) - doc: ? evaluates to true if defined
+    - tiny change, good on the idea
+  - packages & windows: wait & see
+    - 3 options: some packaging ingeneering
+
 ## 2023-04-11
-Present: Kate ([@kit-ty-kate](https://github:.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 ### Issues
   - [#5506](https://github.com/ocaml/opam/issues/5506) - opam 2.1.3 wants to recompile a lot of packages upon removal of an unused package
@@ -26,7 +127,7 @@ Present: Kate ([@kit-ty-kate](https://github:.com/kit-ty-kate)), Raja ([@rjbou](
 
 ## 2023-04-03
 
-Present: Kate ([@kit-ty-kate](https://github:.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 ### Issues:
   - [#5495](https://github.com/ocaml/opam/issues/5495) - vendoring: Inaccurate error message when an archive fails to download
