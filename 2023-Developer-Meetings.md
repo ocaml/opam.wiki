@@ -1,3 +1,30 @@
+**Next meeting: 12/06 14:00 CEST**
+
+## 2023-06-07
+
+Present: Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+### General
+
+- Weekly opam meetings
+  - These meetings are public but attended by few
+  - Schedule and meeting link to be shared on the wiki. 
+  - Any change to the meeting time will be announced on the wiki.
+
+### 2.2.0
+- [2.2.0~alpha milestone](https://github.com/ocaml/opam/milestone/34) cleaned up; now only containing relevant PRs: four pending review and one ready for merge.
+  - [#5543](https://github.com/ocaml/opam/pull/5543) - Better cygwin support in core
+    - WAITING FOR REVIEW
+  - [#5544](https://github.com/ocaml/opam/pull/5544) - init: detect local cygwin installation
+    - WAITING FOR REVIEW
+  - [#5545](https://github.com/ocaml/opam/pull/5545) - init: install cygwin internally
+    - WAITING FOR REVIEW
+  - [#5541](https://github.com/ocaml/opam/pull/5541) - Some windows shell updates
+    - WAITING FOR REVIEW
+  - [#5571](https://github.com/ocaml/opam/pull/5571) - Fix URL in warning 62
+    - READY TO MERGE
+- once alpha is out, the post alpha swimlane will be cleaned up as well. Some items will go in beta and others will be moved to 2.3.0
+
 ## 2023-05-08
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
