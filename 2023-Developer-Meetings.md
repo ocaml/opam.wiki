@@ -1,4 +1,35 @@
-**Next meeting: 12/06 14:00 CEST**
+**Next meeting: 26/06 14:00 CEST**
+
+## 2023-06-12
+
+Present: Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/)), Thibaut ([@tmattio](https://github.com/tmattio))
+
+### Notes
+
+#### 2.2.0 alpha
+Raja: Looking good for the release of opam 2.2 - Louis didn’t have time to review but once the PRs are reviewed we should be able to cut the alpha release
+Raja: need to start working on the announcement.
+Raja: There is some work to be done on performance, following on work that Kate had been doing.
+Raja: Will be joining the Tarides Build System retreat.
+Thibaut: what will be missing after the alpha to get the stable version?
+Riku: there’s a swimlane and we’ll need to sort the tasks to refine scope, [project](https://github.com/ocaml/opam/projects/2)
+Raja: no new features, only bug fixes and enhancements
+Thibaut: From David’s initial PR [#5220](https://github.com/ocaml/opam/pulls/5220), what did we extract and what did we leave outside of the scope? For instance the depext system?
+Raja: depext system was implemented and merged, see [#5542](https://github.com/ocaml/opam/pulls/5542)
+Riku: Kate has been working on improvements that won’t be part of the scope
+Raja: the PR is for the shell, this is part of [#5541](https://github.com/ocaml/opam/pull/5541).
+Raja: David also had a branch in addition to the PRs, i’ve extracted commits from these also, finish the work to have a complete working opam on windows.
+Thibaut: so we didn’t cut the scope?
+Raja: we did, we’ve only focused on opam the tool, but didn’t make changes to the opam-repository.
+BLOCKERS: internal handing of cygwin [#5543](https://github.com/ocaml/opam/pull/5543) and installation of cygwin [#5544](https://github.com/ocaml/opam/pull/5544)
+Thibaut: What’s needed to cut the release?
+Raja: Only Louis can review the PRs, waiting on reviews and not much else.
+
+#### Meeting platform
+
+Riku: Looking into the stack for the dev meetings. We’re considering Galène.
+Raja: OCamlPro already host a server
+Thibaut: we could run a pilot for Galène for the opam dev meetings and if it works well, propose that as the videoconferencing software for other Platform dev meetings.
 
 ## 2023-06-07
 
