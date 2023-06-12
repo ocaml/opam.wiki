@@ -62,17 +62,17 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 ### Backlog
   - [#5538](https://github.com/ocaml/opam/pull/5538) - Fix opam installing packages without checking their checksum when the local cache is corrupted in some cases
     - Main critical security issue
-    - [ ] [@kate](https://github.com/kit-ty-kate) to debug output (ci failing) and good to merge
+    - [x] [@kate](https://github.com/kit-ty-kate) to debug output (ci failing) and good to merge
   - [#4823](https://github.com/ocaml/opam/pull/4823) - Use OCaml code to copy/move/remove directories instead of unix commands
     - [x] good to go, to test in real condition this week
   - [#5417](https://github.com/ocaml/opam/pull/5417) - Fully revertible environment updates
     - [x] good to merge
   - [#5220](https://github.com/ocaml/opam/pull/5220) - opam init for Windows shells
     - some item still to be done in this PR
-    - [ ] [@rjbou](https://github.com/rjbou) to open a new PR with a subset of this PR
+    - [x] [@rjbou](https://github.com/rjbou) to open a new PR with a subset of this PR
   - Windows support - cygwin
     - queued on [#4823](https://github.com/ocaml/opam/pull/4823) & [#5417](https://github.com/ocaml/opam/pull/5417) & [#5520](https://github.com/ocaml/opam/pull/5520) (new)
-    - [ ] [@rjbou](https://github.com/rjbou) to split the branch into several commits/PR
+    - [x] [@rjbou](https://github.com/rjbou) to split the branch into several commits/PR
   - Variable resolution with backslashes into slashes, for windows
     - to look at, confirm
   - [#5456](https://github.com/ocaml/opam/pull/5456) - init: change shell setup defaut to true
