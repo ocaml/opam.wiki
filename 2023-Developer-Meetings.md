@@ -1,4 +1,67 @@
-**Next meeting: 26/06 14:00 CEST**
+**Next meeting: 03/07 14:00 CEST**
+
+## 2023-06-26
+
+Present: Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* 2.2 alpha status update
+  * Raja has finished finalizing the changelog
+  * Final PR merged [#5580](https://github.com/ocaml/opam/pull/5580)
+  * Release notes are ready
+  * Release post in preparation - requires reorganization of the changelog
+  * OCaml mingw64 compiles correctly, but ocamlbuild incompatible with Windows and needs an update: issues have been opened
+    * [#5406](https://github.com/ocaml/opam/issues/5406)
+    * [#5583](https://github.com/ocaml/opam/issues/5583)
+  * Next steps
+    1. Tag
+    2. GitHub release (draft)
+    3. Build & signing binaries, upload them and add release notes -> publish GitHub release
+    4. Opam-repository PR creation
+    5. Opam-repository PR merge + blog post
+  * Release process
+    * [readme](https://github.com/ocaml/opam/blob/master/release/readme.md)
+    * Announce! section to be updated to include ocaml.org changelog
+
+* Opam dev team public PGP key updated
+  * https://github.com/ocaml-opam/opam2web/pull/226
+
+## 2023-06-26
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Marek ([@Leonidas-from-XI](https://github.com/Leonidas-from-XIV)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/)), Steve ([@gridbugs](https://github.com/gridbugs)), Thibaut ([@tmattio](https://github.com/tmattio))
+
+* Status update. https://github.com/ocaml/opam/projects/2
+  * Raja: Louis reviewed the last PRs for opam 2.2. We clarified the release notes. Completed the last PRs. Antonin open a PR to fix a configure error causing build failures on Windows images. Cleaning master change log to populate CHANGES and release notes.
+  * Two PRs that are yet to be merged:
+    * [#5578](https://github.com/ocaml/opam/pull/5578).
+    * [#5543](https://github.com/ocaml/opam/pull/5543). Better cygwin support in core. Need to close it, it was split only for review
+  * Announcement on OCaml.org
+    * Let’s not include the changelog in the alpha announcement. To be included in the stable release.
+  * Release cycle. 3 alpha, 1 beta, 1 rc.
+    * Thibaut: why do we anticipate so many alpha?
+    * Raja: alpha2 is needed as it contains opam init without cygwin preinstalled
+    * Raja: Doesn’t have to be, if there’s no issue, we can do 2 alpha, 1 beta, 1 rc.
+  * Release cycle:
+    * alphaX is only compatible with opam-repository-mingw. Beta is compatible with upstream ocaml/opam-repository.
+    * Should be working with sunset repo (mingw), but we didn’t test it, should test before we announce. Raja can test, but need to have access to a VM. Kate has a VM, can give access to Raja.
+
+* What is opam 3?
+  * Kate: have a library that’s tailored to be used in Dune.
+  * Raja: we can have the library (as today) without having an opam 3 ; for me it's more about update on opam file format, upgrading opam repo, have breaking changes in format
+  * Steve: from what we’ve done, we have access to all the API we need already
+  * Thibaut: but do we have the API we need for all the features? E.g. depext?
+  * Steve: we’d need to integrate to know.
+  * Marek: also too many dependencies is a problem
+  * Thibaut: are we worried about using API that are too low-level and re-implementing things?
+  * Steve: we can try to implement things in dune, then see which parts we can upstream
+
+* Stepping back, what are projects for the upcoming versions of opam?
+  * More general version of depext system
+  * Revision system
+  * Missing filters
+  * Custom commands to retrieve packages (support third party dpkg repository)
+    * Why not just add a custom repository?
+
+* Next time, continue the conversation on the roadmap. In particular, let’s try to clarify what the interface between opam library and its clients should look like. Do we need more than a few new API here and there?
 
 ## 2023-06-12
 
