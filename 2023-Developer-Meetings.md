@@ -1,4 +1,34 @@
-**Next meeting: 03/07 14:00 CEST**
+**Next meeting: 10/07 14:00 CEST**
+
+## 2023-07-03
+
+Present: Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* 2.2 alpha announcement
+  * Platform-blog post is ready to be published
+  * Discuss post to be written this afternoon
+  * OCaml.org changelog to have the full platform-blog content (will be big)
+   * Feature request to ocaml.org team to partially hide overly long announcements?
+
+* Opam web page
+  * Opam2web should be “deprecated” but parts of the page will need to remain
+    * https://github.com/ocaml-opam/opam2web/issues/227 
+  * Package documentation should be only on ocaml.org
+  * Opam documentation needs to be reworked into a odoc generateble form
+    * How would we generate man pages? How does dune do it?
+
+* 2.2 alpha2
+  * Opam 2.2.0 Github [project](https://github.com/ocaml/opam/projects/2) updated to track alpha-2
+  * New 2.2.0~alpha2 [milestone](https://github.com/ocaml/opam/milestone/51)  to track progress
+  * Single mandatory PR for alpha 2 : [#5545](https://github.com/ocaml/opam/issues/5545)
+  * Raja in touch with Hannes and Reynir regarding security improvements PR which could be included
+  * w.r.t release procedure, when we’ll be on RC we can accept only bugfixes and security fixes to master
+
+* Opam roadmap
+  * Ongoing maintenance
+  * Opam library interface requires a better understanding of the needs (later in the year) - convergence!
+  * Many user requests to choose from, but nothing major
+  * Introducing swhid for all packages (at least the latest version?) would improve robustness, not a huge amount of work
 
 ## 2023-06-26
 
