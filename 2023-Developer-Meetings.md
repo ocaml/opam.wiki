@@ -1,4 +1,14 @@
-**Next meeting: 10/07 14:00 CEST**
+**Next meeting: 17/07 14:00 CEST**
+
+## 2023-07-10
+
+Present: Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* Raja and Sabine are continuing work on opam package and opam tool documentation on [ocaml.org](http://ocaml.org/)
+* Opam 2.2 alpha announcement made on blog, changelog, discuss
+  * A single issue with building opam on Windows: to be investigated
+* Raja is picking up work again on Cygwin installation PR
+  * Needs some UX improvements, an option to provide the path from CLI, etc
 
 ## 2023-07-03
 
