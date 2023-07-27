@@ -52,7 +52,7 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 
 # Feature requests
 
-* [[Features requests]] from bugtracker
+* [[Feature requests]] from bugtracker
 
 # Release Management
 
