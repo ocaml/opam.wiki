@@ -50,6 +50,10 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 
 * [[Spec for opam file generation]]
 
+# Feature requests
+
+* [[Features requests]] from bugtracker
+
 # Release Management
 
 * [General Release Process](https://github.com/ocaml/opam/wiki/Release-process)
