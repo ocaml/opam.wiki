@@ -1,14 +1,65 @@
-**Next meeting: 31/07 14:00 CEST**
+**Next meeting: 14/08 14:00 CEST**
 
 ## 2023-07-24
 
-Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate), )Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+Present: Ben ([@benmandrew](https://github.com/benmandrew)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-  * Final PR for alpha 2 has been reviewed by Kate and Louis. Raja has tested it and it is merged. Release process will begin this afternoon.
-  * Discussions ongoing with Jonah of Diskuv to potentially integrate some of their changes into opam directly for alpha 3. Further details are on OCamlLabs (#opam-dev). The teams will have a video call on Tuesday 25/07 at 5pm (CEST).
-  * New channel on OCamlLabs slack created for coordinating the efforts between the compiler team, the opam team and the OCaml CI team (#opam-windows).
-  * Work on upstreaming David’s compiler patches from his fork of the opam-repository is planned for next week, which would streamline use of opam 2.2 on Windows.
-  * Following the discussions on OCamlLabs Slack (#windows) the plan is now to deliver Windows binaries only for MSVC (32/64bit). Before release these need to be thoroughly tested, and as long as we get them for the RC these could be stress tested also on CI.
+* Last week, alpha2 all out
+* Next one, alpha3/beta:
+  * estimated at the end of august
+  * blocking:
+    * git on windows
+    * opam tree: [#5613](https://github.com/ocaml/opam/pull/5613) to review, check recurse & subpath
+* rjbou added a page on wiki [[Feature requests]] to have a view on all feature requests issues
+* Ben Andrew works on ci & docker images for opam-repo & ocaml & healthcheck
+  * have a proper ci to test for windows for opam-repo
+  * ftm working just on base images, after that the full ci
+  * goal for windows opam repo: ocaml package + dune working, the rest is on the community
+
+### Backlog
+* [#5616](https://github.com/ocaml/opam/pull/5616) - release script update
+  * try to have it only on mac
+    * rjbou will try to launch on mac only
+    * try to have non graphic qemu launch
+* [#5620](https://github.com/ocaml/opam/issues/5620): move to opam publish
+* [#5605](https://github.com/ocaml/opam/issues/5605): good to integrate, propose to make a PR
+* [#5606](https://github.com/ocaml/opam/pull/5606): ++ good to have for the final
+* url check PRs: tbd
+* [#5534](https://github.com/ocaml/opam/pull/5534): to check
+* [#5185](https://github.com/ocaml/opam/issues/5185): good to have, if we have time
+* [#5619](https://github.com/ocaml/opam/pull/5619): to discuss further later
+* [#4777](https://github.com/ocaml/opam/pull/4777): see with david
+* TODO: add a warning if installation cygwin interne & espace
+* Cleaning 2.2.0 project
+
+## 2023-07-24
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* Final PR for alpha 2 has been reviewed by Kate and Louis. Raja has tested it and it is merged. Release process will begin this afternoon.
+* Discussions ongoing with Jonah of Diskuv to potentially integrate some of their changes into opam directly for alpha 3. Further details are on OCamlLabs (#opam-dev). The teams will have a video call on Tuesday 25/07 at 5pm (CEST).
+* New channel on OCamlLabs slack created for coordinating the efforts between the compiler team, the opam team and the OCaml CI team (#opam-windows).
+* Work on upstreaming David’s compiler patches from his fork of the opam-repository is planned for next week, which would streamline use of opam 2.2 on Windows.
+* Following the discussions on OCamlLabs Slack (#windows) the plan is now to deliver Windows binaries only for MSVC (32/64bit). Before release these need to be thoroughly tested, and as long as we get them for the RC these could be stress tested also on CI.
+
+## 2023-07-17
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* Cygwin PR still pending review (expected this wednesday) - sole expected PR for alpha 2.2
+* Issues identified with alpha
+  * [#5601](https://github.com/ocaml/opam/issues/5601)
+  * [#5600](https://github.com/ocaml/opam/issues/5600)
+  * Need more time to understand the issue - need more Windows expertise
+    * Potentially due to backslash on paths
+    * To be raised on OCamlLabs Slack #windows channel
+* Windows binaries
+  * Need to deliver `opam` and `opam-putenv` binaries
+  * 64 bit only ?
+  * Raise the question on OCamlLabs Slack #windows channel
+* Opam Future
+  * Raja working on categorizing feature requests
+  * To be picked up next week
 
 ## 2023-07-10
 
