@@ -1,5 +1,14 @@
 **Next meeting: 14/08 14:00 CEST**
 
+## 2023-08-07
+
+Present: [@kit-ty-kate](https://github.com/kit-ty-kate), [@AltGr](https://github.com/AltGr)
+
+* Looked through the [opam 2.2.0 project](https://github.com/ocaml/opam/projects/2)
+  * Reviewed https://github.com/ocaml/opam/pull/5510 (still needs some tests before we can merge it)
+  * Looked at https://github.com/ocaml/opam/pull/5607 and https://github.com/ocaml/opam/pull/5613
+  * Discussed at length how to fix https://github.com/ocaml/opam/issues/5602 properly, but we couldn’t find a satisfying answer that doesn’t involve changing the opam syntax.
+
 ## 2023-07-24
 
 Present: Ben ([@benmandrew](https://github.com/benmandrew)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
