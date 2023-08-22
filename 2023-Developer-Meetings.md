@@ -1,4 +1,20 @@
-**Next meeting: 22/08 14:00 CEST**
+**Next meeting: 29/08 14:00 CEST**
+
+## 2023-08-22
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+* [#5560](https://github.com/ocaml/opam/pull/5560) - Reftests: add tests to check url handling behaviours
+  * split on several PRs
+  * logging one: format %a
+  * then good to review
+* [#5628](https://github.com/ocaml/opam/issues/5628) - `make cold` on Windows: inconsistent assumptions over implementation `Stdlib__Sys`
+  * hint fixes it, move it as part of install
+  * [#5635](https://github.com/ocaml/opam/pull/5635) - Fix "make cold" on Windows when gcc is available: merged
+  * [#5600](https://github.com/ocaml/opam/issues/5600) - make cold on Windows: flexlink error: closed
+* [#5636](https://github.com/ocaml/opam/pull/5636) - Path rewriting for `setenv:` and `build-env:`
+  * to update for parse/print
+
 
 ## 2023-08-14
 
