@@ -1,4 +1,13 @@
-**Next meeting: 14/08 14:00 CEST**
+**Next meeting: 22/08 14:00 CEST**
+
+## 2023-08-14
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+* Discussion about [#5602](https://github.com/ocaml/opam/issues/5602), best way to do it in a non invasive way is `x-` field proposal, with a lint to be sure it is not forgotten
+* [#5630](https://github.com/ocaml/opam/issues/5630) left for after 2.2 release, we need to see how opam depext can link these packages
+* Discussion on windows related issues [#5628](https://github.com/ocaml/opam/issues/5628)
+* Discussion on opam publish & github token issue [opam-publish#155](https://github.com/ocaml-opam/opam-publish/issues/155), can be fixed by allowing stdin on launching git process
 
 ## 2023-08-07
 
