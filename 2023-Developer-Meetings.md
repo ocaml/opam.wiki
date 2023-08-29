@@ -1,4 +1,24 @@
-**Next meeting: 29/08 14:00 CEST**
+**Next meeting: 04/09 14:00 CEST**
+
+## 2023-08-29
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+PR:
+* [#5560](https://github.com/ocaml/opam/pull/5560) - Reftests: add tests to check url handling behaviours
+  * to merge
+* [#5636](https://github.com/ocaml/opam/pull/5636) - Path rewriting for setenv: and build-env:
+  * good to review
+  * to update with removal of rewriting for ocaml package
+* new tests for filters : [#5643](https://github.com/ocaml/opam/pull/5643) & [#5642](https://github.com/ocaml/opam/pull/5642)
+
+Issues:
+* [#5646](https://github.com/ocaml/opam/issues/5646) - Show the full list of pins and repositories for the current switch in opam config report
+  * rjbou: ok on the idea, maybe have another command (or `--full`) to have all setup
+* [#5645](https://github.com/ocaml/opam/issues/5645) - Outputting json format
+  * Under discussion, may be implemented by author
+* [#5644](https://github.com/ocaml/opam/issues/5644) - [windows] opam hints to use eval after install
+  * After lookup, there is some `.` process that make shell detection fail
 
 ## 2023-08-22
 
