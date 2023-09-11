@@ -44,7 +44,7 @@ Issues:
   * Proposal to have level sub pinning, or path exclusion
 * [#5656](https://github.com/ocaml/opam/issues/5656)
   * rely on repo lock file ? if still present, recompute cache
-  * related to x & y
+  * related to [#5014](https://github.com/ocaml/opam/pull/5014)
 * [#5653](https://github.com/ocaml/opam/issues/5653)
   * maybe working-dir issue
 
