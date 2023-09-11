@@ -1,4 +1,50 @@
-**Next meeting: 04/09 14:00 CEST**
+**Next meeting: 18/09 14:00 CEST**
+
+## 2023-09-11
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* Generation of Windows binaries
+  * Generating static binaries would've required reimplementing C++ code in C or OCaml. This effort was deemed not worth it.
+  * Support for MinGW achieved with flexdll (Kate to make a PR)
+  * With MSVC we’ll need to expect the redistributable (installer could check)
+
+* Installation experience for Windows
+  * Consider using opam-wix to create the installer
+  * For next alpha we will simply provide the binaries without installer
+
+PR:
+* [#5659](https://github.com/ocaml/opam/pull/5659)
+  * good to go
+  * rjbou take a look
+* [#5636](https://github.com/ocaml/opam/pull/5636)
+  * to be discussed with dra27
+  * handle escape backslash for non path variables
+  * look at the opam guard
+* [#5607](https://github.com/ocaml/opam/pull/5607) relies on [#5657](https://github.com/ocaml/opam/pull/5657)
+* [#5652](https://github.com/ocaml/opam/pull/5652)
+  * updated: add test & change display from warn to error
+* [#5634](https://github.com/ocaml/opam/pull/5634)
+  * needs louis review
+
+Issues:
+* [#5661](https://github.com/ocaml/opam/issues/5661)
+  * already known issue
+* [#5660](https://github.com/ocaml/opam/issues/5660)
+  * should be fixed in alpha2
+* [#5658](https://github.com/ocaml/opam/issues/5658)
+  * Proposal to have level sub pinning, or path exclusion
+* [#5656](https://github.com/ocaml/opam/issues/5656)
+  * rely on repo lock file ? if still present, recompute cache
+  * related to x & y
+* [#5653](https://github.com/ocaml/opam/issues/5653)
+  * maybe working-dir issue
+
+## 2023-09-04
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+*No notes*
 
 ## 2023-08-29
 
