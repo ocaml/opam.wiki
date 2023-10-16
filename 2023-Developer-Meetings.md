@@ -4,9 +4,86 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-* Took a look at all the new PRs and issues
-* Wondered about using afl-fuzz to detect the non-deterministic behaviour in https://github.com/ocaml/opam/issues/5693
-* Debugged https://github.com/ocaml/opam/issues/5699 and agreed on some light refactoring in OpamCommands
+PRs
+* [#5636](https://github.com/ocaml/opam/pull/5636) - Path rewriting for setenv: and build-env:
+  * test to complete, clean, then ready for review
+* [#5700](https://github.com/ocaml/opam/pull/5700) - Resolve depends variables in check installed at switch level
+  * 2.1 bug fix, need test
+* [#5700](https://github.com/ocaml/opam/pull/5700) - undefined variable default to false in check install
+  * 2.1 bug fix, need test
+* [#5682](https://github.com/ocaml/opam/pull/5682) - Add a verbose-on option
+  * todo: write an exhastive list of what is missing
+  * For this PRs, as the author want to participate, opt for guidance than maintainers coding what is missing
+
+Issues
+* [#5692](https://github.com/ocaml/opam/issue/5692) - npm handling in depexts
+  * répondre de pas de réponse dans l'immediat
+* [#5693](https://github.com/ocaml/opam/issue/5693) - opam updates a package, then forgets that it did so
+  * needs more input, maybe by tryin to make a loop test with reinstall of packages with version in opam file mismatching dirname
+  * wondered about using afl-fuzz to detect the non-deterministic behaviour
+* [#5695](https://github.com/ocaml/opam/issue/5695) - Option "--restore" of the installation script is confusing
+  * fix --restore, only major version currently ->  accept minors too
+* [#5696](https://github.com/ocaml/opam/issue/5696) - opam 2.2.0~alpha2: OPAMSWITCH does not work anymore
+  * ask for inputs
+* [#5697](https://github.com/ocaml/opam/issue/5697) - Opam resolution issue on mips64el architecture
+  * close, opam don't generate for mips64el
+* [#5698](https://github.com/ocaml/opam/issue/5698) - Fatal error “Undefined boolean filter value” when attempting to install the compiler
+  * PR opened
+* [#5699](https://github.com/ocaml/opam/issue/5699) - "opam pin" fails when "opam pin -n ; opam install" works
+  * debugged it, it is reproductible
+  * agreed on some light refactoring in OpamCommands
+
+* opam solver: try to look up to ae, to have inputs
+
+## 2023-10-09
+Present: Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* Opam 2.2 RC critical PRs sole focus for Q4 -> RC ETA EOY
+  * setenv / build-env updates on Windows
+  * Handling git on windows
+  * Create a static binary on Windows
+  * Root directory rerouting when containing spaces
+* Features not critical should not be allowed to get in -> additional bugfixes needed
+* No branching for now but feature PRs are not to go through without review (and should not go through at all if not critical for Windows)
+  * Installer not part of RC, win-get installer to be considered in Q1
+  * @dra27 patches to opam-repository expected in November unblocking 2.2 RC
+
+## 2023-10-02
+Present: Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+*No notes*
+
+## 2023-09-25
+
+*No meeting*
+
+## 2023-09-18
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+* opam in the future
+  * opam depext
+  * opam admin / managing repo -> better ci tool for maintainers
+  * opam switch
+  * there is matter to bump opam syntax
+
+* static linking in the good
+
+PRs
+* setenv: rewriting with paths separators - ongoing work
+* [#5668](https://github.com/ocaml/opam/pull/5668) - Update Windows section of README
+  * update doc & good to go
+* [#5667](https://github.com/ocaml/opam/pull/5667) - Fix incorrect error message in configure
+  * kate's comment handled, & good to go
+* [#5665](https://github.com/ocaml/opam/pull/5665) - Silently mark packages requiring an unsupported version of opam as unavailable
+  * @rjbou: ok on the idea, needs more thinking about how to do it
+
+Issues
+* [#5673](https://github.com/ocaml/opam/issue/5673) - Arguments with spaces are not handled
+  * more investigation needed
+* [#5670](https://github.com/ocaml/opam/issue/5670) - Allow $ opam install <file.opam> work with any project layout
+  * pinning issue, install subset don't permit that
+* [#5666](https://github.com/ocaml/opam/issue/5666) - depext: supporting other tools
+  * @rjbou will answer
 
 ## 2023-09-11
 
