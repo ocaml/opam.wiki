@@ -1,4 +1,12 @@
-**Next meeting: 18/09 14:00 CEST**
+**Next meeting: 23/10 14:00 CEST**
+
+## 2023-10-16
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+* Took a look at all the new PRs and issues
+* Wondered about using afl-fuzz to detect the non-deterministic behaviour in https://github.com/ocaml/opam/issues/5693
+* Debugged https://github.com/ocaml/opam/issues/5699 and agreed on some light refactoring in OpamCommands
 
 ## 2023-09-11
 
