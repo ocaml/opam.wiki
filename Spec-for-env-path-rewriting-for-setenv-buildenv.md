@@ -26,29 +26,29 @@ exactly one string from:
 # Some (semi)-hypothetical updates
 setenv: [
   # Splits msvs-detect:tools-bin
-  "PATH" += msvs-detect:tools-bin
+  [ PATH += msvs-detect:tools-bin ]
   # Doesn't split msvs-detect:tools-bin (because it's in a string constant)
-  "PATH" += "%{msvs-detect:tools-bin}%"
-  "MANPATH" += "/home/dra/manual/man"
-  "PKG_CONFIG_PATH" += "%{lib}%/pkgconfig"
-  "OCAMLPATH" += "%{lib}%"
-  "CI" = "/home/ci/config"
-  "FOO" = "this does not require/allow a rewrite entry"
+ [ PATH += "%{msvs-detect:tools-bin}%" ]
+  [ MANPATH += "/home/dra/manual/man" ]
+  [ PKG_CONFIG_PATH += "%{lib}%/pkgconfig" ]
+  [ OCAMLPATH += "%{lib}%" ]
+  [ CI = "/home/ci/config" ]
+  [ FOO = "this does not require/allow a rewrite entry" ]
 ]
 # All requiring x-env-path-rewrite
 x-env-path-rewrite: [
-  ["PATH" (":" {os != "win32"} | ";") ("target" {os != "win32"} | "target-quoted")]
-  ["MANPATH" ":" "host"]
-  ["PKG_CONFIG_PATH" ":" "host"]
-  ["CAML_LD_LIBRARY_PATH" (":" {os != "win32"} | ";") "target"]
-  ["OCAMLPATH" (":" {os != "win32" & os != "cygwin"} | ";") "target"]
-  ["CI" false]
+  [ PATH (":" | ";" {os = "win32"}) ("target" | "target-quoted" {os = "win32"})]
+  [ MANPATH ":" "host"]
+  [ PKG_CONFIG_PATH ":" "host"]
+  [ CAML_LD_LIBRARY_PATH (":" | ";" {os = "win32"}) "target"]
+  [ OCAMLPATH (":" | ";" {os = "win32" | os = "cygwin"}) "target"]
+  [ CI" false]
 ]
 ```
 
 opam would need default rewrite rules for PATH and MANPATH (because it actually
 sets them), but it should then be possible to leave all the others using the
-default rule of `"FOO" (":" {os != "win32"} | ";") "target"`.
+default rule of `FOO (":" {os != "win32"} | ";") "target"`.
 
 ## Current uses
 
