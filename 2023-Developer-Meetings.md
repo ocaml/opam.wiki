@@ -1,4 +1,31 @@
-**Next meeting: 23/10 14:00 CEST**
+**Next meeting: 30/10 14:00 CEST**
+
+## 2023-10-23
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+PRs
+* [#5636](https://github.com/ocaml/opam/pull/5636) - Path rewriting for setenv: and build-env:
+  * to review
+  * for later: handling of switch config env vars
+  * add an error test
+  * make host & target idents
+* [#5708](https://github.com/ocaml/opam/pull/5708) - [#5706](https://github.com/ocaml/opam/pull/5706)
+  * typo, quick to merge
+* [#5705](https://github.com/ocaml/opam/pull/5705) - Generalize the detection of GNU Make ("make" variable)
+  * to discuss later 2.3
+
+Issues
+* [#5707](https://github.com/ocaml/opam/issue/5707) - Improve wording for the "but version X.X has been requested" error
+  * proposal fine
+* [#5704](https://github.com/ocaml/opam/issue/5704) - make is preferred over gmake
+  * to 2.3
+  * PR [#5705](https://github.com/ocaml/opam/pull/5705)
+* [#5703](https://github.com/ocaml/opam/issue/5703) - Can we support pip install of depexts for Python-3?
+  * same as npm
+  * open a meta issue or discussion to centralise generic discussion about it
+* [#5702](https://github.com/ocaml/opam/issue/5702) - opam init --reinit removed the previously configured "eval $(opam env)"-less setup
+  * need to test & look at it
 
 ## 2023-10-16
 
@@ -9,7 +36,7 @@ PRs
   * test to complete, clean, then ready for review
 * [#5700](https://github.com/ocaml/opam/pull/5700) - Resolve depends variables in check installed at switch level
   * 2.1 bug fix, need test
-* [#5700](https://github.com/ocaml/opam/pull/5700) - undefined variable default to false in check install
+* [#5701](https://github.com/ocaml/opam/pull/5701) - undefined variable default to false in check install
   * 2.1 bug fix, need test
 * [#5682](https://github.com/ocaml/opam/pull/5682) - Add a verbose-on option
   * todo: write an exhastive list of what is missing
