@@ -1,4 +1,29 @@
-**Next meeting: 30/10 14:00 CEST**
+**Next meeting: 06/11 14:00 CEST**
+
+## 2023-10-30
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+PRs
+  * [#5700](https://github.com/ocaml/opam/pull/5700) & [#5701](https://github.com/ocaml/opam/pull/5701) : assume-built & undefined variable
+    * merged
+  * [#5636](https://github.com/ocaml/opam/pull/5636) - Path rewriting for setenv: and build-env:
+    * to rebase
+    * if possible more reviews
+    * update effectively equal
+    * update guard
+
+Issue
+  * [#5709](https://github.com/ocaml/opam/issue/5709) - Make package manager configurable (particularly on archlinux)
+    * see later
+  * depext & non system installed binaries
+    * issue [#5711](https://github.com/ocaml/opam/issue/5711) to discuss on it
+  * [#5710](https://github.com/ocaml/opam/issue/5710) - partially installed compiler
+    * update message
+    * another issue to discuss switch removal by default switch in the case of a Ctrl-C on launched opam process
+
+Release
+  * opam publish
 
 ## 2023-10-23
 
@@ -59,7 +84,6 @@ Issues
 * [#5699](https://github.com/ocaml/opam/issue/5699) - "opam pin" fails when "opam pin -n ; opam install" works
   * debugged it, it is reproductible
   * agreed on some light refactoring in OpamCommands
-
 * opam solver: try to look up to ae, to have inputs
 
 ## 2023-10-09
