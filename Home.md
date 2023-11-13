@@ -39,13 +39,15 @@ Priority issues we are designing for opam 2.2 are tracked [here](https://github.
 
 - [[opam-2.2-slides.pdf]]
 
+### Committed
+* [[Spec for env path rewriting for setenv buildenv]]
+
 ## Proposal
 
 * [[New 'revision' field and variable]]
 * [[Spec for GNU make jobserver support]]
 * [[Spec for Extended package specific variables]]
 * [[Spec for init scripts and sandbox updates]]
-* [[Spec for env path rewriting for setenv buildenv]]
 
 ## Abandoned
 
