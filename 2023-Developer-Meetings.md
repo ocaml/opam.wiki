@@ -1,4 +1,70 @@
-**Next meeting: 06/11 14:00 CEST**
+**Next meeting: 20/11 14:00 CEST**
+
+## 2023-11-13
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+alpha3 PRs:
+* [#5636](https://github.com/ocaml/opam/pull/5636) - Path rewriting for setenv: and build-env:
+  * finished
+* [#5718](https://github.com/ocaml/opam/pull/5718) - Git on windows: check and advertise to use Git for Windows
+  * ask for git4win | winget path, then only store/append that
+* [#5714](https://github.com/ocaml/opam/pull/5714) - Harden windows_get_shell
+  * merged
+* [#5716](https://github.com/ocaml/opam/pull/5716) - system: fix apply_cygpath_path_transform
+  * good to go once reviewed
+
+PRs
+  * [#5723](https://github.com/ocaml/opam/pull/5723) - reftest engine tweaks for Windows
+    * replace [#5286](https://github.com/ocaml/opam/pull/5286)
+    * unblock [#5377](https://github.com/ocaml/opam/pull/5377)
+
+issues
+  * [#5719](https://github.com/ocaml/opam/issue/5719) - documentation: improve the unsafe-yes documentation for confirm-level
+    * add doc in manpage & website
+    * check where used
+  * [#5721](https://github.com/ocaml/opam/issue/5721) - opam does not wait for the Software Heritage fallback archives to be "cooked"
+    * do more test on uncooked archives -> RC
+  * [#5720](https://github.com/ocaml/opam/issue/5720) - Check the original checksums on the fallback archives from Software Heritage
+    * On critical point of failure is that there is a need to check the swhid at package publication time
+    * if the archive is already lost, there no check that can be done on swh archive
+  * [#5722](https://github.com/ocaml/opam/issue/5722) - Fine-grained control over --strict
+    * 2.3
+
+
+## 2023-11-06
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+
+* Opam 2.2 RC critical PRs follow-up:
+  * setenv / build-env updates on Windows being worked on by David
+    * [spec](https://github.com/ocaml/opam/wiki/Spec-for-env-path-rewriting-for-setenv-buildenv)
+    * Blocker for alpha 3
+* Handling git on windows
+  * https://github.com/ocaml/opam/pull/5718
+  * Discussion on implementation ongoing between Raja and Jonah
+* Create a static binary on Windows
+  * https://github.com/ocaml/opam/pull/5680
+  *  Needs tests for alpine and windows
+* Root directory rerouting when containing spaces
+  * https://github.com/ocaml/opam/pull/5457
+  * No resources right now, next on plate
+* Opam init with MSYS2
+  * https://github.com/ocaml/opam/issues/5683
+  *  Broken on 2.2 alpha
+
+Issues:
+  * [#5683](https://github.com/ocaml/opam/issue/5683) - opam init with MSYS2
+    * use cygwin setup mechanism to handle msys2
+    * change wording
+    * add automatic detection of cygwin | msys2 at OpamSysPoll.os_distribution
+  * [#5696](https://github.com/ocaml/opam/issue/5696) - opam 2.2.0~alpha2: OPAMSWITCH does not work anymore
+    * add another environment variable that contains the old OPAMSWITCh value, in order to revert it accordingly
+  * [#5718](https://github.com/ocaml/opam/issue/5718) - Git on windows: check and advertise to use Git for Windows
+    * ligthway solution: always rework the path to add git4mindows before cygwin bin
+    * not lightway: check if cygwin is  added, in that case add it before
+    * another solution: give the git prefix at init/option to be sure to always have it at the beginning of the path
 
 ## 2023-10-30
 
