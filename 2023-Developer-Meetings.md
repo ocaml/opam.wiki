@@ -1,4 +1,90 @@
-**Next meeting: 20/11 14:00 CEST**
+**Next meeting: 04/12 14:00 CEST**
+
+## 2023-11-27
+Present: Alpha Djo, Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+### Release point
+  * [#5718](https://github.com/ocaml/opam/issues/5718) - git on windows
+    * new version pushed
+    * ping jonah, kate
+    * missing new option
+  * [#5727](https://github.com/ocaml/opam/issues/5727) - release script
+    * needs some test
+  * [#5647](https://github.com/ocaml/opam/issues/5647) - Windows static binary
+    * needs test
+  * [#5743](https://github.com/ocaml/opam/issues/5743) - `OPAMSWITCH` revert
+    * needs review
+  * [#5737](https://github.com/ocaml/opam/issues/5737) - openbsd tar option
+    * looks fine, need proper test
+  * [#5715](https://github.com/ocaml/opam/issues/5715) - carriage return error
+    * working on better version
+  * [#5687](https://github.com/ocaml/opam/issues/5687) - tree `--dev` & `--no switch` fix
+    * to review
+
+### Issues
+  * [#5736](https://github.com/ocaml/opam/issues/5736) - Feature request: Be able to ensure opam install won’t need to download anything
+    * seems reasonable
+    * check and open issue for caching extra-sources -> extra sources are fetched
+  * [#5738](https://github.com/ocaml/opam/issues/5738) - `--working-dir` not working with opam install
+    * check why working dir is not seeing the change in only the opam file
+  * [#5739](https://github.com/ocaml/opam/issues/5739) - Race condition when downloading the same archive twice at the same time
+    * Handle the exception: if file exists, checks that it is the good one
+  * [#5740](https://github.com/ocaml/opam/issues/5740) - opam pin add should display more information on package conflicts
+    * also in [#5130](https://github.com/ocaml/opam/issues/5130)
+    * to close
+  * [#5741](https://github.com/ocaml/opam/issues/5741) - opam.ocaml.org repository takes 10+ minutes to download on Windows
+    * binary compression could help there
+  * [#5744](https://github.com/ocaml/opam/issues/5744) - exit status in manpage
+    * to look on how to harmonise exit status with cmdliner ones
+
+
+## 2023-11-20
+
+Present: Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Release point
+  * New [beta1 column](https://github.com/ocaml/opam/projects/2)
+    * ok for selected issues/PRs
+  * [#5383](https://github.com/ocaml/opam/issues/5383) - ulimits & lack of inodes
+    * merged
+  * [#5617](https://github.com/ocaml/opam/issues/5617) - Git on Windows
+    * ongoing rewriting
+  * [#5644](https://github.com/ocaml/opam/issues/5644) - eval & shell detection
+    * issue with dkml
+    * try jonah hints
+  * [#5683](https://github.com/ocaml/opam/issues/5683) - opam init & msys2
+    * lookup on given path detection mechanism
+  * [#5715](https://github.com/ocaml/opam/issues/5715) - superfluous carriage return on windows
+    * review by dra
+    * PR to clean
+  * [#5728](https://github.com/ocaml/opam/issues/5728) - window install issues
+    * main issue is resolved by binary static [#5647](https://github.com/ocaml/opam/issues/5647) & env error 5715
+    * end of issue is packaging issue
+
+### Feedback on release process for 2.2.0~alpha3
+  * release took a lot of time
+  * part on writing changes, etc.
+  * configure issue for macos
+  * issues for open/freebsd
+    * old images openbsd (7.0 -> 7.4), freebsd (13.0 -> 13.2), failed because of old system repositories
+    * took time to upgrade, ko. need to recreate images
+    * openbsd issues with partioning
+    * update [instruction](https://gitlab.com/kit-ty-kate/qemu-base-images/-/blob/26cf7c7576733d4624b84ece2797bdd6a7a27fdd/README.md) for creating new VMs -> looks good
+    * limits.h [#5383](https://github.com/ocaml/opam/issues/5383) doesn't work on openbsd, not good arguments (issue [#5733](https://github.com/ocaml/opam/issues/5733) to track)
+  * keys: only raja can sign, ideally we have 1 long primary, & several short secondary keys for each developer/releaser
+  * proposal -> have release stuff out, on their proper repo
+  * windows, how to integrate in release process
+    * hard to get VMs
+    * try with cross compilation (cf . https://github.com/ocaml-cross/opam-cross-windows)
+      * dune is able to do it
+
+### PR
+  * [#5732](https://github.com/ocaml/opam/issues/5732) - bump version after release
+    * todo review & changelog
+  * [#5730](https://github.com/ocaml/opam/issues/5730) - prebuild opam.exe binary refuse to run init under Powershell or Cmd (When AppData/Local/opam already exist)
+    * add issue for opam init to no more reinit by default
+    * warning on 2.2 to advertise & removal on 2.3
+    * update sentence about opam root on all cases
 
 ## 2023-11-13
 
@@ -20,15 +106,15 @@ PRs
     * unblock [#5377](https://github.com/ocaml/opam/pull/5377)
 
 issues
-  * [#5719](https://github.com/ocaml/opam/issue/5719) - documentation: improve the unsafe-yes documentation for confirm-level
+  * [#5719](https://github.com/ocaml/opam/issues/5719) - documentation: improve the unsafe-yes documentation for confirm-level
     * add doc in manpage & website
     * check where used
-  * [#5721](https://github.com/ocaml/opam/issue/5721) - opam does not wait for the Software Heritage fallback archives to be "cooked"
+  * [#5721](https://github.com/ocaml/opam/issues/5721) - opam does not wait for the Software Heritage fallback archives to be "cooked"
     * do more test on uncooked archives -> RC
-  * [#5720](https://github.com/ocaml/opam/issue/5720) - Check the original checksums on the fallback archives from Software Heritage
+  * [#5720](https://github.com/ocaml/opam/issues/5720) - Check the original checksums on the fallback archives from Software Heritage
     * On critical point of failure is that there is a need to check the swhid at package publication time
     * if the archive is already lost, there no check that can be done on swh archive
-  * [#5722](https://github.com/ocaml/opam/issue/5722) - Fine-grained control over --strict
+  * [#5722](https://github.com/ocaml/opam/issues/5722) - Fine-grained control over --strict
     * 2.3
 
 
@@ -55,13 +141,13 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
   *  Broken on 2.2 alpha
 
 Issues:
-  * [#5683](https://github.com/ocaml/opam/issue/5683) - opam init with MSYS2
+  * [#5683](https://github.com/ocaml/opam/issues/5683) - opam init with MSYS2
     * use cygwin setup mechanism to handle msys2
     * change wording
     * add automatic detection of cygwin | msys2 at OpamSysPoll.os_distribution
-  * [#5696](https://github.com/ocaml/opam/issue/5696) - opam 2.2.0~alpha2: OPAMSWITCH does not work anymore
-    * add another environment variable that contains the old OPAMSWITCh value, in order to revert it accordingly
-  * [#5718](https://github.com/ocaml/opam/issue/5718) - Git on windows: check and advertise to use Git for Windows
+  * [#5696](https://github.com/ocaml/opam/issues/5696) - opam 2.2.0~alpha2:`OPAMSWITCH` does not work anymore
+    * add another environment variable that contains the old`OPAMSWITCH` value, in order to revert it accordingly
+  * [#5718](https://github.com/ocaml/opam/issues/5718) - Git on windows: check and advertise to use Git for Windows
     * ligthway solution: always rework the path to add git4mindows before cygwin bin
     * not lightway: check if cygwin is  added, in that case add it before
     * another solution: give the git prefix at init/option to be sure to always have it at the beginning of the path
@@ -80,11 +166,11 @@ PRs
     * update guard
 
 Issue
-  * [#5709](https://github.com/ocaml/opam/issue/5709) - Make package manager configurable (particularly on archlinux)
+  * [#5709](https://github.com/ocaml/opam/issues/5709) - Make package manager configurable (particularly on archlinux)
     * see later
   * depext & non system installed binaries
-    * issue [#5711](https://github.com/ocaml/opam/issue/5711) to discuss on it
-  * [#5710](https://github.com/ocaml/opam/issue/5710) - partially installed compiler
+    * issue [#5711](https://github.com/ocaml/opam/issues/5711) to discuss on it
+  * [#5710](https://github.com/ocaml/opam/issues/5710) - partially installed compiler
     * update message
     * another issue to discuss switch removal by default switch in the case of a Ctrl-C on launched opam process
 
@@ -107,15 +193,15 @@ PRs
   * to discuss later 2.3
 
 Issues
-* [#5707](https://github.com/ocaml/opam/issue/5707) - Improve wording for the "but version X.X has been requested" error
+* [#5707](https://github.com/ocaml/opam/issues/5707) - Improve wording for the "but version X.X has been requested" error
   * proposal fine
-* [#5704](https://github.com/ocaml/opam/issue/5704) - make is preferred over gmake
+* [#5704](https://github.com/ocaml/opam/issues/5704) - make is preferred over gmake
   * to 2.3
   * PR [#5705](https://github.com/ocaml/opam/pull/5705)
-* [#5703](https://github.com/ocaml/opam/issue/5703) - Can we support pip install of depexts for Python-3?
+* [#5703](https://github.com/ocaml/opam/issues/5703) - Can we support pip install of depexts for Python-3?
   * same as npm
   * open a meta issue or discussion to centralise generic discussion about it
-* [#5702](https://github.com/ocaml/opam/issue/5702) - opam init --reinit removed the previously configured "eval $(opam env)"-less setup
+* [#5702](https://github.com/ocaml/opam/issues/5702) - opam init --reinit removed the previously configured "eval $(opam env)"-less setup
   * need to test & look at it
 
 ## 2023-10-16
@@ -134,20 +220,20 @@ PRs
   * For this PRs, as the author want to participate, opt for guidance than maintainers coding what is missing
 
 Issues
-* [#5692](https://github.com/ocaml/opam/issue/5692) - npm handling in depexts
+* [#5692](https://github.com/ocaml/opam/issues/5692) - npm handling in depexts
   * répondre de pas de réponse dans l'immediat
-* [#5693](https://github.com/ocaml/opam/issue/5693) - opam updates a package, then forgets that it did so
+* [#5693](https://github.com/ocaml/opam/issues/5693) - opam updates a package, then forgets that it did so
   * needs more input, maybe by tryin to make a loop test with reinstall of packages with version in opam file mismatching dirname
   * wondered about using afl-fuzz to detect the non-deterministic behaviour
-* [#5695](https://github.com/ocaml/opam/issue/5695) - Option "--restore" of the installation script is confusing
+* [#5695](https://github.com/ocaml/opam/issues/5695) - Option "--restore" of the installation script is confusing
   * fix --restore, only major version currently ->  accept minors too
-* [#5696](https://github.com/ocaml/opam/issue/5696) - opam 2.2.0~alpha2: OPAMSWITCH does not work anymore
+* [#5696](https://github.com/ocaml/opam/issues/5696) - opam 2.2.0~alpha2:`OPAMSWITCH` does not work anymore
   * ask for inputs
-* [#5697](https://github.com/ocaml/opam/issue/5697) - Opam resolution issue on mips64el architecture
+* [#5697](https://github.com/ocaml/opam/issues/5697) - Opam resolution issue on mips64el architecture
   * close, opam don't generate for mips64el
-* [#5698](https://github.com/ocaml/opam/issue/5698) - Fatal error “Undefined boolean filter value” when attempting to install the compiler
+* [#5698](https://github.com/ocaml/opam/issues/5698) - Fatal error “Undefined boolean filter value” when attempting to install the compiler
   * PR opened
-* [#5699](https://github.com/ocaml/opam/issue/5699) - "opam pin" fails when "opam pin -n ; opam install" works
+* [#5699](https://github.com/ocaml/opam/issues/5699) - "opam pin" fails when "opam pin -n ; opam install" works
   * debugged it, it is reproductible
   * agreed on some light refactoring in OpamCommands
 * opam solver: try to look up to ae, to have inputs
@@ -195,11 +281,11 @@ PRs
   * @rjbou: ok on the idea, needs more thinking about how to do it
 
 Issues
-* [#5673](https://github.com/ocaml/opam/issue/5673) - Arguments with spaces are not handled
+* [#5673](https://github.com/ocaml/opam/issues/5673) - Arguments with spaces are not handled
   * more investigation needed
-* [#5670](https://github.com/ocaml/opam/issue/5670) - Allow $ opam install <file.opam> work with any project layout
+* [#5670](https://github.com/ocaml/opam/issues/5670) - Allow $ opam install <file.opam> work with any project layout
   * pinning issue, install subset don't permit that
-* [#5666](https://github.com/ocaml/opam/issue/5666) - depext: supporting other tools
+* [#5666](https://github.com/ocaml/opam/issues/5666) - depext: supporting other tools
   * @rjbou will answer
 
 ## 2023-09-11
