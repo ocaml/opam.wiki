@@ -1,7 +1,49 @@
-**Next meeting: 04/12 14:00 CEST**
+**Next meeting: 11/12 14:00 CET**
+
+## 2023-12-04
+
+Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Question on pin & recompilation
+  * what are the changes that triggers a recompile, in git sync & opam sync
+  * display more information on git or rsync diff
+  * try to display information about opam file changes
+  * we'll open a issue about it -> #5753
+
+### Release point
+  * [#5718](https://github.com/ocaml/opam/issues/5718) - Git on windows
+    * Needs review
+  * [#5715](https://github.com/ocaml/opam/issues/5715) - carriage return on windows / opam env error
+    * internals issue fixed in ocaml, cf [issue](https://github.com/ocaml/ocaml/issues/12792) & [PR](https://github.com/ocaml/ocaml/issues/12793)
+    * no need to have a hook
+    * need to add mutex
+  * [#5683](https://github.com/ocaml/opam/issues/5683) - opam init with MSYS2
+    * do not work with i`--cygwin-location`,
+    * ftm, we check that it is a cygwin install, not another
+  * Rest - same status
+
+### Issues
+  * [#5746](https://github.com/ocaml/opam/issues/5746) - Feature request: opam remove/reinstall/upgrade/pin should be able to use the --download-only argument too
+  * [#5748](https://github.com/ocaml/opam/issues/5748) - Feature request: filter repository with a set of package invariants
+    * need to investigate how it works
+  * [#5751](https://github.com/ocaml/opam/issues/5751) - Feature request: spam should warn when the version field is absent from the .opam file
+    * origins: [discuss](https://discuss.ocaml.org/t/how-to-locally-upgrade-an-opam-package/13527/10)
+    * bug in pin = try to reproduce with initial file
+    * we also need to display minimal information about version choosing
+  * [#5752](https://github.com/ocaml/opam/issues/5752) - opam 1+ second overhead on Windows
+    * try to figure out why opam reading files takes so long
+    * to keep on hand for 2.2.0, as a priority
+
+### PR
+  * [#5750](https://github.com/ocaml/opam/issues/5750) - Harden shell/install.sh
+    * good to go
+  * [#5747](https://github.com/ocaml/opam/issues/5747) - GH issue template
+    * to review
+  * [#5682](https://github.com/ocaml/opam/issues/5682) - Add a verbose-on option
+    * to review
 
 ## 2023-11-27
-Present: Alpha Djo, Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
 
 ### Release point
   * [#5718](https://github.com/ocaml/opam/issues/5718) - git on windows
