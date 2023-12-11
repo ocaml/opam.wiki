@@ -1,4 +1,34 @@
-**Next meeting: 11/12 14:00 CET**
+**Next meeting: 18/12 14:00 CET**
+
+## 2023-12-11
+
+Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+
+### Release point
+  * Same status: need reviews & tests
+
+### Issues
+  * [#5754](https://github.com/ocaml/opam/issues/5754) - Clarify the acceptable values for OPAMVERBOSE
+    * update man page
+  * [#5755](https://github.com/ocaml/opam/issues/5755) - opam tree causes error when used with --with-doc
+    * test & doc only for root packages, like for install
+    * add 2.2.0 rc
+  * [#5756](https://github.com/ocaml/opam/issues/5756) - Document the Semantics of Overriding Package Variables
+    * add some documentation
+    * check given opam version what variable is overwriden
+  * [#5758](https://github.com/ocaml/opam/issues/5758) - Document Variable sys-ocaml-version
+    * add some documentation in the manual
+    * document system polling commands
+  * [#5759](https://github.com/ocaml/opam/issues/5759) - How to install ocaml version 5.0 or 5.1 on windows using opam?
+    * answer with ocaml 5 branch
+    * redirect to discuss
+
+### PR
+  * [#5757](https://github.com/ocaml/opam/issues/5757) - basic tracing
+    * on the idea, ok
+    * needs more review & testing
+    * select where to call
 
 ## 2023-12-04
 
@@ -8,7 +38,7 @@ Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emi
   * what are the changes that triggers a recompile, in git sync & opam sync
   * display more information on git or rsync diff
   * try to display information about opam file changes
-  * we'll open a issue about it -> #5753
+  * we'll open a issue about it -> [#5753](https://github.com/ocaml/opam/issues/5753)
 
 ### Release point
   * [#5718](https://github.com/ocaml/opam/issues/5718) - Git on windows
@@ -18,7 +48,7 @@ Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emi
     * no need to have a hook
     * need to add mutex
   * [#5683](https://github.com/ocaml/opam/issues/5683) - opam init with MSYS2
-    * do not work with i`--cygwin-location`,
+    * do not work with `--cygwin-location`,
     * ftm, we check that it is a cygwin install, not another
   * Rest - same status
 
