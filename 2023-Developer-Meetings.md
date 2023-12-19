@@ -1,8 +1,30 @@
-**Next meeting: 18/12 14:00 CET**
+**Next meeting: 02/01/2024 14:00 CET**
+
+## 2023-12-19
+
+Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+
+### opam 2.2
+
+* [#5743](https://github.com/ocaml/opam/pull/5743) is queued on [#5715](https://github.com/ocaml/opam/pull/5715) which needs a couple of fixes to pass CI
+* [#5718](https://github.com/ocaml/opam/pull/5718) got a review from Jonah, from which a small change was demanded, and it needs a review from Kate. After that it should be good to go.
+* Raja made some progress on [#5683](https://github.com/ocaml/opam/issues/5683) and [#5755](https://github.com/ocaml/opam/issues/5755). PRs to come.
+
+### new issues
+
+* [#5760](https://github.com/ocaml/opam/issues/5760), [#5767](https://github.com/ocaml/opam/issues/5767): asked for more info.
+* [#5761](https://github.com/ocaml/opam/issues/5761): discussed a possible change of behavour of `opam env`. It could be changed to clean all of PATH, and maybe adding a `OPAM_KEEP_FROM_PATH` environment variable if someone really need to keep a path belonging to opam. In the meantime a change in the fish script might be a possible fix.
+* [#5768](https://github.com/ocaml/opam/issues/5768): it’s unclear if anything can be done in the current state
+
+### new PRs
+
+* [#5762](https://github.com/ocaml/opam/pull/5762): debate over whether the cost of maintaining and triggering the upload of the CI artefacts is worth it compared to storing all the artefacts of the last couple days (cost of maintenance vs. cost of disk space)
+* [#5765](https://github.com/ocaml/opam/pull/5765): an issue on the recent version of macOS will require a release of mccs. Kate spent yesterday debugging the problem and found a fix in [mccs#50](https://github.com/ocaml-opam/ocaml-mccs/pull/50). This is required to avoid having our CI fail on macOS over different expected outputs but might not be worth the effort of backporting to a 2.1.6 release as it was already a known and accepted behaviour on FreeBSD.
+* [#5766](https://github.com/ocaml/opam/pull/5766): looks fine from a distance but in its current implementation produces some funky explanation messages. This should be fixed fairly easily. This PR while not necessary for opam 2.2.0 (issue from opam 2.1.0) was added to project because it is one of the most common and annoying source of pain for users.
 
 ## 2023-12-11
 
-Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
 
 
 ### Release point
@@ -32,7 +54,7 @@ Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Kate ([@kit-ty
 
 ## 2023-12-04
 
-Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 ### Question on pin & recompilation
   * what are the changes that triggers a recompile, in git sync & opam sync
@@ -73,7 +95,7 @@ Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emi
     * to review
 
 ## 2023-11-27
-Present: Alphadjo ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
+Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
 
 ### Release point
   * [#5718](https://github.com/ocaml/opam/issues/5718) - git on windows
