@@ -1,5 +1,3 @@
-**Next meeting: 02/01/2024 14:00 CET**
-
 ## 2023-12-19
 
 Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Etienne ([@emillon](https://github.com/emillon)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Riku ([@rikusilvola](https://github.com/))
