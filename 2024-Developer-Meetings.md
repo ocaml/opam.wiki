@@ -1,4 +1,37 @@
-**Next meeting: 15/01/2024 14:00 CET**
+**Next meeting: 29/01/2024 14:00 CET**
+
+## 2024-01-22
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), David ([@dra27](https://github.com/dra27)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Ambre ([@ElectreAAS](https://github.com/ElectreAAS))
+
+Side note: Kate was sick last week and still recovering, Raja is sick this week.
+
+### opam 2.2
+
+- 2.2.0~beta1 is released, the blog post is finally up after 8 hours of waiting for [ocaml/infrastructure#92](https://github.com/ocaml/infrastructure/issues/92). Left to do are the Discuss post, ocaml.org changelog and Discord post. Kate is on it.
+- For beta2:
+  - [#5781](https://github.com/ocaml/opam/issues/5781) & [#5782](https://github.com/ocaml/opam/issues/5782) seem straighforward enough. Kate is on it.
+  - [#5741](https://github.com/ocaml/opam/issues/5741): Kate finished up [mirage/ocaml-tar#137](https://github.com/mirage/ocaml-tar/pull/137) so what's left to do is described in https://github.com/ocaml/opam/issues/5648#issuecomment-1883911927. Kate will try to do it but it might take a bit of time.
+  - [#5683](https://github.com/ocaml/opam/issues/5683): Raja had done some testing on it previously and this can wait until she comes back.
+- David is writting up a proper TODO list for what's left to be done for the compiler packages on Windows. We should have a clearer view next week.
+
+### new issues
+
+- [#5787](https://github.com/ocaml/opam/issues/5787): was discussed among opam dev already. This is planned for the next overall of the opam syntax
+- [#5790](https://github.com/ocaml/opam/issues/5790): just a TODO for the release script. Using the -vanilla images might reduce the disk space required. This will require some experementation.
+
+### new PRs
+
+- [#5788](https://github.com/ocaml/opam/pull/5788): Straightforward, looks good.
+- [#5789](https://github.com/ocaml/opam/pull/5789): The work is still in progress. Several issues are still to be fixed:
+  - Disable unnecessary processes quadrupling the time it takes for the build to finish (Windows Defender, File Indexing, Edge Updater, …)
+  - Disable Windows Update for good
+  - Windows 10 22H2 removed the possibility to create local accounts on Windows Home, so the installer guide needs to be updated to use Windows Pro instead
+  - Re-test again and make sure this is reliable
+
+## 2024-01-15 + 2024-01-17
+
+*Notes to be written down later. Note taker got sick*
 
 ## 2024-01-10
 
