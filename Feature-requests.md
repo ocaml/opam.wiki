@@ -27,6 +27,7 @@ Feature requests from bugtracker
   - [#5283](https://github.com/ocaml/opam/issues/5283): --ignore-constraints-on doesn't ignore package available constraints
   - [#5331](https://github.com/ocaml/opam/issues/5331): opam install --verbose-on=<pkg1>,...
   - [#5448](https://github.com/ocaml/opam/issues/5448): space savings in opam switches
+  - [#5736](https://github.com/ocaml/opam/issues/5736): Ensure that opam install won't need to do network access (prior cache and check no network)
 ### Binary
   - [#1159](https://github.com/ocaml/opam/issues/1159): support for binary packages
 ## Reinstall
@@ -38,6 +39,10 @@ Feature requests from bugtracker
   - [#3649](https://github.com/ocaml/opam/issues/3649): OpamSystem.resolve_command should display better error when permissions not set correctly
   - [#5463](https://github.com/ocaml/opam/issues/5463): Avoid confirmation for non-destructive actions
   - [#809](https://github.com/ocaml/opam/issues/809): show repository name next to package name in update/install outputs
+  - [#5753](https://github.com/ocaml/opam/issues/5753), [#5753](https://github.com/ocaml/opam/issues/5753): Add reason of recompilation
+## Option
+  - [#5722](https://github.com/ocaml/opam/issues/5722): More fine grained control over `--strict` option, e.g. not fail with old opam when a new variable is added
+  - [#5746](https://github.com/ocaml/opam/issues/5746): Add `--donwload-only` to all commands that launch some build: remove; upgrade, reinstall, etc.
 
 # Pin
   - [#1351](https://github.com/ocaml/opam/issues/1351): More expressive version constraints for pins
@@ -60,6 +65,7 @@ Feature requests from bugtracker
   - [#4056](https://github.com/ocaml/opam/issues/4056): reuse extracted sources
   - [#4185](https://github.com/ocaml/opam/issues/4185): Have a way to handle subpaths in archives
   - [#5063](https://github.com/ocaml/opam/issues/5063): Better error message on unsupported checksum
+  - [#5638](https://github.com/ocaml/opam/issues/5638): Cache archives with no checksum
 
 # Repository
   - [#2066](https://github.com/ocaml/opam/issues/2066): A list of opam remotes
@@ -71,6 +77,8 @@ Feature requests from bugtracker
   - [#5029](https://github.com/ocaml/opam/issues/5029): More information on opam repo list or add opam repo info
   - [#5071](https://github.com/ocaml/opam/issues/5071): git opam repository still use patch to update
   - [#5126](https://github.com/ocaml/opam/issues/5126): Map of repo-name to repo-url/path is global, which breaks git-worktree workflows
+  - [#5631](https://github.com/ocaml/opam/issues/5631): Be permissive with packages with unsupported version
+
 ## Test a repo
   - [#2594](https://github.com/ocaml/opam/issues/2594): documentation clarification plus feature request for testing local opam-repository changes
   - [#4227](https://github.com:ocaml/opam/issues/4227): opam install/pin from opam file
@@ -85,10 +93,13 @@ Feature requests from bugtracker
   - [#5124](https://github.com/ocaml/opam/issues/5124): depext does not support nixOS
   - [#5254](https://github.com/ocaml/opam/issues/5254): Opam cannot recognize Emacs that is built from source
   - [#5362](https://github.com/ocaml/opam/issues/5362): Enable install specific version of depexts with OSes using yum
+  - [#5709](https://github.com/ocaml/opam/issues/5709): Choose the system package manager
+  - [#5711](https://github.com/ocaml/opam/issues/5711): Add a flag to try first a build, then if it fails run depext mechanism
 
 # Show
   - [#4565](https://github.com/ocaml/opam/issues/4565): Colorize URLs in opam info output
   - [#4851](https://github.com/ocaml/opam/issues/4851): opam show could support --repos
+  - [#5637](https://github.com/ocaml/opam/issues/5637): Add non-raw printer for section fields
 
 # Update
   - [#5411](https://github.com/ocaml/opam/issues/5411): opam update should offer to re-initialise on failure
@@ -107,10 +118,6 @@ Feature requests from bugtracker
   - [#4594](https://github.com/ocaml/opam/issues/4594): Add a new opam test subcommand and change the behaviour of the run-test field
   - [#5020](https://github.com/ocaml/opam/issues/5020): Does opam support user patches / overriding package files?
   - [#5426](https://github.com/ocaml/opam/issues/5426): produce a lock file of a package that is not installed in the switch
-
-# Tree
-  - [#5287](https://github.com/ocaml/opam/issues/5287): Add support for opam tree .
-  - [#5493](https://github.com/ocaml/opam/issues/5493): opam tree <pkgname>.<version> isn't supported
 
 # Lock
   - [#4190](https://github.com/ocaml/opam/issues/4190): use foo.opam.locked file by default if present
@@ -135,6 +142,7 @@ Feature requests from bugtracker
   - [#5531](https://github.com/ocaml/opam/issues/5531): Filters for extra-source { ... }
   - [#4048](https://github.com/ocaml/opam/issues/4048): Add support for with-test and with-doc variables in conflicts
   - [#4127](https://github.com/ocaml/opam/issues/4127): Idiomatic way of filtering cli flags with parameters [in opam file field]
+  - [#5787](https://github.com/ocaml/opam/issues/5787): Add filters for setenv
 
 # Lint
   - [#1801](https://github.com/ocaml/opam/issues/1801): opam lint and filters
@@ -145,6 +153,8 @@ Feature requests from bugtracker
   - [#4555](https://github.com/ocaml/opam/issues/4555): Add support to initialise opam with multiple repositories
   - [#4821](https://github.com/ocaml/opam/issues/4821): Make opam init easier to use
   - [#5395](https://github.com/ocaml/opam/issues/5395): Automatically call "opam init" when the opam client cannot detect an opam root
+## UI
+  - [#5745](https://github.com/ocaml/opam/issues/5745): Fail on `opam init` with an existing root instead of no-op
 
 # Switch
   - [#1536](https://github.com/ocaml/opam/issues/1536): cross-compilation between switches
@@ -177,6 +187,12 @@ Feature requests from bugtracker
   - [#4361](https://github.com/ocaml/opam/issues/4361): Sandbox: advise user to launch reinit if updated in opam side
   - [#5221](https://github.com/ocaml/opam/issues/5221): Sandbox prevent localhost listening on MacOS
 
+# Config report
+  - [#5646](https://github.com/ocaml/opam/issues/5646): add list of pins and repositories for the current switch
+
+# Env
+  - [#5791](https://github.com/ocaml/opam/issues/5791): `opam env` output with no comments, for CI
+
 # Windows
   - [#246](https://github.com/ocaml/opam/issues/246): Does OPAM work on windows?
 
@@ -185,6 +201,7 @@ Feature requests from bugtracker
 
 # Admin
   - [#3342](https://github.com/ocaml/opam/issues/3342): opam admin: more structured output
+  - [#5748](https://github.com/ocaml/opam/issues/5748): Filter repository with formulae
 
 # Shell
   - [#3270](https://github.com/ocaml/opam/issues/3270): elvish support
