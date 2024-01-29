@@ -1,4 +1,14 @@
-**Next meeting: 29/01/2024 14:00 CET**
+**Next meeting: 05/02/2024 14:00 CET**
+
+## 2024-01-29
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Ambre ([@ElectreAAS](https://github.com/ElectreAAS)), Etienne ([@emillon](https://github.com/emillon))
+
+David and Raja could not make it, so the usual core team's "let's organize and see what's left to do and what's new together" has been moved to next week's meeting.
+
+Instead, Ambre asked if she could help with any of the issues, and Kate thought that [#5755](https://github.com/ocaml/opam/issues/5755) being an issue that does not involve Windows [1] but still slotted for the release, would be a great fit to get introduced to the opam internals while helping for the 2.2 release. Ambre was assigned the issue after roughly describing the core issues and possible ways to fix it.
+
+[1]: setting up a Windows machine and learning about the problematic brought by Windows on top of learning about the opam internals would take too long
 
 ## 2024-01-22
 
