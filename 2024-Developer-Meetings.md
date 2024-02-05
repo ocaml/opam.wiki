@@ -1,4 +1,48 @@
-**Next meeting: 05/02/2024 14:00 CET**
+**Next meeting: 12/02/2024 14:00 CET**
+
+## 2024-02-05
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Ambre ([@ElectreAAS](https://github.com/ElectreAAS)), Etienne ([@emillon](https://github.com/emillon)), David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
+
+The meeting ran longer than usual (2 hours)
+Raja asked Kate (current note taker) to change the format of the meeting notes to include the title or summary of the issues/PRs to make it easier to read.
+
+### opam 2.2
+
+- [#5683](https://github.com/ocaml/opam/issues/5683) (MSYS2 support) by Raja, is its testing phase
+- [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) (tar.gz repos support) by Kate is still in development. It touches a good chunk of the code and will take some more time to finish. Hannes proposed to do the diffing between two tar.gz archives as it is required for conex.
+- [#5796](https://github.com/ocaml/opam/pull/5796) (disable Cygwin ACL) by Kate was reviewed by David who would prefer to use pure OCaml instead of Cygwin sed.
+- [#5793](https://github.com/ocaml/opam/pull/5793) (native Windows symlinks) by Kate was reviewed by David and both agreed on merging this more-or-less as-is (which means Admin Privileges would be recommended) as a stop-gap and to open a new ticket later to make sure to have a path that does not require Admin Privileges.
+- [#5797](https://github.com/ocaml/opam/pull/5797) (removing env.exe from the list of shells) looks good but requires some testing to make sure to understand the issue reported by Jonah about cmdliner. This will be done by Kate.
+- [#5794](https://github.com/ocaml/opam/pull/5794) (don't check for cppo) is straightforward and needs a review. Raja is on it.
+- [#5804](https://github.com/ocaml/opam/issues/5804) (Windows paths appear in Cygwin's .bashrc) looks straightforward to fix. Nobody was assigned but there are bigger things to do for beta2 before next week's meeting.
+- [#5755](https://github.com/ocaml/opam/issues/5755) (weird behaviours of opam tree --test --doc) Ambre is still on it and made progress understanding opam's codebase and test system with help from Kate and Raja.
+
+### new issues
+
+- [#5791](https://github.com/ocaml/opam/issues/5791) (opam env --bare) looks fine and a straightforward feature request for after 2.2.0
+- [#5795](https://github.com/ocaml/opam/issues/5795) (why pin-depends does not imply depends) is a fair question and many people fell for it in the past. `pin-depends` are pinned but not installed by default so users can use either in `depends` or `depopts`. Raja suggested that a lint check could be added. Everyone agreed.
+- [#5798](https://github.com/ocaml/opam/issues/5798) (no opam repo but sucessful opam init) puzzled Kate and requires more debug. It was tagged as a non-critical bug.
+- [#5800](https://github.com/ocaml/opam/issues/5800) (windows installer) we wondered if we should use a batch/powershell script or a windows installer and David suggested that a Powershell script would be much easier to maintain (and is used by Microsoft itself for some it its tools), the rest of the people agreed.
+- [#5805](https://github.com/ocaml/opam/issues/5805) (opam admin check --obsolete not working) after the [public meeting for the future of opam-repository](https://discuss.ocaml.org/t/discussions-on-the-future-of-the-opam-repository/13898) the need for a tool to detect packages that aren't required anymore arose and currently this command exists but is way too slow and gives erroneous results.
+- [#5806](https://github.com/ocaml/opam/issues/5806) (4.14.1+mscv64c can't link) David has a fix and would like to comment on and close the issue when it's fixed opam-repository/opam-repository-mingw.
+- [#5807](https://github.com/ocaml/opam/issues/5807) (broken setup on macOS) is the usual macOS shenanigans but the person who opened the issue doesn't seem to be experienced in environment management to fix this broken setup themselve. Kate started a list of this kind of issues in the [opam doctor feature request](https://github.com/ocaml/opam/issues/601) and will close this issue next time if the person who opened the issue either don't reply or says it's fixed.
+- [#5809](https://github.com/ocaml/opam/issues/5809) (VCS pins include untracked files) is indeed a bug to look into bug as it is a 2.1 regression it seems that it is not urgent and can wait until after 2.2.0.
+- [#5810](https://github.com/ocaml/opam/issues/5810) (VCS pins use rsync) is a minor issue that we can look into later.
+- [#5811](https://github.com/ocaml/opam/issues/5811) (stop support extra-files) is an opam 3.0 type feature request that arose when Kate was coding [#5648](https://github.com/ocaml/opam/issues/5648) as scanning a tar.gz file would be infinitely easier and faster if only 1 file were to be read. David also agreed that is it a problem for opam-repository where duplicated files accumulates. Kate noted that for smaller repositories would could instead have a separate directory that extra-source would target. Raja was concerned that it would make maintenance more complicated but David noted there are ways around it using git for instance.
+- [#5814](https://github.com/ocaml/opam/issues/5814) (random recompilation) requires some testing but Kate wondered if the issue could be that Docker rounds up the modification time (see [#3997](https://github.com/ocaml/opam/issues/3997)) in some cases. She asked Louis.
+- [#5815](https://github.com/ocaml/opam/issues/5815) (perf regression in opam init --bare) should be straightforward to fix but is not critical.
+- [#5816](https://github.com/ocaml/opam/issues/5816) (jobs option not reset when upgrading from 2.1 to 2.2) seems straightforward to fix and everybody agreed doing it regardless of the version number to upgrade to is an ok fix. This was scheduled for 2.2.0 as it is a 2.2 regression.
+- [#5817](https://github.com/ocaml/opam/issues/5817) (performance regression when installing lock files) might be related to the recent change in the handling of `--deps-only` and might not be trivial to fix.
+- [#5819](https://github.com/ocaml/opam/issues/5819) (should opam init change .profile or .bashrc) Kate pointed out that opam currently doesn't differenciate between POSIX shell and bash and it's a problem as if we were to change the .bashrc it wouldn't be POSIX compatible anymore. Supporting bash separately would be a good idea to understand the problem better. Kate also pointed out that she had to do something extra on top of `opam init` for both login mode and command mode to work with bash when doing the draft for [the official Docker image for OCaml](https://github.com/ocaml-opam/docker-ocaml)
+
+### new PRs
+
+- [#5799](https://github.com/ocaml/opam/pull/5799) (add the list of all repos to opam config report) from Kate is just something that would help debug. Kate wants to list all the repositories explicitly instead of just counting them which is fairly useless for us but this isn't planned for 2.2.0 so this will wait.
+- [#5820](https://github.com/ocaml/opam/pull/5820) (support doas in install.sh) is straightforward and was instantly reviewed by Raja.
+- [#5818](https://github.com/ocaml/opam/pull/5818) (fix doc of opam lint) is straightforward and was also instantly reviewed by Raja.
+- [#5803](https://github.com/ocaml/opam/pull/5803) (handle ~/ in opam init) by Ambre requires a review and the devs are currently unsure what is the best thing to do so it was not slotted for 2.2.0. Then Kate went on tangent about how `OpamFilename.Dir.of_string` shouldn't handle `~/` by default and such thing should be explicit as she went through this code last week and was annoyed by it. However changing this would require thorough checking as this function basically hasn't changed for the past 11 years and is used everywhere in the code, so it's not something we can do immediately so [#5821](https://github.com/ocaml/opam/issues/5821) was opened to remind ourself to look into it in the future.
+- [#5802](https://github.com/ocaml/opam/pull/5802) (fix fish integration) by Ambre was slotted for 2.2.0 and just needs a review. Raja is on it.
 
 ## 2024-01-29
 
