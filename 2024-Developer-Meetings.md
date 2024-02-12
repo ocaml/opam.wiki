@@ -1,5 +1,29 @@
 **Next meeting: 12/02/2024 14:00 CET**
 
+## 2024-02-12
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Ambre ([@ElectreAAS](https://github.com/ElectreAAS)), David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2
+
+- [#5683](https://github.com/ocaml/opam/issues/5683) (MSYS2 support): Raja hasn't had time to work on it this week. Kate and David proposed to offload to them in a Draft PR as the code is done but only live tests are missing.
+- [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) (tar.gz repos support) Kate hasn't had time to work on it this week. She was busy with testing the first alpha of OCaml 5.2.
+- [#5796](https://github.com/ocaml/opam/pull/5796) (disable Cygwin ACL) Kate hasn't had time to apply the review.
+- [#5793](https://github.com/ocaml/opam/pull/5793) (native Windows symlinks) Kate hasn't had time to apply the review.
+- [#5797](https://github.com/ocaml/opam/pull/5797) (removing env.exe from the list of shells) was approved by everyone and just needs a rebase. It was then merged.
+- [#5794](https://github.com/ocaml/opam/pull/5794) (don't check for cppo) was reviewed by Raja and merged.
+- [#5804](https://github.com/ocaml/opam/issues/5804) (Windows paths appear in Cygwin's .bashrc) nobody was still assigned but there are bigger things to do before beta2 and it looks straightforward to fix.
+- [#5755](https://github.com/ocaml/opam/issues/5755) (weird behaviours of opam tree --test --doc) Ambre hasn't had time to work on it. She was busy working on Dune.
+- David gave an update on the opam-repository work to have ocaml-base-compiler working on Windows and it shouldn't be long before the PR is open. It is confirmed that ocaml-base-compiler will be supporting Windows (some preview version of the fix used ocaml-variants instead) and noted that some `conf-*` packages will have 3 versions instead of 1 due to some windows specific bits (e.g. `g++` has an x86_64 version and a i686 version). This could be improved in the future when cross-compilation is properly supported.
+
+### new issues
+
+TODO
+
+### new PRs
+
+TODO
+
 ## 2024-02-05
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Ambre ([@ElectreAAS](https://github.com/ElectreAAS)), Etienne ([@emillon](https://github.com/emillon)), David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
