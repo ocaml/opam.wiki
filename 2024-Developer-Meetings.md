@@ -4,25 +4,39 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Ambre ([@ElectreAAS](https://github.com/ElectreAAS)), David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
 
+David won't be available next week and might not be able to make it to the meeting until the 11th of March. Meetings on the 26th and 4th might be moved to accommodate him. TBD.
+
 ### opam 2.2
 
-- [#5683](https://github.com/ocaml/opam/issues/5683) (MSYS2 support): Raja hasn't had time to work on it this week. Kate and David proposed to offload to them in a Draft PR as the code is done but only live tests are missing.
-- [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) (tar.gz repos support) Kate hasn't had time to work on it this week. She was busy with testing the first alpha of OCaml 5.2.
-- [#5796](https://github.com/ocaml/opam/pull/5796) (disable Cygwin ACL) Kate hasn't had time to apply the review.
-- [#5793](https://github.com/ocaml/opam/pull/5793) (native Windows symlinks) Kate hasn't had time to apply the review.
-- [#5797](https://github.com/ocaml/opam/pull/5797) (removing env.exe from the list of shells) was approved by everyone and just needs a rebase. It was then merged.
-- [#5794](https://github.com/ocaml/opam/pull/5794) (don't check for cppo) was reviewed by Raja and merged.
-- [#5804](https://github.com/ocaml/opam/issues/5804) (Windows paths appear in Cygwin's .bashrc) nobody was still assigned but there are bigger things to do before beta2 and it looks straightforward to fix.
-- [#5755](https://github.com/ocaml/opam/issues/5755) (weird behaviours of opam tree --test --doc) Ambre hasn't had time to work on it. She was busy working on Dune.
+- [#5683](https://github.com/ocaml/opam/issues/5683) **(MSYS2 support)**: Raja hasn't had time to work on it this week. Kate and David proposed to offload to them in a Draft PR as the code is done but only live tests are missing.
+- [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) **(tar.gz repos support)** Kate hasn't had time to work on it this week. She was busy with testing the first alpha of OCaml 5.2.
+- [#5796](https://github.com/ocaml/opam/pull/5796) **(disable Cygwin ACL)** Kate hasn't had time to apply the review.
+- [#5793](https://github.com/ocaml/opam/pull/5793) **(native Windows symlinks)** Kate hasn't had time to apply the review.
+- [#5797](https://github.com/ocaml/opam/pull/5797) **(removing env.exe from the list of shells)** was approved by everyone and just needs a rebase. It was then merged.
+- [#5794](https://github.com/ocaml/opam/pull/5794) **(don't check for cppo)** was reviewed by Raja and merged.
+- [#5804](https://github.com/ocaml/opam/issues/5804) **(Windows paths appear in Cygwin's .bashrc)** nobody was still assigned but there are bigger things to do before beta2 and it looks straightforward to fix.
+- [#5755](https://github.com/ocaml/opam/issues/5755) **(weird behaviours of opam tree --test --doc)** Ambre hasn't had time to work on it. She was busy working on Dune.
 - David gave an update on the opam-repository work to have ocaml-base-compiler working on Windows and it shouldn't be long before the PR is open. It is confirmed that ocaml-base-compiler will be supporting Windows (some preview version of the fix used ocaml-variants instead) and noted that some `conf-*` packages will have 3 versions instead of 1 due to some windows specific bits (e.g. `g++` has an x86_64 version and a i686 version). This could be improved in the future when cross-compilation is properly supported.
 
 ### new issues
 
-TODO
+- [#5821](https://github.com/ocaml/opam/issues/5821) **(stop magic from happening in OpamFilename)**
+- [#5823](https://github.com/ocaml/opam/issues/5823) **(global last-env)**
+- [#5824](https://github.com/ocaml/opam/issues/5824) **(partial reload on opam update)**
+- [#5825](https://github.com/ocaml/opam/issues/5825) **(speed-up git+file://)**
+- [#5826](https://github.com/ocaml/opam/issues/5826) **(opam admin add-constraint unwanted edits)**
+- [#5827](https://github.com/ocaml/opam/issues/5827) **(opam switch remove instead of rm -rf to remove broken switches)**
+- [#5833](https://github.com/ocaml/opam/issues/5833) **(run cygwin's setup.exe once)**
+- [#5834](https://github.com/ocaml/opam/issues/5834) **(pass extra packages to cygwin's setup.exe)**
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(Git-for-Windows warning displayed several times)**
 
 ### new PRs
 
-TODO
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)**
+- [#5830](https://github.com/ocaml/opam/pull/5830) **(improve cygwin setup.exe)**
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)**
+- [#5828](https://github.com/ocaml/opam/pull/5828) **(do not let Windows show a windowed dialog on missing dlls)**
+- [#5831](https://github.com/ocaml/opam/pull/5831) **(recommend developer mode on Windows)**
 
 ## 2024-02-05
 
