@@ -1,4 +1,4 @@
-**Next meeting: 12/02/2024 14:00 CET**
+**Next meeting: 19/02/2024 14:00 CET**
 
 ## 2024-02-12
 
@@ -20,23 +20,23 @@ David won't be available next week and might not be able to make it to the meeti
 
 ### new issues
 
-- [#5821](https://github.com/ocaml/opam/issues/5821) **(stop magic from happening in OpamFilename)**
-- [#5823](https://github.com/ocaml/opam/issues/5823) **(global last-env)**
-- [#5824](https://github.com/ocaml/opam/issues/5824) **(partial reload on opam update)**
-- [#5825](https://github.com/ocaml/opam/issues/5825) **(speed-up git+file://)**
-- [#5826](https://github.com/ocaml/opam/issues/5826) **(opam admin add-constraint unwanted edits)**
-- [#5827](https://github.com/ocaml/opam/issues/5827) **(opam switch remove instead of rm -rf to remove broken switches)**
-- [#5833](https://github.com/ocaml/opam/issues/5833) **(run cygwin's setup.exe once)**
-- [#5834](https://github.com/ocaml/opam/issues/5834) **(pass extra packages to cygwin's setup.exe)**
-- [#5835](https://github.com/ocaml/opam/issues/5835) **(Git-for-Windows warning displayed several times)**
+- [#5821](https://github.com/ocaml/opam/issues/5821) **(stop magic from happening in OpamFilename)** is from a discussion that happened at the last meeting concerning the internal `OpamFilename` API which we might want to explicitly handle `~/` instead of the opposite currently. This is not slotted for 2.2 at all but we hope to clear this at a future time.
+- [#5823](https://github.com/ocaml/opam/issues/5823) **(global last-env)** opam 2.2.0\~alpha introduced the last-env file in each switch in [#5417](https://github.com/ocaml/opam/pull/5417), however when the user removes a switch the last-env file is removed with it, which is an issue. To remedy this last-env would be global instead. Kate was concerned about the proposal to place it in `/tmp` as this directory is writeable and might be a security risk if a package were to write in it. David points out that the content should match the name (checksum) however this is probably md5 so this is still a security risk. This was slotted before 2.2.0\~rc1 as last-env was added in 2.2.
+- [#5824](https://github.com/ocaml/opam/issues/5824) **(partial reload on opam update)** opam update already diffs between the preview state and the new one so it would be a big performance improvement to only reload the content of the files that have changed instead of re-reading the repository once again, this is relevant on Windows in particular. While this is not strictly to be done before 2.2.0, this was slotted to do before 2.2.0~rc1 because David pointed out that we should at least show a message indicating that opam is doing something as some users might misunderstand the time this takes to be opam crashing.
+- [#5825](https://github.com/ocaml/opam/issues/5825) **(speed-up git+file://)** TOWRITE
+- [#5826](https://github.com/ocaml/opam/issues/5826) **(opam admin add-constraint unwanted edits)** TOWRITE
+- [#5827](https://github.com/ocaml/opam/issues/5827) **(opam switch remove instead of rm -rf to remove broken switches)** TOWRITE
+- [#5833](https://github.com/ocaml/opam/issues/5833) **(run cygwin's setup.exe once)** TOWRITE
+- [#5834](https://github.com/ocaml/opam/issues/5834) **(pass extra packages to cygwin's setup.exe)** TOWRITE
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(Git-for-Windows warning displayed several times)** TOWRITE
 
 ### new PRs
 
-- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)**
-- [#5830](https://github.com/ocaml/opam/pull/5830) **(improve cygwin setup.exe)**
-- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)**
-- [#5828](https://github.com/ocaml/opam/pull/5828) **(do not let Windows show a windowed dialog on missing dlls)**
-- [#5831](https://github.com/ocaml/opam/pull/5831) **(recommend developer mode on Windows)**
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** TOWRITE
+- [#5830](https://github.com/ocaml/opam/pull/5830) **(improve cygwin setup.exe)** TOWRITE
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** TOWRITE
+- [#5828](https://github.com/ocaml/opam/pull/5828) **(do not let Windows show a windowed dialog on missing dlls)** TOWRITE
+- [#5831](https://github.com/ocaml/opam/pull/5831) **(recommend developer mode on Windows)** TOWRITE
 
 ## 2024-02-05
 
