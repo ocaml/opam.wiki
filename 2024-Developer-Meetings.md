@@ -32,8 +32,8 @@ David won't be available next week and might not be able to make it to the meeti
 
 ### new PRs
 
-- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** TOWRITE
-- [#5830](https://github.com/ocaml/opam/pull/5830) **(improve cygwin setup.exe)** TOWRITE
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** the `sys-ocaml-*` variables were added a long time ago for the Windows support and are using cygwin shell to parse the output of `ocamlc -config`. However cygwin shell is fairly slow and using cmd instead is much faster. Instead of using a pipe with Cmd it is easier to use `ocamlc -config-var` directly. However this is an OCaml >= 4.08 feature but David points out that older compilers work very poorly on Windows anyway so this is totally fine to do. David also needed the `system` variable for his work on the opam-repository support so it was added there. Kate points-out that the `system` variable before OCaml 5.0 is badly defined and prone to issues, however we might be able to unify the values afterwards in opam for our purpose. Kate also noted that we could add all the config variables directly in the future. This is required for the opam-repository support thus it was slotted for beta2.
+- [#5830](https://github.com/ocaml/opam/pull/5830) **(improve cygwin setup.exe)** is a straightforward small tweak to the internal cygwin install. It is not urgent but it is already done so it was slotted to do before `2.2.0~rc1`.
 - [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** TOWRITE
 - [#5828](https://github.com/ocaml/opam/pull/5828) **(do not let Windows show a windowed dialog on missing dlls)** TOWRITE
 - [#5831](https://github.com/ocaml/opam/pull/5831) **(recommend developer mode on Windows)** TOWRITE
