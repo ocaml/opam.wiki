@@ -1,4 +1,32 @@
-**Next meeting: 19/02/2024 14:00 CET**
+**Next meeting: 26/02/2024 14:00 CET**
+
+## 2024-02-19
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Raja ([@rjbou](https://github.com/rjbou)), Leandro ([@leostera](https://github.com/leostera))
+
+### opam 2.2
+
+- [#5683](https://github.com/ocaml/opam/issues/5683) **(MSYS2 support)**: Raja opened the PR. Kate tested it briefly and it seemed to work. Kate suggested to detect msys2 automatically when giving e.g. `C:\msys64` and use `<prefix>\usr` instead of simply `<prefix>`. It was also suggested to automatically populate the package manager command option when msys2 is detected. Raja will do the changes.
+- [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) **(tar.gz repos support)** Kate hasn't had time to work on it this week again. If this continues the work could be handed over to Raja next week or otherwise moved to a future `2.2.0~beta3`.
+- [#5793](https://github.com/ocaml/opam/pull/5793) **(native Windows symlinks)** Kate rewrote it. It needs some testing but it otherwise looks fine. Raja offered to have a look.
+- [#5841](https://github.com/ocaml/opam/issues/5841) **(Windows paths appear in Cygwin's .bashrc)** Kate opened the PR, Raja modified to use cygpath and Kate made it use `Lazy`. Kate is wondering if cygpath was doing any transformations that could clash with the single quotes added here. Raja will have a look.
+- [#5802](https://github.com/ocaml/opam/pull/5802) **(fix fish integration)** Raja hasn't had time to review it.
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** is a draft PR by David who isn't there today so we'll talk about it next week.
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** is a draft PR by David who isn't there today so we'll talk about it next week.
+- [#5834](https://github.com/ocaml/opam/issues/5834) **(pass extra packages to cygwin's setup.exe)** no-one is assigned to it but this is fairly trivial work and will get done when one of us has some spare time.
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(Git-for-Windows warning displayed several times)** no-one is assigned to it but this is fairly trivial work and will get done when one of us has some spare time.
+- [#5848](https://github.com/ocaml/opam/pull/5848) **(fix handling of git-location in opamrc)** looks good and was reviewed on the spot by Kate. Raja will rebase it and change uses of `init config file` by `opamrc`.
+
+### new issues
+
+- [#2715](https://github.com/ocaml/opam/issues/2715) **(buggy behaviour when disk is full)** a new comment was added and none of us understand how the file descriptors ended up being tangled this way.
+- [#5836](https://github.com/ocaml/opam/issues/5836) **(Package variables in depexts)** looks like reasonable feature request to do after 2.2.0.
+- [#5838](https://github.com/ocaml/opam/issues/5838) **(env revert not working on Windows)** looks annoying and we'll wait for David's return next week to discuss that again
+- [#5839](https://github.com/ocaml/opam/issues/5839) **(cygwin depexts do not fail on missing pkgs)** we might have to parse the output of the package manager. Kate wondered if this also happens if case of failure to download the package or if it's just for missing package. In which case Raja wondered if we could try again to detect all available packages in advance. This was slotted to do before `2.2.0~rc`
+
+### new PRs
+
+- [#5840](https://github.com/ocaml/opam/pull/5840) **(packages with `+` in their name should not have been allowed)** this is a fairly tricky issue brought up by David in [opam-file-format#59](https://github.com/ocaml/opam-file-format/issues/59) in which the `+` character should not have been allowed in the opam syntax as it clashes with the `{pkg1+pkg2:var}` syntax. `+` is forbidden as name in the documentation. Kate wondered if instead we could allow `+` in the name but make the filter syntax parseable somehow. Alpha proposed to use some sort of URL-like formatting. Kate and Raja will try to test what is possible and will report back next week.
 
 ## 2024-02-12
 
