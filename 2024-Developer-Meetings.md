@@ -1,4 +1,29 @@
-**Next meeting: 26/02/2024 14:00 CET**
+**Next meeting: 04/03/2024 14:00 CET**
+
+## 2024-02-26
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Alpha ([@moyodiallo](https://github.com/moyodiallo)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2
+
+- [#5683](https://github.com/ocaml/opam/issues/5683) **(MSYS2 support)**: Raja hasn't had time to work on it this week.
+- [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) **(tar.gz repos support)** Kate hasn't had time to work on it this week again. The WIP branch was shown and the changes needed and TODOs were exposed. Kate should have time to work on it in a couple weeks again so this might have to be moved to beta3.
+- [#5802](https://github.com/ocaml/opam/pull/5802) **(fix fish integration)** Raja reviewed it, added some tests and discovered more bugs with fish.
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** Raja will ask David what to do about this. This is required for beta2.
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** Raja will ask David what to do about this. This is required for beta2.
+- [#5834](https://github.com/ocaml/opam/issues/5834) **(pass extra packages to cygwin's setup.exe)** might be moved to beta3
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(Git-for-Windows warning displayed several times)** might be moved to beta3
+- [#5400](https://github.com/ocaml/opam/pull/5400) **(patch --> git apply)** was discussed at the [future of opam-repository meeting](https://discuss.ocaml.org/t/discussions-on-the-future-of-the-opam-repository/13898) and it is needed as soon as possible in 2.1.6 and beta2 so that as much possible as possible get it and do not get an error if packages get removed from opam-repository. Looks good for Raja but would like David to give a review.
+- [#5061](https://github.com/ocaml/opam/issues/5061) **(opam source --dev uses shallow clone)** is actually a 2.2 regression and was moved to be done before the RC. There might also be an issue with caching – where the repositories might not be cached at all – that we need to check.
+- [#5840](https://github.com/ocaml/opam/pull/5840) **('+' in package names clashes with opam syntax)** Kate had an idea to get filters working. She exposed it to Raja who agreed it might be one of the only solution. Kate hopes to expose it to David next week.
+
+### new issues
+
+- [#5851](https://github.com/ocaml/opam/issues/5851) **(ideas to improve the documentation around repositories)** the documentation isn't clear on what is optional for a repository to be a repository and could be improved.
+- [#5853](https://github.com/ocaml/opam/issues/5853) **(shadowing uname breaks opam)** while opam could create a custom C stub to use `uname(2)` (such as in [#4274](https://github.com/ocaml/opam/pull/4274)) to fix this specific errors with uname, this wouldn't be the only breakage in such an environment and we expect users to provide a consistent environment via PATH. Kate will reply to them and close the issue.
+- [#5854](https://github.com/ocaml/opam/issues/5854) **(fish is broken on windows)** is one of the issue previously discussed while reviewing [#5802](https://github.com/ocaml/opam/pull/5802)
+- [#5855](https://github.com/ocaml/opam/issues/5855) **(autopin should have ?with_version)** is a hole in the API that Kate discovered while working on [opam-build](https://github.com/kit-ty-kate/opam-build). She isn't using autopin anymore and went the more lower-level way instead using `OpamSwitchState.update_pin` and `OpamSwitchAction.write_selections` which seems to be much faster and what she wanted anyway.
+- [#5856](https://github.com/ocaml/opam/issues/5856) **(make cold does not honour -j)** -j without argument is used by default and it might be better to use the equivalent of `-j$(nproc)` to avoid stressing smaller machines too much. However for the issue at hand of not honouring `-j` given in argument this should probably be done before the release of 2.2 as more people might use `make cold` to build opam themselves on Windows. This was slotted to do before 2.2.0~rc.
 
 ## 2024-02-19
 
