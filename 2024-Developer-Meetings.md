@@ -6,7 +6,7 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 ### opam 2.2
 
-- [#5683](https://github.com/ocaml/opam/issues/5683) **(MSYS2 support)**: LGTM, merged.
+- [#5683](https://github.com/ocaml/opam/issues/5683) **(MSYS2 support)** was tested by Kate and merged right away.
 - [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) **(tar.gz repos support)** Kate hasn't had time to work on it this week again. Was moved to to before the RC.
 - [#5802](https://github.com/ocaml/opam/pull/5802) **(fix fish integration)** Ambre split the original PR into several ones [#5864](https://github.com/ocaml/opam/pull/5864) was reviewed right away
 - [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** David said this is ready to be reviewed and just need to update the tests. Was undrafted and marked for review.
