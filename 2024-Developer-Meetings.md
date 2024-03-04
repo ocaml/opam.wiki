@@ -1,4 +1,34 @@
-**Next meeting: 04/03/2024 14:00 CET**
+**Next meeting: 11/03/2024 14:00 CET**
+
+## 2024-03-04
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Leandro ([@leostera](https://github.com/leostera)), Ambre ([@ElectreAAS](https://github.com/ElectreAAS)), David ([@dra27](https://github.com/dra27))
+
+### opam 2.2
+
+- [#5683](https://github.com/ocaml/opam/issues/5683) **(MSYS2 support)**: LGTM, merged.
+- [#5741](https://github.com/ocaml/opam/issues/5741) & [#5648](https://github.com/ocaml/opam/issues/5648) **(tar.gz repos support)** Kate hasn't had time to work on it this week again. Was moved to to before the RC.
+- [#5802](https://github.com/ocaml/opam/pull/5802) **(fix fish integration)** Ambre split the original PR into several ones [#5864](https://github.com/ocaml/opam/pull/5864) was reviewed right away
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** David said this is ready to be reviewed and just need to update the tests. Was undrafted and marked for review.
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** David says the code is missing some parts. We'll discuss it again next meeting.
+- [#5834](https://github.com/ocaml/opam/issues/5834) **(pass extra packages to cygwin's setup.exe)** was moved to do before the RC
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(Git-for-Windows warning displayed several times)** was moved to do before the RC
+- [#5400](https://github.com/ocaml/opam/pull/5400) **(patch --> git apply)** David reviewed it and it was marked as ready to be merged.
+- [#5840](https://github.com/ocaml/opam/pull/5840) **('+' in package names clashes with opam syntax)** The idea was presented to David who was onboard with the idea.
+- [#5862](https://github.com/ocaml/opam/pull/5862) **(rm deprecated function SHGetFolderPath on Windows)** David reviewed it and it was marked as ready to merge.
+- [#5861](https://github.com/ocaml/opam/issues/5861) **(unicode characters makes dune&opam fail)** Kate spent half of last week debug 3 different critical bugs in Cygwin and Dune/Spawn ([ocaml/dune#10180](https://github.com/ocaml/dune/issues/10180) and [cygwin#255561](https://cygwin.com/pipermail/cygwin/2024-February/255561.html)) and one of the output was this PR that gets rid of a deprecated function on Windows. A note was also added in the project to wait for dune 3.14.1 to release opam `2.2.0~beta2` as the number of people with unicode characters in their name is quite a bit higher on Windows and the current version of dune is corrupting some of the Windows internal environment which in turns makes opam fail.
+
+### new issues
+
+- [#5857](https://github.com/ocaml/opam/issues/5857) TOWRITE
+- [#5859](https://github.com/ocaml/opam/issues/5859) TOWRITE
+- [#5860](https://github.com/ocaml/opam/issues/5860) TOWRITE
+- [#5863](https://github.com/ocaml/opam/issues/5863) TOWRITE
+
+### new PRs
+
+- [#5858](https://github.com/ocaml/opam/pull/5858) TOWRITE
+- [#5865](https://github.com/ocaml/opam/pull/5865) TOWRITE
 
 ## 2024-02-26
 
