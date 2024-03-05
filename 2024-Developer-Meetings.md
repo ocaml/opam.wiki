@@ -27,8 +27,8 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 ### new PRs
 
-- [#5858](https://github.com/ocaml/opam/pull/5858) **(improve CONTRIBUTING.md)** 
-- [#5865](https://github.com/ocaml/opam/pull/5865) **(don't silence errors in shell init scripts)**
+- [#5858](https://github.com/ocaml/opam/pull/5858) **(improve CONTRIBUTING.md)** is an idea from Leandro to make it simpler for new or external contributors to contribute to the opam codebase. Raja did a review, Kate will look at it and try to improve it further.
+- [#5865](https://github.com/ocaml/opam/pull/5865) **(don't silence errors in shell init scripts)** Kate isn't sure we want that. For example if a syntax gets deprecated, every prompt would output a warning. The PR was left open to leave more time to think about it.
 
 ## 2024-02-26
 
