@@ -20,15 +20,15 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 ### new issues
 
-- [#5857](https://github.com/ocaml/opam/issues/5857) TOWRITE
-- [#5859](https://github.com/ocaml/opam/issues/5859) TOWRITE
-- [#5860](https://github.com/ocaml/opam/issues/5860) TOWRITE
-- [#5863](https://github.com/ocaml/opam/issues/5863) TOWRITE
+- [#5857](https://github.com/ocaml/opam/issues/5857) **(wishlist for opam lock)**
+- [#5859](https://github.com/ocaml/opam/issues/5859) **(make lib-pkg fails)** the lib-pkg target isn't being used and is broken. Kate made a case for [#5494](https://github.com/ocaml/opam/pull/5494) (the fix, removing the *-pkg targets) to be merged before the RC, David agreed.
+- [#5860](https://github.com/ocaml/opam/issues/5860) **(melange specific flag/depopt)** Kate had already answered. David pointed out that with the depopt solution, the variable isn't necessary anymore.
+- [#5863](https://github.com/ocaml/opam/issues/5863) **(failure when using the temporary opam-repository for windows)**
 
 ### new PRs
 
-- [#5858](https://github.com/ocaml/opam/pull/5858) TOWRITE
-- [#5865](https://github.com/ocaml/opam/pull/5865) TOWRITE
+- [#5858](https://github.com/ocaml/opam/pull/5858) **(improve CONTRIBUTING.md)**
+- [#5865](https://github.com/ocaml/opam/pull/5865) **(don't silence errors in shell init scripts)**
 
 ## 2024-02-26
 
