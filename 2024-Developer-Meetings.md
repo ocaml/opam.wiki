@@ -24,8 +24,12 @@ Modulo Dune 3.14.1 and Cygwin 3.5.2 everything seems to be mostly ready for `2.2
 
 ### new PRs
 
-- [#5870](https://github.com/ocaml/opam/pull/5870) **(opam 2.1.6)** TOWRITE
-- [#5877](https://github.com/ocaml/opam/pull/5877) **(speedup opam using domainslib)** TOWRITE
+- [#5870](https://github.com/ocaml/opam/pull/5870) **(opam 2.1.6)** The proposed changes look good. However we should give a little more time for the change to use git apply to be more wildly tested. It was proposed to wait one week after the release of 2.2.0~beta2 to release 2.1.6. That idea made consensus.
+- [#5877](https://github.com/ocaml/opam/pull/5877) **(speedup opam using domainslib)** The proposed changes look good and are very welcome. Kate would like to double-check the 40% speedup claim as she got bitten in the past when benchmarking opam built with 4.14 and 5.0 in [#5518](https://github.com/ocaml/opam/pull/5518). Since most of the PR consists of passing and adding `~task_pool` parameters, Raja wondered if instead the thread pool could be moved as part of `OpamStateConfig`'s global variable. This way the amount of change to the API would be reduced by quite a lot. Kate wondered by how much the changes to dose3 speeds up opam. Kate would also like for someone more familiar with multicore-ocaml to review this work when it's ready.
+
+### Misc
+
+Kate and Raja continued last week's discussion after the meeting about [#5857](https://github.com/ocaml/opam/issues/5857) **(wishlist for opam lock)**. TOWRITE
 
 ## 2024-03-04
 
