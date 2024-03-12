@@ -17,11 +17,15 @@ Modulo Dune 3.14.1 and Cygwin 3.5.2 everything seems to be mostly ready for `2.2
 
 ### new issues
 
-- TOWRITE
+- [#5875](https://github.com/ocaml/opam/issues/5875) **(bad gateway on opam.ocaml.org over the weekend)** this issue has been fixed by the ocaml.org team over the weekend. Kate opened [#5876](https://github.com/ocaml/opam/pull/5876) to make sure people know where to send bugreports next time there is an issue on the website.
+- [#5872](https://github.com/ocaml/opam/issues/5872) **(having ocamlopt in /usr/bin breaks when installing a bytecode-only compiler)** Kate and Arthur talked about it previously. It is mostly a build-system specific issue, however Kate wondered if a warning could be issued by opam if it detects ocamlopt in PATH but only ocamlc in the switch. Raja pointed out that this would be against the idea of opam being OCaml agnostic.
+- [#5873](https://github.com/ocaml/opam/issues/5873) **(Failure trying to install OCaml 4.11 on Windows)** Kate asked David if the plan for the compiler includes 4.11 and the answer was yes but later. David answered to the ticket.
+- [#5873](https://github.com/ocaml/opam/issues/5873) **(should opam deprecate use of git://)** Raja made the case for showing a warning during lint check. Kate argued that git:// are still used by smaller git servers and work just fine. David pointed out that we could simply test if the `dev-repo` is available by simply cloning it when using `opam lint --check-upstream`. That idea made consensus.
 
 ### new PRs
 
-- TOWRITE
+- [#5870](https://github.com/ocaml/opam/pull/5870) **(opam 2.1.6)** TOWRITE
+- [#5877](https://github.com/ocaml/opam/pull/5877) **(speedup opam using domainslib)** TOWRITE
 
 ## 2024-03-04
 
