@@ -29,7 +29,15 @@ Modulo Dune 3.14.1 and Cygwin 3.5.2 everything seems to be mostly ready for `2.2
 
 ### Misc
 
-Kate and Raja continued last week's discussion after the meeting about [#5857](https://github.com/ocaml/opam/issues/5857) **(wishlist for opam lock)**. TOWRITE
+Kate and Raja continued last week's discussion after the meeting about [#5857](https://github.com/ocaml/opam/issues/5857) **(wishlist for opam lock)**. Kate pushed for having the list of repositories as a field in lock files, Raja was not convinced. One of the problems with that is that https repositories do not currently have a set state contrary to git. Kate wondered if we could use the `stamp: "<hash>"` field from opam.ocaml.org in combination with the `upstream` field to recreate the source git repository at a set commit, that would fix the issue for opam.ocaml.org at the very least and for everyone else they would need to add this field or switch to a git repository, which sounds reasonable.
+
+One other issue is that installing several locked packages would end up with a proliferation of repository and make opam update very slow. Kate wondered if we could leverage git. If we clone the source repository, all of its git commits should be available, so opam could call `git show <revision>:path/to/opam` and get the state of the packages at a given revision and make them an opam pin when installing the locked package whose value would be the opam file at said hash. However there needs to be a way in the pinned package to retrace the source of the package for `opam lock` to be reproducible.
+
+Use of a future `revision` field has been discussed too, however it would not be useful in this context because there would be no programmatic enforcement of the use of revisions when modifying a package in an opam-repository.
+
+The opam switch export format could be a place of experiment and test a new `repositories` field as the current lock file format reuses the full opam file format and it's harder to change.
+
+Overall we agreed that opam lock is not strictly reproducible, it would need to store the list of the current repositories at their current hashes for that to be the case. We explored the several possibilities to perform that using a new format for opam lock in the future.
 
 ## 2024-03-04
 
