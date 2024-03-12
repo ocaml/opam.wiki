@@ -1,4 +1,27 @@
-**Next meeting: 11/03/2024 14:00 CET**
+**Next meeting: 18/03/2024 14:00 CET**
+
+## 2024-03-04
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), David ([@dra27](https://github.com/dra27)), Alpha ([@moyodiallo](https://github.com/moyodiallo))
+
+### opam 2.2
+
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** is pretty much ready. David and Raja want to move the definitions to OpamEnv before merging. Kate will do it.
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** David is actively working on it.
+- [#5840](https://github.com/ocaml/opam/pull/5840) **('+' in package names clashes with opam syntax)** is good to go for David. Raja would like to review it before merge.
+- [#5861](https://github.com/ocaml/opam/issues/5861) **(unicode characters makes dune&opam fail)** the release of dune 3.14.1 is on its way and should happen some time this week.
+- Cygwin 3.5.2 **(release of cygwin fixing the regressions making it impossible to compile OCaml)** Kate sent an email to the Cygwin maintainers to ask when they think the next release of Cygwin would be, but realized too late it should have been sent instead to the mailing-list. She'll send an email to the mailing-list promptly.
+- [#5061](https://github.com/ocaml/opam/issues/5061) **(git source --dev changed to use --depth=1)** Alpha had a chat with Kate last week asking for tasks to do that could help learn about the opam codebase. Kate looked around in tasks to do before the RC and [#5061](https://github.com/ocaml/opam/issues/5061) seemed like an easy enough task which also happens to be reasonably deep inside the codebase to help learn it. Alpha agreed, assigned himself the issue and started working on it. Kate and Raja emphasized that any questions or requests are most welcome.
+
+Modulo Dune 3.14.1 and Cygwin 3.5.2 everything seems to be mostly ready for `2.2.0~beta2` so we anticipate a release soon. Kate wondered if we should start planning for beta3, but after reflection it seems slightly too early for that. David wondered if the release should be the first one to get rid of opam-repository-mingw. Instead we could point to the branch on which the PR adding the compilers support for Windows to opam-repository is, to make sure the PR is usable for everyone and that we are not missing anything, in hope to avoid as little changes as possible for the compiler packages (which would sadly require a rebuild for everyone, even if you're not using Windows)
+
+### new issues
+
+- TOWRITE
+
+### new PRs
+
+- TOWRITE
 
 ## 2024-03-04
 
