@@ -1,6 +1,6 @@
 **Next meeting: 18/03/2024 14:00 CET**
 
-## 2024-03-04
+## 2024-03-11
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), David ([@dra27](https://github.com/dra27)), Alpha ([@moyodiallo](https://github.com/moyodiallo))
 
