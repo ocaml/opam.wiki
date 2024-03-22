@@ -14,14 +14,14 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 ### new issues
 
-- [#5881](https://github.com/ocaml/opam/issues/5881) **(record git commit of pin-depends in lockfiles)** TOWRITE
-- [#5884](https://github.com/ocaml/opam/issues/5884) **(gradually cleanup build directory)** TOWRITE
-- [#5886](https://github.com/ocaml/opam/issues/5886) **(check patches during opam lint --check-upstream)** TOWRITE
+- [#5881](https://github.com/ocaml/opam/issues/5881) **(record git commit of pin-depends in lockfiles)** it looks like a genuine bug and this could be the new behaviour without even having to add an option.
+- [#5884](https://github.com/ocaml/opam/issues/5884) **(gradually cleanup build directory)** Kate will implement this at some point in the future for opam 2.3. We discussed what should `<pkg>:build` become and we're not sure what its original intent was given its current behaviour. We could implement a check to see if this variable is used and not delete the directory if that's the case, but users could still use `opam var <pkg>:build` somewhere in the build. Removing each directories sequentially after the install could be a solution to not have to deal with this variable.
+- [#5886](https://github.com/ocaml/opam/issues/5886) **(check patches during opam lint --check-upstream)** the feature request sounds good on its own, however after some discussion we discovered [#5400](https://github.com/ocaml/opam/pull/5400) caused a lot more issues than expected. Kate will look into it urgently as it is central for both 2.2.0~beta2, 2.1.6 and the [future changes to opam-repository](https://github.com/ocaml/opam-repository/issues/23789).
 
 ### new PRs
 
-- [#5879](https://github.com/ocaml/opam/pull/5879) **(support avoid-version with 0install)** TOWRITE
-- [#5883](https://github.com/ocaml/opam/pull/5883) **(UI improvement for Windows)** TOWRITE
+- [#5879](https://github.com/ocaml/opam/pull/5879) **(support avoid-version with 0install)** needs someone to have a look at the linked PR in opam-0install again. This is not urgent and can be done later.
+- [#5883](https://github.com/ocaml/opam/pull/5883) **(UI improvement for Windows)** At least part of this PR would be nice to have for opam 2.2, as extraction of tarballs is slower on Windows and showing what is happening would make so that users do not wonder if opam crashed every 5 seconds. This was added to list of things to do before the 2.2.0~rc1.
 
 ### Misc
 
