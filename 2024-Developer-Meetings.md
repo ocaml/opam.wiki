@@ -4,17 +4,29 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), David ([@dra27](https://github.com/dra27)), Alpha ([@moyodiallo](https://github.com/moyodiallo))
 
-### opam 2.2
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-TOWRITE
-
-### new PRs
-
-TOWRITE
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** Raja did a review and will do the modifications during the week.
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** David is hoping to finish it soon.
+- [#5840](https://github.com/ocaml/opam/pull/5840) **('+' in package names clashes with opam syntax)** Raja will do a review this week.
+- Cygwin 3.5.2 **(release of cygwin fixing the regressions making it impossible to compile OCaml)** there was a commit in the 3.5 branch this week and we're all hoping for a release sometime next week. If that doesn't happen we can always specifically require an older version of Cygwin when installing cygwin internally and do an announcement for users who will use an external cygwin.
+- [#5061](https://github.com/ocaml/opam/issues/5061) **(git source --dev changed to use --depth=1)** Alpha is almost done and asked a few questions regarding the new expected behaviour of opam source and the internals of the opam-repository library.
 
 ### new issues
 
-TOWRITE
+- [#5881](https://github.com/ocaml/opam/issues/5881) **(record git commit of pin-depends in lockfiles)** TOWRITE
+- [#5884](https://github.com/ocaml/opam/issues/5884) **(gradually cleanup build directory)** TOWRITE
+- [#5886](https://github.com/ocaml/opam/issues/5886) **(check patches during opam lint --check-upstream)** TOWRITE
+
+### new PRs
+
+- [#5879](https://github.com/ocaml/opam/pull/5879) **(support avoid-version with 0install)** TOWRITE
+- [#5883](https://github.com/ocaml/opam/pull/5883) **(UI improvement for Windows)** TOWRITE
+
+### Misc
+
+Raja wondered if we should enforce a code indentation to avoid unrelated diffs in external contributors' PRs and make the indentation more coherent for ourselves. She opened [#5889](https://github.com/ocaml/opam/issues/5889) to track that.
+She also wondered if the `OpamClient` module should be split at some point since that module is particularly big and contains different sections that could be separated. She opened [#5890](https://github.com/ocaml/opam/issues/5890) to track that.
 
 ## 2024-03-11
 
