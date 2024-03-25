@@ -6,11 +6,24 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-TOWRITE
+- [#5829](https://github.com/ocaml/opam/pull/5829) **(improve and add missing `sys-ocaml-*` variables on Windows)** Raja applied some changes (test, formatting), David will take a look and it should be good to go.
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** David is hoping to have the PR updated in the next couple of days
+- [#5840](https://github.com/ocaml/opam/pull/5840) **('+' in package names clashes with opam syntax)** Raja reviewed it, there are a couple of changes to be done. She volunteered to do them.
+- Cygwin 3.5.2 **(release of cygwin fixing the regressions making it impossible to compile OCaml)** there has been one commit this week. Kate noted that the main Cygwin maintainer seems to release every Tuesday so she's hoping it will be released tomorrow. 
+- [#5061](https://github.com/ocaml/opam/issues/5061) **(git source --dev changed to use --depth=1)** Alpha almost finished, there is just one more test to add and change their order so that the changes can be better seen in the git history, then Raja will review it and it should be good to go.
+
+If all goes well we're on track to release 2.2.0~beta2 this week.
+
+Kate is planning to work on a fix for [#5741](https://github.com/ocaml/opam/issues/5741)/[#5648](https://github.com/ocaml/opam/issues/5648) **(use ocaml-tar to speedup opam update on Windows)** and she's hopping to be able to open a draft PR by next week.
 
 ### new PRs
 
-TOWRITE
+* 3 possible fixes for the issue described in [#5891](https://github.com/ocaml/opam/pull/5891) **(revert use of git apply to apply patches)**:
+  * [#5893](https://github.com/ocaml/opam/pull/5893) **(detect if the patch command is GNU patch)** could be reasonable to have in 2.1.6 but there are concerns on whether or not this is future proof (e.g. different distros could change the name given by `patch --version`). We also wondered if we should check for the version number to fix [#3782](https://github.com/ocaml/opam/issues/3782) but it doesn't seem worth it as the issue itself is non-critical and it would complexify an already brittle check.
+  * [#5894](https://github.com/ocaml/opam/pull/5894) **(use git diff instead of the system diff command)** TOWRITE
+  * [#5892](https://github.com/ocaml/opam/pull/5892) **(use ocaml-patch)** TOWRITE
+
+Since we want some kind of fix for this for 2.1.6, we would like to release it in 2.2.0~beta2 so that it gets as much time for testing as possible. Kate will work on finishing up [#5892](https://github.com/ocaml/opam/pull/5892) **(use ocaml-patch)** this week and release a new version of ocaml-patch.
 
 ## 2024-03-19
 
