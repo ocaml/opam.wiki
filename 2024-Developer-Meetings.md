@@ -1,4 +1,24 @@
-**Next meeting: 02/04/2024 15:00 CET**
+**Next meeting: 08/04/2024 14:00 CET**
+
+## 2024-04-02
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
+
+TOWRITE
+
+### new PRs
+
+TOWRITE
+
+### new issues
+
+TOWRITE
+
+### Misc
+
+TOWRITE
 
 ## 2024-03-25
 
