@@ -11,7 +11,7 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 - [#5840](https://github.com/ocaml/opam/pull/5840) **('+' in package names clashes with opam syntax)** is currently being rebased by Raja and will be merged after.
 - [#5061](https://github.com/ocaml/opam/issues/5061) **(git source --dev changed to use --depth=1)** Raja did a review and the PR needs some changes. We wondered if `?full_fetch` should be passed explicitly or omitted. No consensus on that was found.
 
-Kate spent most of last week working on [#5892](https://github.com/ocaml/opam/pull/5892) **(use ocaml-patch instead of GNU patch)**, however it is too drastic of a change to be integrated into 2.1.6, so instead we could use [#5893](https://github.com/ocaml/opam/pull/5893) **(warn if GNU patch isn't found)** as a stop gap for 2.2.0~beta2 and 2.1.6, then think about [#5892](https://github.com/ocaml/opam/pull/5892) again for 2.2 because [#5741](https://github.com/ocaml/opam/issues/5741) **(opam update takes 10mins on Windows)** (slotted for 2.2) requires an OCaml diff implementation anyway.
+Kate spent most of last week working on [#5892](https://github.com/ocaml/opam/pull/5892) **(use ocaml-patch instead of GNU patch)**. However it is too drastic of a change to be integrated into 2.1.6, so instead we could use [#5893](https://github.com/ocaml/opam/pull/5893) **(warn if GNU patch isn't found)** as a stop gap for 2.2.0~beta2 and 2.1.6, then think about [#5892](https://github.com/ocaml/opam/pull/5892) again for 2.2 because [#5741](https://github.com/ocaml/opam/issues/5741) **(opam update takes 10mins on Windows)** (slotted for 2.2) requires an OCaml diff implementation anyway.
 
 ### new PRs
 
@@ -21,7 +21,7 @@ Kate spent most of last week working on [#5892](https://github.com/ocaml/opam/pu
 
 ### new issues
 
-* [#5898](https://github.com/ocaml/opam/issues/5898) **(no newline at the end of lock files)** is an issue also observed in opam-publish. Kate believes it changed with the introduction of opam-file-format's `FullPos` submodule in [#4298](https://github.com/ocaml/opam/pull/4298) but isn't sure.
+* [#5898](https://github.com/ocaml/opam/issues/5898) **(no newline at the end of lock files)** is an issue also observed in opam-publish. Kate believes it changed with the introduction of opam-file-format's `FullPos` submodule in [#4298](https://github.com/ocaml/opam/pull/4298) but isn't sure. Raja thought that it could be [#4302](https://github.com/ocaml/opam/pull/4302) that introduced it, as lock uses *with preserved format* write function. A check need to be done.
 * [#5901](https://github.com/ocaml/opam/issues/5901) **(mention log/-vv/--debug on failing commands)** is a common ask from us when someone submit a bug-report so mentioning these debug options seem like a good idea, however it should be concise enough to avoid bloating the output.
 * [#5902](https://github.com/ocaml/opam/issues/5902) **(a potential issue with git caching to debug)** is a split from [#5061](https://github.com/ocaml/opam/issues/5061) to be tracked independently.
 
