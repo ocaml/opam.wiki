@@ -6,19 +6,28 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-TOWRITE
+- Cygwin 3.5.2 **(release of cygwin fixing the regressions making it impossible to compile OCaml)** 3.5.2 wasn't released last month. We might send another email to the cygwin mailing-list as locking the version of cygwin for the internal cygwin doesn't seem to work. Kate noticed that we're not really saying the internal version of Cygwin is highly recommended so she opened [#5903](https://github.com/ocaml/opam/pull/5903) to make that clearer.
+- [#5832](https://github.com/ocaml/opam/pull/5832) **(find a better place for the Cygwin directory in PATH)** is waiting for a review from Raja
+- [#5840](https://github.com/ocaml/opam/pull/5840) **('+' in package names clashes with opam syntax)** is currently being rebased by Raja and will be merged after.
+- [#5061](https://github.com/ocaml/opam/issues/5061) **(git source --dev changed to use --depth=1)** Raja did a review and the PR needs some changes. We wondered if `?full_fetch` should be passed explicitly or omitted. No consensus on that was found.
+
+Kate spent most of last week working on [#5892](https://github.com/ocaml/opam/pull/5892) **(use ocaml-patch instead of GNU patch)**, however it is too drastic of a change to be integrated into 2.1.6, so instead we could use [#5893](https://github.com/ocaml/opam/pull/5893) **(warn if GNU patch isn't found)** as a stop gap for 2.2.0~beta2 and 2.1.6, then think about [#5892](https://github.com/ocaml/opam/pull/5892) again for 2.2 because [#5741](https://github.com/ocaml/opam/issues/5741) **(opam update takes 10mins on Windows)** (slotted for 2.2) requires an OCaml diff implementation anyway.
 
 ### new PRs
 
-TOWRITE
+* [#5900](https://github.com/ocaml/opam/pull/5900) **(benchmark OpamSystem.read)** this change is required to show the result of [#5896](https://github.com/ocaml/opam/pull/5896) **(speedup OpamSystem.read)**. This was reviewed and merged right away.
+* [#5899](https://github.com/ocaml/opam/pull/5899) **(disable Software Heritage fallback)** was discussed in the past and was planned to do before the 2.2 release. The change is a one-liner so it was reviewed and merged right away.
+* [#5896](https://github.com/ocaml/opam/pull/5896) **(speedup OpamSystem.read)** is required for [#5892](https://github.com/ocaml/opam/pull/5892) **(use ocaml-patch instead of GNU patch)** so the new diff implementation doesn't loose too much performance compared to GNU diff. We discussed different options as the code in its current form isn't thread-safe. Further performance analysis showed a 10% speedup using the thread-unsafe code, 8% when using a fixed size buffer and no intermediate bytes buffer and no improvement using `in_channel_length`.
 
 ### new issues
 
-TOWRITE
+* [#5898](https://github.com/ocaml/opam/issues/5898) **(no newline at the end of lock files)** is an issue also observed in opam-publish. Kate believes it changed with the introduction of opam-file-format's `FullPos` submodule in [#4298](https://github.com/ocaml/opam/pull/4298) but isn't sure.
+* [#5901](https://github.com/ocaml/opam/issues/5901) **(mention log/-vv/--debug on failing commands)** is a common ask from us when someone submit a bug-report so mentioning these debug options seem like a good idea, however it should be concise enough to avoid bloating the output.
+* [#5902](https://github.com/ocaml/opam/issues/5902) **(a potential issue with git caching to debug)** is a split from [#5061](https://github.com/ocaml/opam/issues/5061) to be tracked independently.
 
 ### misc
 
-TOWRITE
+[Github introduced some mac arm64 machines](https://github.blog/changelog/2024-01-30-github-actions-introducing-the-new-m1-macos-runner-available-to-open-source/) that we might want to use on the CI matrix. It might also be useful to automate the release process as the current process requires a mac arm64 host. We wondered if those machine can be trusted. We'll think about it again at some point in the future.
 
 ## 2024-03-25
 
