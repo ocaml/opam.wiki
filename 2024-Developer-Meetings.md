@@ -6,15 +6,30 @@ Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), David ([@dra27](h
 
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-TOWRITE
+All the remaining issues and PRs for 2.2.0~beta2 have been fixed/merged so we are ready to release it. Kate offered to handle the release.
+
+We triaged the issues that were tagged to do after beta2 to a new beta3 column on the board:
+- [#5741](https://github.com/ocaml/opam/issues/5741) **(opam update takes 10mins on Windows)** is important for the final release as we do not want Windows users to get annoyed waiting 10mins on each opam update or init, and the amount of work to fix this is fairly substantial so it should be done sooner rather than later to catch any potential bugs introduced by the upcoming fix. This will be done by Kate.
+- [#5755](https://github.com/ocaml/opam/issues/5755) **(weird behaviours of opam tree --test --doc)** is a bug in a feature introduced in 2.2 and we'd like to fix it before the release. Kate will also be able to mentor Ambre in the upcoming two weeks so we are pretty confident the issue will have a fix fairly soon.
+- [#5800](https://github.com/ocaml/opam/issues/5800) / [#5906](https://github.com/ocaml/opam/pull/5906) **(PowerShell script installer)** we'd like to provide a way for Windows users an easy way to install the latest beta before the final release of 2.2 and iron out any kinks of it. David will have a look at improving the initial draft script. The choice towards a PowerShell script instead of a windows installer was made during the [February 5th dev meeting](https://github.com/ocaml/opam/wiki/2024-Developer-Meetings#2024-02-05)
+- [#5816](https://github.com/ocaml/opam/issues/5816) / [#5904](https://github.com/ocaml/opam/pull/5904) **(jobs variable reset does not work when upgrading from 2.0 via 2.1)** Raja will review the PR.
+- [#5817](https://github.com/ocaml/opam/issues/5817) / [#5908](https://github.com/ocaml/opam/pull/5908) **(opam install --deps-only performance regression)** Kate explained the fix but the code is tricky so she will update the PR description to explain what the PR does.
+- [#5830](https://github.com/ocaml/opam/pull/5830) **(small tweaks to internal Cygwin setup)** David is planning to finish the PR so it was added to the beta3 column
+- [#5838](https://github.com/ocaml/opam/issues/5838) **(env revert issues on Windows)** David plans to work on it
+- [#5823](https://github.com/ocaml/opam/issues/5823) **(last-env files should be stored outside the switch)** David plans to work on it
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(improve Git-for-Windows opam init menu)** should be easy to do and would remove an annoyance for Windows users.
+
+The rest of the issues in the 2.2 project were deemed non-essential for beta3 and were left in the For RC column for now.
 
 ### new issues
 
-TOWRITE
+- [#5910](https://github.com/ocaml/opam/issues/5910) **(rounding issue on the debug timings)** The issue is clearly a bug. David noticed it's a rounding error as `Printf.printf "%f"` does round the number up but in this particular case we want to round down. The fix will be available soon and should be a one-line fix.
+- [#5911](https://github.com/ocaml/opam/issues/5911) **(capricious solver with avoid-version)** We discussed different solutions and potential causes to this issue. One possible solution could be to add extra weight for the solver to the compiler package so as to avoid downgrades. Another solution could be to detect for each packages preprocessed for the solver, if it is flagged as avoid-version, remove the avoid-version handling if a dependency (e.g. the compiler) also flagged with avoid-version is already installed.
 
 ### new PRs
 
-TOWRITE
+- [#5907](https://github.com/ocaml/opam/pull/5907) **(falsely triggered recompilation of unchanged packages)** The API change done by the PR isn't satisfactory. After some discussion an alternative could be to not change `effective_part` but instead make name and version equal if both aren't set already, in `effectively_equal`. Kate will do the change.
+- [#5909](https://github.com/ocaml/opam/pull/5909) **(benchmark opam install --deps-only)** is to be merged before [#5908](https://github.com/ocaml/opam/pull/5908) **(opam install --deps-only performance regression)** to check the PR fixes the issue. This was added to the beta3 column.
 
 ## 2024-04-02
 
