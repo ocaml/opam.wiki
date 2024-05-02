@@ -4,9 +4,20 @@
 
 Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Ryan ([@RyanGibb](https://github.com/RyanGibb))
 
+The meeting ran longer than usual (2 hours).
+
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-*TOWRITE*
+- [#5741](https://github.com/ocaml/opam/issues/5741) **(opam update takes 10mins on Windows)** Kate will be able to resume the work on this on Monday
+- [#5755](https://github.com/ocaml/opam/issues/5755) / [#5919](https://github.com/ocaml/opam/pull/5919) **(weird behaviours of opam tree --test --doc)** Kate opened a PR to fix this ([#5919](https://github.com/ocaml/opam/pull/5919)) a few weeks ago. Kate needs to add a test. Raja will review it.
+- [#5800](https://github.com/ocaml/opam/issues/5800) / [#5906](https://github.com/ocaml/opam/pull/5906) **(PowerShell script installer)** was moved to finish before the RC as another method of installation (winget) is now available.
+- [#5816](https://github.com/ocaml/opam/issues/5816) / [#5904](https://github.com/ocaml/opam/pull/5904) **(jobs variable reset does not work when upgrading from 2.0 via 2.1)** Kate noted that her fix isn't quite correct in all cases (see [comment](https://github.com/ocaml/opam/pull/5904#issuecomment-2091413673)), she will update the PR to update the root version as well. Raja will do a review.
+- [#5817](https://github.com/ocaml/opam/issues/5817) / [#5908](https://github.com/ocaml/opam/pull/5908) **(opam install --deps-only performance regression)** Kate still needs to explain the fix in the PR description, and Raja will review the required PR to merge before ([#5909](https://github.com/ocaml/opam/pull/5909))
+- [#5830](https://github.com/ocaml/opam/pull/5830) **(small tweaks to internal Cygwin setup)** David is still on it
+- [#5838](https://github.com/ocaml/opam/issues/5838) **(env revert issues on Windows)** David is still on it
+- [#5823](https://github.com/ocaml/opam/issues/5823) **(last-env files should be stored outside the switch)** Alpha offered to do it. From the two options offered, the one that uses `OPAMROOT` instead of `/tmp` was preferred.
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(improve Git-for-Windows opam init menu)** David is still on it
+- *TOWRITE*
 
 ### new issues
 
