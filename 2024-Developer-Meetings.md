@@ -18,7 +18,7 @@ The meeting ran longer than usual (2 hours). Ryan and Kate met at the mirageOS r
 - [#5823](https://github.com/ocaml/opam/issues/5823) **(last-env files should be stored outside the switch)** Alpha offered to do it. From the two options offered, the one that uses `OPAMROOT` instead of `/tmp` was preferred.
 - [#5835](https://github.com/ocaml/opam/issues/5835) **(improve Git-for-Windows opam init menu)** David is still on it
 - [#5920](https://github.com/ocaml/opam/issues/5920) **(opam tree --{test,doc} --no-switch doesn't work)** is a TODO extracted from [#5755](https://github.com/ocaml/opam/issues/5755). Kate had a quick look but couldn't see the problem. Raja will have a look at it.
-- [#5921](https://github.com/ocaml/opam/pull/5921) **(downloading URLs with invalid filename)** TOWRITE
+- [#5921](https://github.com/ocaml/opam/pull/5921) **(downloading URLs with invalid filename)** Kate wondered if it could be related to [#5939](https://github.com/ocaml/opam/issues/5939) and if the filename couldn't be static instead. David argued that it all depends on every usage of the function and that it would complicate things a little. Kate approved it on the basis of the current PR being an improvement. Raja will review it.
 - [#5923](https://github.com/ocaml/opam/issues/5923) **(badly quoted PKG_CONFIG_PATH)** David understands the issue and will work on it.
 - [#5930](https://github.com/ocaml/opam/pull/5930) **(opam init --cygwin-extra-packages)** Has been reviewed and approved by Kate and David. Raja wants to have a look before merging.
 - [#5935](https://github.com/ocaml/opam/pull/5935) / [#5925](https://github.com/ocaml/opam/issues/5925) / [#5926](https://github.com/ocaml/opam/issues/5926) **(fix reversal of environment updates)** David is working on it
@@ -30,7 +30,7 @@ The meeting ran longer than usual (2 hours). Ryan and Kate met at the mirageOS r
 - [#5914](https://github.com/ocaml/opam/issues/5914) **(self-extracting extra-source)** The idea was broadly positively accepted. David wondered if we could also have a similar option to extract other package sources in a directory. Kate wondered if we could also have an option for git submodules.
 - [#5918](https://github.com/ocaml/opam/issues/5918) **(--dry-run modifies the file system)** Raja had a look at this and subcommands other than opam switch also exhibit this behaviour. She'll have a look at this.
 - [#5929](https://github.com/ocaml/opam/issues/5929) **(opam show --field without quotes)** Raja noted that the behaviour already exists but is not consistent (see [comment](https://github.com/ocaml/opam/issues/5929#issuecomment-2090607111)). We'd like to fix this at some point.
-- [#5931](https://github.com/ocaml/opam/issues/5931) **(missing --update-invariant hint)** TOWRITE
+- [#5931](https://github.com/ocaml/opam/issues/5931) **(missing --update-invariant hint)** looks like a UI problem. We'll have a look at it when we have the time.
 - [#5932](https://github.com/ocaml/opam/issues/5932) **(add checksum to opam files)** Similar to `opam admin add-constraint` we could add an admin subcommand to add a checksum to a package in a repository.
 - [#5933](https://github.com/ocaml/opam/issues/5933) **(opam switch import doesn't set invariant)** Is indeed a bug in 2.2 still. Raja will look at it.
 - [#5934](https://github.com/ocaml/opam/issues/5934) **(opam upgrade --fixup leaves packages to be upgraded)** We wondered if the behaviour still exists in 2.1.5 or 2.2 given the solver was upgraded since 2.1.2.
@@ -40,7 +40,9 @@ The meeting ran longer than usual (2 hours). Ryan and Kate met at the mirageOS r
 
 ### new PRs
 
-*TOWRITE*
+- [#5922](https://github.com/ocaml/opam/pull/5922) **(package installed state written upon failure)** for now is just a PR adding a test showing the faulty behaviour. David will have a look if it's worth doing in 2.2. It was added in the "keep on hand" column.
+- [#5928](https://github.com/ocaml/opam/pull/5928) **(relax lint error 31 for non-tautological dependencies)** there is a work around in the compiler PR so it is not strictly necessary for 2.2 but David would like to have this fixed at some point.
+- [#5942](https://github.com/ocaml/opam/pull/5942) **(NixOS depexts support)** Ryan presented his PR and explained the challanges of Nix compared to other mutable system package managers. David mentioned a complementary solution based on opam packages which would require a change in the sandbox to be viable. The PR was tagged as WIP and we'll rediscuss it when the solution has been a little more ironed-out.
 
 ## 2024-04-08
 
