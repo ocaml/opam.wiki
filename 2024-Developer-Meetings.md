@@ -25,6 +25,8 @@ The meeting ran longer than usual (2 hours). Ryan and Kate met at the mirageOS r
 - [#5941](https://github.com/ocaml/opam/issues/5941) / [#5943](https://github.com/ocaml/opam/pull/5943) **(switch import from 2.1 doesn't work)** Is a 2.2 regression and the PR should be ready to go. Raja will review it.
 - [#5927](https://github.com/ocaml/opam/pull/5927) **(bypass lint warning 41 when under pkg:installed)** This is required to make the compiler PR pass the linter and was added to the beta3 column.
 
+The idea to propose a talk about opam 2.2 at the [OCaml 2024 workshop](https://icfp24.sigplan.org/home/ocaml-2024#Call-for-Papers) was raised, but no strong commitment yet.
+
 ### new issues
 
 - [#5914](https://github.com/ocaml/opam/issues/5914) **(self-extracting extra-source)** The idea was broadly positively accepted. David wondered if we could also have a similar option to extract other package sources in a directory. Kate wondered if we could also have an option for git submodules.
