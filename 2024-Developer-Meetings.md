@@ -4,7 +4,7 @@
 
 Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Ryan ([@RyanGibb](https://github.com/RyanGibb))
 
-The meeting ran longer than usual (2 hours).
+The meeting ran longer than usual (2 hours). Ryan and Kate met at the mirageOS retreat last week.
 
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
@@ -17,11 +17,26 @@ The meeting ran longer than usual (2 hours).
 - [#5838](https://github.com/ocaml/opam/issues/5838) **(env revert issues on Windows)** David is still on it
 - [#5823](https://github.com/ocaml/opam/issues/5823) **(last-env files should be stored outside the switch)** Alpha offered to do it. From the two options offered, the one that uses `OPAMROOT` instead of `/tmp` was preferred.
 - [#5835](https://github.com/ocaml/opam/issues/5835) **(improve Git-for-Windows opam init menu)** David is still on it
-- *TOWRITE*
+- [#5920](https://github.com/ocaml/opam/issues/5920) **(opam tree --{test,doc} --no-switch doesn't work)** is a TODO extracted from [#5755](https://github.com/ocaml/opam/issues/5755). Kate had a quick look but couldn't see the problem. Raja will have a look at it.
+- [#5921](https://github.com/ocaml/opam/pull/5921) **(downloading URLs with invalid filename)** TOWRITE
+- [#5923](https://github.com/ocaml/opam/issues/5923) **(badly quoted PKG_CONFIG_PATH)** David understands the issue and will work on it.
+- [#5930](https://github.com/ocaml/opam/pull/5930) **(opam init --cygwin-extra-packages)** Has been reviewed and approved by Kate and David. Raja wants to have a look before merging.
+- [#5935](https://github.com/ocaml/opam/pull/5935) / [#5925](https://github.com/ocaml/opam/issues/5925) / [#5926](https://github.com/ocaml/opam/issues/5926) **(fix reversal of environment updates)** David is working on it
+- [#5941](https://github.com/ocaml/opam/issues/5941) / [#5943](https://github.com/ocaml/opam/pull/5943) **(switch import from 2.1 doesn't work)** Is a 2.2 regression and the PR should be ready to go. Raja will review it.
+- [#5927](https://github.com/ocaml/opam/pull/5927) **(bypass lint warning 41 when under pkg:installed)** This is required to make the compiler PR pass the linter and was added to the beta3 column.
 
 ### new issues
 
-*TOWRITE*
+- [#5914](https://github.com/ocaml/opam/issues/5914) **(self-extracting extra-source)** The idea was broadly positively accepted. David wondered if we could also have a similar option to extract other package sources in a directory. Kate wondered if we could also have an option for git submodules.
+- [#5918](https://github.com/ocaml/opam/issues/5918) **(--dry-run modifies the file system)** Raja had a look at this and subcommands other than opam switch also exhibit this behaviour. She'll have a look at this.
+- [#5929](https://github.com/ocaml/opam/issues/5929) **(opam show --field without quotes)** Raja noted that the behaviour already exists but is not consistent (see [comment](https://github.com/ocaml/opam/issues/5929#issuecomment-2090607111)). We'd like to fix this at some point.
+- [#5931](https://github.com/ocaml/opam/issues/5931) **(missing --update-invariant hint)** TOWRITE
+- [#5932](https://github.com/ocaml/opam/issues/5932) **(add checksum to opam files)** Similar to `opam admin add-constraint` we could add an admin subcommand to add a checksum to a package in a repository.
+- [#5933](https://github.com/ocaml/opam/issues/5933) **(opam switch import doesn't set invariant)** Is indeed a bug in 2.2 still. Raja will look at it.
+- [#5934](https://github.com/ocaml/opam/issues/5934) **(opam upgrade --fixup leaves packages to be upgraded)** We wondered if the behaviour still exists in 2.1.5 or 2.2 given the solver was upgraded since 2.1.2.
+- [#5936](https://github.com/ocaml/opam/issues/5936) **(opam install doesn't do necessary upgrade of ocaml-system)** is an issue that happened during the mirageOS retreat. We believe the code for this in opam upgrade was added in 2.1 but we can't remember which PR did it. We'll have a look at it to see if it can be extended to opam install.
+- [#5939](https://github.com/ocaml/opam/issues/5939) **(pin-depends removes part of the content)** is an issue encountered by Leandro at the mirageOS retreat. It turned out to be fixed by a 2 years old PR that we haven't merged because it wasn't critical at the time and added a bit of complexity to the code.
+- [#5940](https://github.com/ocaml/opam/issues/5940) **(remove use of coreutils on macOS in CI)** is just a TODO extracted from discussion in [#5938](https://github.com/ocaml/opam/pull/5938).
 
 ### new PRs
 
