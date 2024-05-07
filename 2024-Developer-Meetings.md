@@ -4,9 +4,19 @@
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
+The meeting ran longer than usual once again (1h30) and was more free-form than the usual per-issue discussions.
+
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-*TOWRITE*
+- [#5741](https://github.com/ocaml/opam/issues/5741) **(opam update takes 10mins on Windows)** Kate did resume the work yesterday and the code is hard deal with with due to the way the code for the VCSs and HTTP repositories are abstracted out. Given how the branch is growing in size and with the relatively small amount of time remaining before the wanted release date of beta3, we're considering moving this item to 2.3 (which thanks to a change in the release schedule of opam should come pretty soon after 2.2). 2.2.1 is not conceivable given the degree of change in the API and the change to the way opam works internally. Kate will continue working on it but it is no longer a hard requirement for 2.2.
+- [Users are asking](https://discuss.ocaml.org/t/ann-opam-2-2-0-beta2/14461/2) on different platforms about the promised blog post about testing opam 2.2.0~beta2 on Windows. We discussed about reviews on David's pre-draft PR on opam-repository and the blog post will be written by David as soon as the draft PR is updated and opened in the upstream opam-repository.
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(improve Git-for-Windows opam init menu)** To fix this issue, David would like to change how opam init works a bit more than expected. We discussed the use of the `sys-pkg-manager-cmd` option, which we want to keep. The discussed changes were received positively.
+- It was asked who would do the CI for Windows for opam-repository and Kate said she would do it during the rc phase.
+- We discussed different preferred target date for the releases. We landed on a tentative 27th of May for beta3 and 10th of June for rc1.
+
+### opam 2.1.6
+
+We agreed on starting the release process for opam 2.1.6 (see [#5870](https://github.com/ocaml/opam/pull/5870)). Kate will finish the PR up and Raja will review.
 
 ## 2024-05-02
 
