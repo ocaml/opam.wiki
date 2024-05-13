@@ -1,4 +1,30 @@
-**Next meeting: 13/05/2024 14:00 CET**
+**Next meeting: 20/05/2024 14:00 CET**
+
+## 2024-05-13
+
+Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
+
+- We briefly discussed the upcoming blog post for Windows [ocaml/platform-blog#99](https://github.com/ocaml/platform-blog/pull/99)
+- [#5741](https://github.com/ocaml/opam/issues/5741) **(opam update takes 10mins on Windows)** Kate restarted from a new fresh branch to focus on the required API changes first hoping it would make the whole change easier. Per last week's meeting, the issue was moved to the "To keep on hand" column but is still being worked on.
+- [#5817](https://github.com/ocaml/opam/issues/5817) / [#5908](https://github.com/ocaml/opam/pull/5908) **(opam install --deps-only performance regression)** Raja will review it right after the meeting.
+- [#5921](https://github.com/ocaml/opam/pull/5921) **(downloading URLs with invalid filename)** We discussed the remaining questions. Raja approved it and we merged it.
+- [#5823](https://github.com/ocaml/opam/issues/5823) **(last-env files should be stored outside the switch)** Alpha is on it this week.
+- [#5835](https://github.com/ocaml/opam/issues/5835) **(improve Git-for-Windows opam init menu)** David is on it
+- [#5923](https://github.com/ocaml/opam/issues/5923) **(badly quoted PKG_CONFIG_PATH)** David is on it
+- [#5930](https://github.com/ocaml/opam/pull/5930) **(opam init --cygwin-extra-packages)** *TOWRITE*
+- [#5830](https://github.com/ocaml/opam/pull/5830) **(small tweaks to internal Cygwin setup)** *TOWRITE*
+- [#5935](https://github.com/ocaml/opam/pull/5935) / [#5925](https://github.com/ocaml/opam/issues/5925) / [#5926](https://github.com/ocaml/opam/issues/5926) **(fix reversal of environment updates)** Raja is reviewing it this week
+- [#5927](https://github.com/ocaml/opam/pull/5927) **(bypass lint warning 41 when under pkg:installed)** David is on it
+
+### new issues
+
+- [#5945](https://github.com/ocaml/opam/issues/5945) / [#5946](https://github.com/ocaml/opam/pull/5946) **(README: instruction on how to pin opam is not right)** *TOWRITE*
+- [#5947](https://github.com/ocaml/opam/issues/5947) **(opam install --formula don't set root packages)** *TOWRITE*
+- [#5948](https://github.com/ocaml/opam/issues/5948) **(lint check for "<string> = <string>" in filters)** *TOWRITE*
+- [#5949](https://github.com/ocaml/opam/issues/5949) / [#5950](https://github.com/ocaml/opam/pull/5950) **(change the value of arch on 32bit kernel in a 64bit machine)** *TOWRITE*
+- [#5951](https://github.com/ocaml/opam/issues/5951) **(lint check use of package variables where disallowed)** *TOWRITE*
 
 ## 2024-05-07
 
