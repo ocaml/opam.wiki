@@ -13,18 +13,18 @@ Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), David ([@dra27](h
 - [#5823](https://github.com/ocaml/opam/issues/5823) **(last-env files should be stored outside the switch)** Alpha is on it this week.
 - [#5835](https://github.com/ocaml/opam/issues/5835) **(improve Git-for-Windows opam init menu)** David is on it
 - [#5923](https://github.com/ocaml/opam/issues/5923) **(badly quoted PKG_CONFIG_PATH)** David is on it
-- [#5930](https://github.com/ocaml/opam/pull/5930) **(opam init --cygwin-extra-packages)** *TOWRITE*
-- [#5830](https://github.com/ocaml/opam/pull/5830) **(small tweaks to internal Cygwin setup)** *TOWRITE*
-- [#5935](https://github.com/ocaml/opam/pull/5935) / [#5925](https://github.com/ocaml/opam/issues/5925) / [#5926](https://github.com/ocaml/opam/issues/5926) **(fix reversal of environment updates)** Raja is reviewing it this week
+- [#5930](https://github.com/ocaml/opam/pull/5930) **(opam init --cygwin-extra-packages)** Raja tested and did a review. Kate would like to test it before merging.
+- [#5830](https://github.com/ocaml/opam/pull/5830) **(small tweaks to internal Cygwin setup)** This PR was only blocked by the first commit that had to be moved to do for later. David rebased it and marked it ready to review.
+- [#5935](https://github.com/ocaml/opam/pull/5935) / [#5925](https://github.com/ocaml/opam/issues/5925) / [#5926](https://github.com/ocaml/opam/issues/5926) **(fix reversal of environment updates)** Raja reviewed it and made a branch with fixup commits. David is rebasing it.
 - [#5927](https://github.com/ocaml/opam/pull/5927) **(bypass lint warning 41 when under pkg:installed)** David is on it
 
 ### new issues
 
-- [#5945](https://github.com/ocaml/opam/issues/5945) / [#5946](https://github.com/ocaml/opam/pull/5946) **(README: instruction on how to pin opam is not right)** *TOWRITE*
-- [#5947](https://github.com/ocaml/opam/issues/5947) **(opam install --formula don't set root packages)** *TOWRITE*
-- [#5948](https://github.com/ocaml/opam/issues/5948) **(lint check for "<string> = <string>" in filters)** *TOWRITE*
-- [#5949](https://github.com/ocaml/opam/issues/5949) / [#5950](https://github.com/ocaml/opam/pull/5950) **(change the value of arch on 32bit kernel in a 64bit machine)** *TOWRITE*
-- [#5951](https://github.com/ocaml/opam/issues/5951) **(lint check use of package variables where disallowed)** *TOWRITE*
+- [#5945](https://github.com/ocaml/opam/issues/5945) / [#5946](https://github.com/ocaml/opam/pull/5946) **(README: instruction on how to pin opam is not right)** We noted that the instruction in the README aren't really clear on what they are trying to achieve (local build vs. install in general)
+- [#5947](https://github.com/ocaml/opam/issues/5947) **(opam install --formula don't set root packages)** We discussed the purpose of the `roots` field for packages that are already listed in the switch invariant. Details can be found [here](https://github.com/ocaml/opam/issues/5947#issuecomment-2107813657).
+- [#5948](https://github.com/ocaml/opam/issues/5948) **(lint check for "<string> = <string>" in filters)** The idea was generally accepted. Raja noted that we should make sure the strings are indeed constant and do not contain any variable interpolation.
+- [#5949](https://github.com/ocaml/opam/issues/5949) / [#5950](https://github.com/ocaml/opam/pull/5950) **(change the value of arch on 32bit kernel in a 64bit machine)** The PR fixes the issue as noted but we aren't quite sure this is the behaviour that we want yet and it should not be a regression so it isn't planned to be merged before 2.2.0.
+- [#5951](https://github.com/ocaml/opam/issues/5951) **(lint check use of package variables where disallowed)** Raja noted that there is a warning that does that already (W29). However this warning is not checking `depexts` which was the problem encountered and the documentation can still be improved.
 
 ## 2024-05-07
 
