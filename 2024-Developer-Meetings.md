@@ -10,36 +10,36 @@ Kate released 2.1.6 last week.
 
 - [#5823](https://github.com/ocaml/opam/issues/5823) / [#5962](https://github.com/ocaml/opam/pull/5962) **(last-env files should be stored outside the switch)** Alpha opened the PR. We discussed whether or not to clean the new directory when doing `opam clean -a` and decided to leave it there for now and think about cleaning it later for 2.2.1. Raja will review it.
 - [#5835](https://github.com/ocaml/opam/issues/5835) / [#5963](https://github.com/ocaml/opam/pull/5963) **(improve Git-for-Windows opam init menu)** David opened the PR. Raja will review it.
-- [#5923](https://github.com/ocaml/opam/issues/5923) **(badly quoted PKG_CONFIG_PATH)** David is *hoping* to open a PR with a fix today.
+- [#5923](https://github.com/ocaml/opam/issues/5923) **(badly quoted PKG_CONFIG_PATH)** David is hoping to open a PR with a fix today.
 - [#5927](https://github.com/ocaml/opam/pull/5927) **(bypass lint warning 41 when under pkg:installed)** Kate tried to have a complete version last week that tried to match the formula from the depends/depopts and make it match each filter that use `pkg:installed` but it turned out to be harder than expected. In the David pushed a version that tried to detect only the definitely wrong use of package variables when `pkg` is neither in `depends` or `depopts` and `pkg:installed` is used. Raja will review it.
 
 Kate and Raja will discuss possibilities of a 2.2.0\~beta3 release at Monday's meeting.  
 We also discussed items in the 2.2.0~rc1 column:
 - Kate had look at porting setup-ocaml in [ocaml/setup-ocaml#794](https://github.com/ocaml/setup-ocaml/pull/794) together with [@hhugo](https://github.com/hhugo). Opam itself works fine and the compiler gets compiled just fine with [David's PR](https://github.com/ocaml/opam-repository/pull/25861) but it fails when compiling dune. David thinks it might be an issue in flexdll ([ocaml/flexdll#137](https://github.com/ocaml/flexdll/issues/137)) but we've been unable to reproduce locally so far. David will have a look.
-- [#5457](https://github.com/ocaml/opam/pull/5457) **(opam root redirection in the presence of spaces on Windows)** TOWRITE
-- [#5734](https://github.com/ocaml/opam/issues/5734) / [#5789](https://github.com/ocaml/opam/pull/5789) **(add Windows to the release script)** TOWRITE
-- [#5800](https://github.com/ocaml/opam/issues/5800) / [#5906](https://github.com/ocaml/opam/pull/5906) **(provide a PowerShell installer script)** TOWRITE
+- [#5457](https://github.com/ocaml/opam/pull/5457) **(opam root redirection in the presence of spaces on Windows)** we discussed the changes and wondered what would be the best place to have this redirected path to. David noted that `C:\` does not need admin right to write in, so we could use `C:\opam`
+- [#5734](https://github.com/ocaml/opam/issues/5734) / [#5789](https://github.com/ocaml/opam/pull/5789) **(add Windows to the release script)** Kate isn't sure how possible it's going to be to do before the release given how tedious and resource hungry setting up a local reproducible Windows image is and how slow the whole process becomes.
+- [#5800](https://github.com/ocaml/opam/issues/5800) / [#5906](https://github.com/ocaml/opam/pull/5906) **(provide a PowerShell installer script)** Kate restarted the work and tested it locally. She's hoping to finish a first version of it before the next meeting.
 - [#5494](https://github.com/ocaml/opam/pull/5494) **(remove unused/untested makefile targets)** Kate updated it. Raja will review it.
 - [#5721](https://github.com/ocaml/opam/issues/5721) **(software heritage fallback fails in some circumstances)** Kate tested a couple of things locally and there seems to be a problem with wget2 as wget seems to works.
 - [#5824](https://github.com/ocaml/opam/issues/5824) **(opam update completely reloads repositories)** we don't think it's possible to do before the release in a state that isn't unstable, so we moved it to the "To keep on hand" column.
-- [#5883](https://github.com/ocaml/opam/pull/5883) **(Windows-inspired tweaks to the UI)** TOWRITE
+- [#5883](https://github.com/ocaml/opam/pull/5883) **(Windows-inspired tweaks to the UI)** we moved it to the "Keep on hand" column and added a note to extract a small part of it that shows a status message when opam is extracting a tarball as it is slower on Windows.
 
 ### new issues
 
 - [#5952](https://github.com/ocaml/opam/issues/5952) **(--cygwin-internal-install does not do anything from Cygwin Terminal)** was moved to do before beta3. David is on it.
-- [#5954](https://github.com/ocaml/opam/issues/5954) **(error messages show OCaml exceptions)** TOWRITE
-- [#5955](https://github.com/ocaml/opam/issues/5955) **(improve opam init messages on Windows)** TOWRITE
-- [#5956](https://github.com/ocaml/opam/issues/5956) **(investigate patch from FreeBSD ports)** TOWRITE
-- [#5958](https://github.com/ocaml/opam/issues/5958) **(merge make cold and release script)** TOWRITE
-- [#5965](https://github.com/ocaml/opam/issues/5965) **(OPAMROOT=/tmp/ redirects to C:\tmp on Windows)** TOWRITE
-- [#5967](https://github.com/ocaml/opam/issues/5967) **(opam-repository Windows PR leads to "Cannot find topfind")** TOWRITE
-- [#5968](https://github.com/ocaml/opam/issues/5968) **(bubblewrap is broken on the latest Ubuntu)** TOWRITE
-- [#5969](https://github.com/ocaml/opam/issues/5969) **(Set console to UTF-8 on Windows)** TOWRITE
+- [#5954](https://github.com/ocaml/opam/issues/5954) **(error messages show OCaml exceptions)** we agreed it could be improved. We'll look into it after the release of 2.2.0.
+- [#5955](https://github.com/ocaml/opam/issues/5955) **(improve opam init messages on Windows)** comes from someone who tested the Windows PR for opam-repository and got confused at some of the messages during opam init. We'll improve it but maybe for 2.2.1 as it is not critical.
+- [#5956](https://github.com/ocaml/opam/issues/5956) **(investigate patch from FreeBSD ports)** Kate noticed a couple of patches in FreeBSD on opam that we could take before the release (update the compiler and import the `CC` environment variable)
+- [#5958](https://github.com/ocaml/opam/issues/5958) **(merge make cold and release script)** Kate noticed that again during the release of 2.1.6. She thinks the required change is a bit involved but would like to look into it after the release of 2.2.0.
+- [#5965](https://github.com/ocaml/opam/issues/5965) **(OPAMROOT=/tmp/ redirects to C:\tmp on Windows)** Kate noticed this and got confused. We agreed to look into adding a warning when this style of path is used on Windows but it is not critical for the release.
+- [#5967](https://github.com/ocaml/opam/issues/5967) **(opam-repository Windows PR leads to "Cannot find topfind")** This is yet another experience report from people trying the Windows PR for opam-repository. David will have a look at it.
+- [#5968](https://github.com/ocaml/opam/issues/5968) **(bubblewrap is broken on the latest Ubuntu)** We're not sure what opam could do about this. Kate thinks the bubblewrap should be fixed in Ubuntu and will have a look at contacting the maintainers.
+- [#5969](https://github.com/ocaml/opam/issues/5969) **(Set console to UTF-8 on Windows)** with cmdliner 1.3.0 coming, pager will work out-of-the-box on Windows but weird characters will be displayed. To fix that we should call the correct Windows API functions at the start of the program. Kate will do this today.
 
 ### new PRs
 
-- [#5960](https://github.com/ocaml/opam/pull/5960) **(opam admin migrate-extrafiles)** TOWRITE
-- [#5966](https://github.com/ocaml/opam/pull/5966) **(multicore opam update experiment)** TOWRITE
+- [#5960](https://github.com/ocaml/opam/pull/5960) **(opam admin migrate-extrafiles)** Hannes has been busy trying to get rid of md5 in opam-repository recently and one thing that ties into that is extra-files (that also happens to be more annoying to support for conex), so he created a new admin command to migrate off of extra-files for opam-repository. We wondered if the whole admin subcommand could be split into its own plugin to encourage frequent updates but we aren't sure.
+- [#5966](https://github.com/ocaml/opam/pull/5966) **(multicore opam update experiment)** Kate experimented with OCaml5 on Windows and got encouraging results but the changes are too experimental for the release. However some fixes like the build fix when using OCaml 5 on Window could be split off and applied before the release.
 
 ## 2024-05-13
 
