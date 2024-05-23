@@ -1,4 +1,36 @@
-**Next meeting: 23/05/2024 11:00 CET**
+**Next meeting: 27/05/2024 14:00 CET**
+
+## 2024-05-23
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+Kate released 2.1.6 last week.
+
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
+
+- [#5823](https://github.com/ocaml/opam/issues/5823) / [#5962](https://github.com/ocaml/opam/pull/5962) **(last-env files should be stored outside the switch)** Alpha opened the PR. We discussed whether or not to clean the new directory when doing `opam clean -a` and decided to leave it there for now and think about cleaning it later for 2.2.1. Raja will review it.
+- [#5835](https://github.com/ocaml/opam/issues/5835) / [#5963](https://github.com/ocaml/opam/pull/5963) **(improve Git-for-Windows opam init menu)** David opened the PR. Raja will review it.
+- [#5923](https://github.com/ocaml/opam/issues/5923) **(badly quoted PKG_CONFIG_PATH)** David is *hoping* to open a PR with a fix today.
+- [#5927](https://github.com/ocaml/opam/pull/5927) **(bypass lint warning 41 when under pkg:installed)** Kate tried to have a complete version last week that tried to match the formula from the depends/depopts and make it match each filter that use `pkg:installed` but it turned out to be harder than expected. In the David pushed a version that tried to detect only the definitely wrong use of package variables when `pkg` is neither in `depends` or `depopts` and `pkg:installed` is used. Raja will review it.
+
+Kate and Raja will discuss possibilities of a 2.2.0\~beta3 release at Monday's meeting.  
+We also discussed items in the 2.2.0~rc1 column:
+- Kate had look at porting setup-ocaml in [ocaml/setup-ocaml#794](https://github.com/ocaml/setup-ocaml/pull/794) together with [@hhugo](https://github.com/hhugo). Opam itself works fine and the compiler gets compiled just fine with [David's PR](https://github.com/ocaml/opam-repository/pull/25861) but it fails when compiling dune. David thinks it might be an issue in flexdll ([ocaml/flexdll#137](https://github.com/ocaml/flexdll/issues/137)) but we've been unable to reproduce locally so far. David will have a look.
+- [#5457](https://github.com/ocaml/opam/pull/5457) **(opam root redirection in the presence of spaces on Windows)** TOWRITE
+- [#5734](https://github.com/ocaml/opam/issues/5734) / [#5789](https://github.com/ocaml/opam/pull/5789) **(add Windows to the release script)** TOWRITE
+- [#5800](https://github.com/ocaml/opam/issues/5800) / [#5906](https://github.com/ocaml/opam/pull/5906) **(provide a PowerShell installer script)** TOWRITE
+- [#5494](https://github.com/ocaml/opam/pull/5494) **(remove unused/untested makefile targets)** Kate updated it. Raja will review it.
+- [#5721](https://github.com/ocaml/opam/issues/5721) **(software heritage fallback fails in some circumstances)** Kate tested a couple of things locally and there seems to be a problem with wget2 as wget seems to works.
+- [#5824](https://github.com/ocaml/opam/issues/5824) **(opam update completely reloads repositories)** we don't think it's possible to do before the release in a state that isn't unstable, so we moved it to the "To keep on hand" column.
+- [#5883](https://github.com/ocaml/opam/pull/5883) **(Windows-inspired tweaks to the UI)** TOWRITE
+
+### new issues
+
+TOWRITE
+
+### new PRs
+
+TOWRITE
 
 ## 2024-05-13
 
