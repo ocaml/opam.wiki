@@ -26,11 +26,20 @@ We also discussed items in the 2.2.0~rc1 column:
 
 ### new issues
 
-TOWRITE
+- [#5952](https://github.com/ocaml/opam/issues/5952) **(--cygwin-internal-install does not do anything from Cygwin Terminal)** was moved to do before beta3. David is on it.
+- [#5954](https://github.com/ocaml/opam/issues/5954) **(error messages show OCaml exceptions)** TOWRITE
+- [#5955](https://github.com/ocaml/opam/issues/5955) **(improve opam init messages on Windows)** TOWRITE
+- [#5956](https://github.com/ocaml/opam/issues/5956) **(investigate patch from FreeBSD ports)** TOWRITE
+- [#5958](https://github.com/ocaml/opam/issues/5958) **(merge make cold and release script)** TOWRITE
+- [#5965](https://github.com/ocaml/opam/issues/5965) **(OPAMROOT=/tmp/ redirects to C:\tmp on Windows)** TOWRITE
+- [#5967](https://github.com/ocaml/opam/issues/5967) **(opam-repository Windows PR leads to "Cannot find topfind")** TOWRITE
+- [#5968](https://github.com/ocaml/opam/issues/5968) **(bubblewrap is broken on the latest Ubuntu)** TOWRITE
+- [#5969](https://github.com/ocaml/opam/issues/5969) **(Set console to UTF-8 on Windows)** TOWRITE
 
 ### new PRs
 
-TOWRITE
+- [#5960](https://github.com/ocaml/opam/pull/5960) **(opam admin migrate-extrafiles)** TOWRITE
+- [#5966](https://github.com/ocaml/opam/pull/5966) **(multicore opam update experiment)** TOWRITE
 
 ## 2024-05-13
 
