@@ -1,4 +1,16 @@
-**Next meeting: 27/05/2024 14:00 CET**
+**Next meeting: 04/06/2024 14:00 CET**
+
+## 2024-05-27
+
+Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
+
+TOWRITE
+
+### new issues
+
+TOWRITE
 
 ## 2024-05-23
 
