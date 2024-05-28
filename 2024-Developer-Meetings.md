@@ -6,11 +6,28 @@ Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Kate ([@kit-ty-ka
 
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-TOWRITE
+We discussed the upcoming `2.2.0~beta3` release (last beta before the RC) and agreed to tentatively push it to late next week (6th or 7th of June) to make sure the last RC does not come with huge changes and to wait for input and work from David.
+
+This would put `2.2.0~rc1` to be released on Monday 17th of June, and a final release two weeks later on the Monday 1st of July to make sure everyone has had time to test the Release Candidate.
+
+- [#5835](https://github.com/ocaml/opam/issues/5835) / [#5963](https://github.com/ocaml/opam/pull/5963) **(improve Git-for-Windows opam init menu)** Raja will review it.
+- [#5923](https://github.com/ocaml/opam/issues/5923) / [#5972](https://github.com/ocaml/opam/pull/5972) **(badly quoted PKG_CONFIG_PATH)** David opened a PR but this is not the final fix so the PR was moved to the beta3 column temporarily while the issue was moved to the rc column while waiting final decision from David. The PR was reviewed by Raja. Kate will rebase and update the tests.
+- [#5952](https://github.com/ocaml/opam/issues/5952) **(--cygwin-internal-install does not do anything from Cygwin Terminal)** David has a WIP branch, which he hopes to open a PR for, next week.
+- [#5494](https://github.com/ocaml/opam/pull/5494) **(remove unused/untested makefile targets)** was moved to beta3 since it should be ready to merge. Raja will review it.
+- [#5457](https://github.com/ocaml/opam/pull/5457) **(opam root redirection in the presence of spaces on Windows)** was moved to beta3 since it's a significant change that test users have hit already. Raja will update it for next week.
+
+We also discussed items in the `2.2.0~rc1` column:
+- [#5734](https://github.com/ocaml/opam/issues/5734) / [#5789](https://github.com/ocaml/opam/pull/5789) **(add Windows to the release script)** Kate looked at ReactOS but it sadly the x86_64 version isn't stable or complete enough for use in-place of Windows to build the release binaries.
+- [#5839](https://github.com/ocaml/opam/issues/5839) **(Cygwin depext doesn't fail on non-existent packages)** should not be critical for the release. Leaving in the RC column while waiting for input from David.
+- The rest of the issues in the RC column were minor and did not require discussion.
+
+We also hope to have finished writing a submission for the [OCaml 2024 workshop](https://icfp24.sigplan.org/home/ocaml-2024#Call-for-Papers) before the deadline on Thursday 30th of May.
 
 ### new issues
 
-TOWRITE
+- [#5971](https://github.com/ocaml/opam/issues/5971) **(assertion failure in OpamDownload in opam-repo-ci on arm32)** looks serious and reproducible in opam-repo-ci. We are surprised at why this would fail only on arm32 and not x86_32. Kate will try to investigate.
+- [#5973](https://github.com/ocaml/opam/issues/5973) **(TODO: clean "last-env" file)** is a simple TODO after the merge of [#5973](https://github.com/ocaml/opam/issues/5973)
+- [#5974](https://github.com/ocaml/opam/issues/5974) **(discussion on namespaces)** this feature request might be good. We'll be able to think about it deeper after the release of opam 2.2.0.
 
 ## 2024-05-23
 
