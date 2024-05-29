@@ -6,7 +6,7 @@ Present: Alpha ([@moyodiallo](https://github.com/moyodiallo)), Kate ([@kit-ty-ka
 
 ### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
 
-We discussed the upcoming `2.2.0~beta3` release (last beta before the RC) and agreed to tentatively push it to late next week (6th or 7th of June) to make sure the last RC does not come with huge changes and to wait for input and work from David.
+We discussed the upcoming `2.2.0~beta3` release (last beta before the RC) and agreed to tentatively push it to late next week (6th or 7th of June) to make sure the last RC does not come with huge changes and to finish some of substantial PR.
 
 This would put `2.2.0~rc1` to be released on Monday 17th of June, and a final release two weeks later on the Monday 1st of July to make sure everyone has had time to test the Release Candidate.
 
