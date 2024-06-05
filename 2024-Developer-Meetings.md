@@ -1,4 +1,29 @@
-**Next meeting: 04/06/2024 14:00 CET**
+**Next meeting: 10/06/2024 14:00 CET**
+
+## 2024-06-04
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
+
+- [#5923](https://github.com/ocaml/opam/issues/5923) / [#5972](https://github.com/ocaml/opam/pull/5972) **(badly quoted PKG_CONFIG_PATH)** the issue stays in the "For RC" column for now while a proper fix is being devised, and David will update the PR to fix the unwanted change of behaviour when reverting MANPATH. 
+- [#5952](https://github.com/ocaml/opam/issues/5952) **(--cygwin-internal-install does not do anything from Cygwin Terminal)** David is hoping to open a PR that fixes that amongst other things very soon before the release at the end of the week.
+- [#5494](https://github.com/ocaml/opam/pull/5494) **(remove unused/untested makefile targets)** was reviewed and merged right away. 
+- [#5457](https://github.com/ocaml/opam/pull/5457) **(opam root redirection in the presence of spaces on Windows)** Kate will review it.
+- [#5976](https://github.com/ocaml/opam/pull/5976) **(upgrade vendored OCaml to 4.14.2)** was reviewed right away, rebased ([sigh…](https://github.com/orgs/community/discussions/9288)) and marked as ready to merge.
+- [#5983](https://github.com/ocaml/opam/pull/5983) **(no undefined variable warning when checking if a variable is defined)** Kate and Raja will review it.
+- [#5984](https://github.com/ocaml/opam/pull/5984) **(parsing the output of curl can break on Windows)** Raja suggested to simply split stdout and stderr so the two do not get mixed up. Kate will take over this PR and implement that.
+
+We also discussed items in the `2.2.0~rc1` column:
+- [#5839](https://github.com/ocaml/opam/issues/5839) **(Cygwin depext doesn't fail on non-existent packages)** was moved to the "To keep on hand" column as it was judged not critical for the release.
+- [ocaml/setup-ocaml#794](https://github.com/ocaml/setup-ocaml/pull/794) **(update setup-ocaml to opam 2.2)** Kate thinks the Windows PR for opam-repository is going to be merged soon and wondered if the flexdll error seen in setup-ocaml could be due to that branch. David doesn't think so but will double-check just in case.
+- The rest of the issues in the RC column were minor and did not require discussion.
+
+### new issues / PRs
+
+- [#5978](https://github.com/ocaml/opam/issues/5978) / [#5979](https://github.com/ocaml/opam/pull/5979) **(new API for OpamUrl)** the PR is not necessary for opam 2.2 as the issue in opam-repo-ci got resolved on their end (docker image got corrupted), but we'll have a look again after the release.
+- [#5982](https://github.com/ocaml/opam/pull/5982) **(depexts for nix)** David did a presentation of the work. We will look at it in more detail once opam 2.2 is out.
+- [#5981](https://github.com/ocaml/opam/pull/5981) **(TRUSTCACHE environment variable)** Kate doesn't think this should be a environment variable as such variable is hidden and the wanted behaviour becomes hard to reason about, instead an explicit option for opam admin cache seems better. David concurs. Raja was a bit more on the fence about it, as it would display the potentially foot-gun option to users more prominently. We will discuss about it again once opam 2.2 is out.
 
 ## 2024-05-27
 
