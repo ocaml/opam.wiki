@@ -1,18 +1,11 @@
 Feature requests from bugtracker
 
 # Install
-  - [#1406](https://github.com/ocaml/opam/issues/1406): multiple installation targets from one binary
-  - [#1895](https://github.com/ocaml/opam/issues/1895): Global installation
   - [#1896](https://github.com/ocaml/opam/issues/1896): --deps-only with optional dependencies
-  - [#1950](https://github.com/ocaml/opam/issues/1950): Official Support for System-Wide Installation of OPAM and its Packages (Tracking)
-  - [#1991](https://github.com/ocaml/opam/issues/1991): UI Improvements for Really Long Builds.
   - [#2133](https://github.com/ocaml/opam/issues/2133): Add opam error to unclutter output in case of package errors
   - [#3321](https://github.com/ocaml/opam/issues/3321): Allow opam command to be used inside other package managers
   - [#3380](https://github.com/ocaml/opam/issues/3380): opam install --justinstall
-  - [#3815](https://github.com/ocaml/opam/issues/3815): compiler ambiguity handled differently between switch create and install
   - [#4099](https://github.com/ocaml/opam/issues/4099): Post-install integration tests [with default install]
-  - [#4283](https://github.com/ocaml/opam/issues/4283): better integration between opam and dune for building?
-  - [#4423](https://github.com/ocaml/opam/issues/4423): Issues with automake based opam packages on OpenSuse cause of default site configure file
   - [#4490](https://github.com/ocaml/opam/issues/4490): In verbose mode, errors are sent to stdout
   - [#4528](https://github.com/ocaml/opam/issues/4528): Warn if an installation changes a package to avoid-version
   - [#4629](https://github.com/ocaml/opam/issues/4629): Stop opam package installation when a package install fails
@@ -20,7 +13,6 @@ Feature requests from bugtracker
   - [#4891](https://github.com/ocaml/opam/issues/4891): Allow removing files that changed
   - [#4907](https://github.com/ocaml/opam/issues/4907): Make uninstallations remove changed files (and save them somewhere)
   - [#4928](https://github.com/ocaml/opam/issues/4928): Possibility to delay pending reinstalls
-  - [#5034](https://github.com/ocaml/opam/issues/5034): Explicitly annot virtual/conf packages on installation
   - [#5084](https://github.com/ocaml/opam/issues/5084): Make available pin option for install
   - [#5180](https://github.com/ocaml/opam/issues/5180): opam install <path> should reinstall the package if the opam file changed significantly
   - [#5247](https://github.com/ocaml/opam/issues/5247): Be able to force asking before installing packages matching exactly what you specified on the command-line
@@ -28,18 +20,15 @@ Feature requests from bugtracker
   - [#5331](https://github.com/ocaml/opam/issues/5331): opam install --verbose-on=<pkg1>,...
   - [#5448](https://github.com/ocaml/opam/issues/5448): space savings in opam switches
   - [#5736](https://github.com/ocaml/opam/issues/5736): Ensure that opam install won't need to do network access (prior cache and check no network)
-### Binary
-  - [#1159](https://github.com/ocaml/opam/issues/1159): support for binary packages
 ## Reinstall
   - [#4220](https://github.com/ocaml/opam/issues/4220): support for unsafe reinstall, that does not recompile reverse deps
-## Remove
-  - [#3181](https://github.com/ocaml/opam/issues/3181): handling setenv field at package removal
 ## UI
   - [#2995](https://github.com/ocaml/opam/issues/2995): More clearly show installation warnings with the package name which generated them
   - [#3649](https://github.com/ocaml/opam/issues/3649): OpamSystem.resolve_command should display better error when permissions not set correctly
+  - [#5034](https://github.com/ocaml/opam/issues/5034): Explicitly annot virtual/conf packages on installation
   - [#5463](https://github.com/ocaml/opam/issues/5463): Avoid confirmation for non-destructive actions
   - [#809](https://github.com/ocaml/opam/issues/809): show repository name next to package name in update/install outputs
-  - [#5753](https://github.com/ocaml/opam/issues/5753), [#5753](https://github.com/ocaml/opam/issues/5753): Add reason of recompilation
+  - [#5753](https://github.com/ocaml/opam/issues/5753)
 ## Option
   - [#5722](https://github.com/ocaml/opam/issues/5722): More fine grained control over `--strict` option, e.g. not fail with old opam when a new variable is added
   - [#5746](https://github.com/ocaml/opam/issues/5746): Add `--donwload-only` to all commands that launch some build: remove; upgrade, reinstall, etc.
@@ -93,6 +82,7 @@ Feature requests from bugtracker
   - [#5124](https://github.com/ocaml/opam/issues/5124): depext does not support nixOS
   - [#5254](https://github.com/ocaml/opam/issues/5254): Opam cannot recognize Emacs that is built from source
   - [#5362](https://github.com/ocaml/opam/issues/5362): Enable install specific version of depexts with OSes using yum
+  - [#5692](Https://github.com/ocaml/opam/issues/5692): Allow adding npm packages as depexts
   - [#5709](https://github.com/ocaml/opam/issues/5709): Choose the system package manager
   - [#5711](https://github.com/ocaml/opam/issues/5711): Add a flag to try first a build, then if it fails run depext mechanism
 
