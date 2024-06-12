@@ -1,4 +1,18 @@
-**Next meeting: 10/06/2024 14:00 CET**
+**Next meeting: 17/06/2024 14:00 CET**
+
+## 2024-06-10
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Ryan ([@RyanGibb](https://github.com/RyanGibb))
+
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
+
+We are all ready for the 2.2.0~beta3 release, we just need to merge [#5457](https://github.com/ocaml/opam/pull/5457) **(opam root redirection in the presence of spaces on Windows)**. Kate will handle the rest of the release.
+
+We're planning on releasing the rc1 later next week to give some time to people who want to test beta3 during the weekend and the final release is still planned for the 1st of July.
+
+### new issues / PRs
+
+- [#5987](https://github.com/ocaml/opam/issues/5987) **(ubuntu ppa is not available anymore)** we briefly talked about whether or not to maintain a new PPA repository, the same way e.g. docker would distribute more up-to-date versions of the software. Kate: "If we're going this way it could be better to have a full blown repository instead so it would make easier to also support distributions like Debian Stable." Since the default opam-repository now displays a warning when the binary is out-of-date so maybe more people could be redirected towards the install script instead. We're not sure what to do for now and will think more about it later.
 
 ## 2024-06-04
 
