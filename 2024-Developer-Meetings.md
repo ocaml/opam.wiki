@@ -1,5 +1,39 @@
 **Next meeting: 17/06/2024 14:00 CET**
 
+## 2024-06-24
+
+Present: David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2 ([kanban board](https://github.com/ocaml/opam/projects/2))
+
+RC1 released last week, with end of release on Monday 17 (discuss).
+Final release planned for the 1st July.
+In the meantime, some issue appeared with Cygwin setup.exe launching on setup-ocaml that may need some adjustment for the final.
+We also discussed how branching should be done:
+* each PR is present in both master and branched, validated by CI on both
+* bump version to 2.3~alpha~dev first, even if 2.2 fixed are merged afterwards
+
+
+### New issues
+
+* [#6025](https://github.com/ocaml/opam/issues/6025) **(install report (windows): conflict with dkml)**: We should have our proper opam.opam winget installer
+* [#6030](https://github.com/ocaml/opam/issues/6030) **(spurious percent-encoding in output)**: Live debug in meeting, maybe introduced in 2.1, Raja will take a look
+* [#6031](https://github.com/ocaml/opam/issues/6031) **(The per-switch installed cache's content is subtly different after an install vs. after a restore)**: We need to be sure to not keep positional information in `OpamFile.OPAM.t`, how it is stroed in the cache shouldn't affect opam file in the opam side usage.
+* [#6035](https://github.com/ocaml/opam/issues/6035) **(Syntax for referring to environment variables in opam commands)**: Seems good option for simplification, to look at for opam 3 changes
+* [#6038](https://github.com/ocaml/opam/issues/6038) **(opam pin add --edit --yes pauses before launching the editor)**: `--yes` shouldn't affect editor launch, but we can change the behaviour for when `OPAMEDITOR` is set, to open directly the file with that editor.
+* [#6042](https://github.com/ocaml/opam/issues/6042) **(opam lock includes the host-arch and host-system packages)**: Long discussion about what is opam lock and how it should be. The new `host-*` packages complicates it and need more human work to rework the lock file. David proposed to have a plugin that generates a mutli-platform lock file, from calls to the solver instead of installed packages.
+* [#6044](https://github.com/ocaml/opam/issues/6044) **(CI checks for API users)**: ack
+* [#6048](https://github.com/ocaml/opam/issues/6048) **(opam pin is very slow on windows)**: What is slow is the first rsync done even in VCS pin, need investigation. Taja will take a look
+* [#6049](https://github.com/ocaml/opam/issues/6049) **(opam layout upgrade from 2.2~alpha to 2.2~beta seems to delete empty switches)**: Needs more investigation, Raja will take a look
+
+### New PRs
+
+* [#6043](https://github.com/ocaml/opam/issues/6043) **(Synchronise opam file changes in opam-core.opam)**: Even if generated opam file is not the most perfect layout, looks good to Raja
+* [#6045](https://github.com/ocaml/opam/issues/6045) **(Bump version to 2.3.0~alpha~dev)**: CI to fix + some updates. Bumpd version to 2.3 changed reftest output for some opam repo based tests
+* [#6047](https://github.com/ocaml/opam/issues/6047) **(Restore signature of OpamStateConfig.opamroot)**: Good to go in 2.2, as it restores API compatibility. No need for an RC2 for that
+* [#6051](https://github.com/ocaml/opam/issues/6051) **(Allowing packages to override default environment updates)**: o on the idea, to look at it more in details to a later time
+
+
 ## 2024-06-10
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Ryan ([@RyanGibb](https://github.com/RyanGibb))
