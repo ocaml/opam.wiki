@@ -1,6 +1,6 @@
 **Next meeting: 08/07/2024 14:00 CET**
 
-## 2024-06-10
+## 2024-07-01
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
