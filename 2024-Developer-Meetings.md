@@ -1,4 +1,47 @@
-**Next meeting: 17/06/2024 14:00 CET**
+**Next meeting: 08/07/2024 14:00 CET**
+
+## 2024-06-10
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### opam 2.2
+
+Kate asked details on what was merged in the 2.2 branch during her vacation. The release PR was accepted and merged.
+Kate will do the final (2.2.0) release today.
+
+### New issues
+
+We looked at all newly opened issues until #6061, nothing came out as critical or worth discussing in depth apart from:
+- [#6052](https://github.com/ocaml/opam/issues/6052) **(warn when GNU patch is shadowed)** on which Kate noticed that [homebrew-core#174687](https://github.com/Homebrew/homebrew-core/pull/174687) doesn't seem to fix the issue in keg-only mode and she asked homebrew maintainers for help.
+
+### New PRs
+
+We looked at all newly opened PRs until #6055. Nothing much to say apart from that [#6054](https://github.com/ocaml/opam/pull/6054) and [#6055](https://github.com/ocaml/opam/pull/6055) could be good candidate for backports in 2.2.1.
+
+### Discussions
+
+#### Project boards
+
+We discussed the utility of using Github Project boards and we agreed to stop using project board from 2.2.0 on and to use Milestones only instead.
+We also decided to use the Milestone system instead of a single backport PR for backport releases, as-in: we would open PRs to backport in tendem with the main PR going in master. However this can be painful to deal with twice the amount of PRs so to aleviate the pain we would open both PRs but work only on the one going to master, wait for it to be ready to merge and then rebase the backport PR to make sure everything is fixed there too. This way we hopefully would only rebase the backport PR once.
+
+Actionable:
+- close all the Projects
+- use Milestones to keep track of things we really want to do and we're sure is going in a given release, but we can always remove the open ones later if we couldn't make the cut before the release window.
+
+#### Change in release cycle
+
+We agreed on a time-based release cycle. For now we feel like one release every 6 months looks reasonable.
+Raja noted that it would be best for the releases to be in October/April to avoid the added stress from the big holiday times
+
+Given 6 months from now is right around the Chistmas period, we're wondering about doing a special early 2.3.0 release in October with an alpha release in September, if there are enough things merged in the next two months to warrant a 2.3 release.
+
+Whether to branch at the alpha or at the RC, and how long the alpha cycle (outside of the early 2.3 release cycle) would be is still to be decided.
+
+#### Things to discuss at the next meeting:
+- plans for a public meeting
+- discuss how to handle the `next`/`3.0` branch
+
 
 ## 2024-06-24
 
