@@ -6,15 +6,17 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 ### New issues
 
-TOWRITE
+We looked at all the newly opened issues up until #6075.  
+*TOWRITE*
 
 ### New PRs
 
-TOWRITE
+We looked at all the newly opened PRs up until #6069.  
+*TOWRITE*
 
 ### Discussions
 
-TOWRITE
+*TOWRITE*
 
 ## 2024-07-01
 
