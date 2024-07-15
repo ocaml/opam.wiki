@@ -1,5 +1,23 @@
 **Next meeting: 15/07/2024 14:00 CET**
 
+## 2024-07-15
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Keryan ([@Keryan-dev](https://github.com/Keryan-dev)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues
+
+We looked at all the newly opened issues up until #6095.  
+*TOWRITE*
+
+### New PRs
+
+We looked at all the newly opened PRs up until #6094.  
+*TOWRITE*
+
+### Discussions
+
+*TOWRITE*
+
 ## 2024-07-08
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
