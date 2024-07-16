@@ -1,5 +1,11 @@
 **Next meeting: 22/07/2024 14:00 CET**
 
+*Agenda*:
+* New issues/PRs
+* plans for a public meeting
+* discuss how to handle the `next`/`3.0` branch
+* triaging old issues/PRs
+
 ## 2024-07-15
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Keryan ([@Keryan-dev](https://github.com/Keryan-dev)), Raja ([@rjbou](https://github.com/rjbou))
