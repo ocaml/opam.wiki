@@ -1,10 +1,10 @@
 **Next meeting: 22/07/2024 14:00 CET**
 
 *Agenda*:
-* New issues/PRs
-* plans for a public meeting
+* look at new issues/PRs
+* discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
-* triaging old issues/PRs
+* triage old issues/PRs
 
 ## 2024-07-15
 
