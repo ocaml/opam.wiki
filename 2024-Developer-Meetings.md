@@ -1,7 +1,10 @@
 **Next meeting: 22/07/2024 14:00 CET**
 
 *Agenda*:
-* look at new issues/PRs
+* look at new issues/PRs in:
+  * opam
+  * opam-file-format
+  * github.com/ocaml-opam/*
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs
