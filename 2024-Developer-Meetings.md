@@ -1,4 +1,4 @@
-**Next meeting: 22/07/2024 14:00 CET**
+**Next meeting: 05/08/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,95 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-07-29
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### General
+* Raja will take a look at the ICFP
+* Kate propose to change meetings: less issue/PRs listing, more discussions
+  * -> have a list of PRs/issues before the meeting
+  * -> include ocaml-opam repositories too
+
+### opam
+* Issues
+  * [#6111](https://github.com/ocaml/opam/issues/6111) **(merge pin and install):** too hard (needs a lot of specification) to add at current stage
+  * [#6112](https://github.com/ocaml/opam/issues/6112) **(harmonise manpage highlights):** Easy first issue :)
+  * [#6113](https://github.com/ocaml/opam/issues/6113) **(OpamSystem.link do not recreate a existing link):** in the todo list
+  * [#6114](https://github.com/ocaml/opam/issues/6114) **(make opam admin a plugin):** in the todo list, related to [#6118](https://github.com/ocaml/opam/issues/6118), [#5960](https://github.com/ocaml/opam/issues/5960), [#5748](https://github.com/ocaml/opam/issues/5748), etc.
+  * [#6118](https://github.com/ocaml/opam/issues/6118): related to [#6114](https://github.com/ocaml/opam/issues/6114)
+  * [#6120](https://github.com/ocaml/opam/issues/6120) **(curl failure in Windows):** Windows curl is used instead of Cygwin one, David will take a look
+
+* PRs
+  * [#6115](https://github.com/ocaml/opam/issues/6115) **(remove opam & opam-admin packages):** good to go, merged
+
+* Triage old issues & PRs: for future meetings we'll try to add PRs to the agenda that we think can be discussed quickly for a faster round of merge/review (focused on our own PRs, to remember what we've done).
+
+### ocaml-opam
+We also take a round on ocaml-opam projects:
+
+* opam file format:
+  * [opam-file-format#60](https://github.com/ocaml/opam-file-format/issues/60) **(make library thread safe):** ship the generated file, and if menhir is present, regenerate the file. Everyone is ok on the idea, needs to rely on dune
+  * [opam-file-format#51](https://github.com/ocaml/opam-file-format/issues/51) **(replace make build with dune):** remove ocamlbuild, rely only on dune.
+  * TODO: release a 2.2.0 with those PRs, and have 2.1.6 as a backward compatibility version with ocamlbuild.
+
+* opam publish
+  * [opam-publish#161](https://github.com/ocaml-opam/opam-publish/issues/161) **(add --exclude):** David will review it
+
+* opam2web:
+  * Stalling PRs and issues, there is numerous things to do
+
+* ocaml-mccs:
+  * [ocaml-mccs#24](https://github.com/ocaml-opam/ocaml-mccs/issues/24)**(switch selection of GLPK to dune virtual libraries):** david will one day will rebase
+  * [ocaml-mccs#41](https://github.com/ocaml-opam/ocaml-mccs/issues/41)**(compilations fixes):** Needs a review
+  * [ocaml-mccs#52](https://github.com/ocaml-opam/ocaml-mccs/issues/52)**(add missing conf-c++ to opam file):** instant review, merged
+
+* opam-0install-solver
+  * [opam-0install-sover#37](https://github.com/ocaml-opam/opam-0install-sover/issues/37)**(support for avoid-version):** need to be retested & rebased
+
+* opam-depext:
+  * [opam-depext#152](https://github.com/ocaml-opam/opam-depext/issues/152)**(improve opam 2.1+ message):** to update, and merge, Raja will do
+  * [opam-depext#149](https://github.com/ocaml-opam/opam-depext/issues/149)**(fix build on bytecode-only systems):** instant review, merged
+  * TODO: 1.2.2 release to do, once 152 merged
+
+* opam-user-setup:
+  * Look for moving it to ocaml-community, Raja will check for maintenance
+
+* Camelus
+  * Archive the repo, it is no more used
+
+* opam-rt
+  * Some test has been moved to opam reftests cram tests
+  * Once all tests are ported, it can be archived
+  * It won't be updated with new tests
+
+
+## 2024-07-22
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Keryan ([@Keryan-dev](https://github.com/Keryan-dev)), Raja ([@rjbou](https://github.com/rjbou))
+
+* Issues
+  * [#6097](https://github.com/ocaml/opam/issues/6097) **(opam install --check does not check recursively dependencies):** we want to check all dependency cone, current implem check sonly for direct dependencies
+  * [#6101](https://github.com/ocaml/opam/issues/6101) **(opam install --deps only pinning):** does deps-only need to really pin the package, it doesn't seems. To check
+  * [#6109](https://github.com/ocaml/opam/issues/6109) **(install packages on removal):** still discussing
+  * [#6110](https://github.com/ocaml/opam/issues/6110) **(conflict message):** bug to fix, introduced by [#4373](https://github.com/ocaml/opam/issues/4373) fix
+
+* PRs:
+  * [#6098](https://github.com/ocaml/opam/issues/6098) **(opam sw list-available not display by default avoid-version/deprecated):** Raja to review, test to add
+  * [#6100](https://github.com/ocaml/opam/issues/6100) **(avoid double symlink in archive cache):** to decide on it on day
+  * [#6068](https://github.com/ocaml/opam/issues/6068) **(add missing link in archive cache, checksums listed in the opam file):** test green, Raja will do a last review
+  * [#6102](https://github.com/ocaml/opam/issues/6102) **(polymorphic comparison on switch selections):** Seems good, Raja to review
+  * [#6103](https://github.com/ocaml/opam/issues/6103) **(move admin hashes cache under opam root):** Almost ready to review, Kate will review once finished
+  * [#6104](https://github.com/ocaml/opam/issues/6104) **(wget2, --content-disposition option removal):** On the idea, seems good, just need to check with Louis the origin of `--content-disposition`
+  * [#6105](https://github.com/ocaml/opam/issues/6105) **(reftest filtering tag mechanism):** Main idea is to have quick reftests, to be able to run them locally. In the end, proposal to have only norepo step. Introduces the mechanism for later additions
+  * [#6106](https://github.com/ocaml/opam/issues/6106) **(unhelpful conflicts message):** Raja to review
+  * [#6107](https://github.com/ocaml/opam/issues/6107) **(download failures rework, part1):** draft, to take a look at, need to be updated to be complete, or splitted into 2 PRs to remove generic failures
+
+* Discussion about public meetings
+  * On September, we'll try to do a survey for usage + public meeting for next features
+    * Add at ICFP talk a last slide to advertise the survey and public meetings
+  * On opam dev meeting:
+    * Current opam dev meeting are already public, but not advertised. Links are in ocaml.org, but hardly discoverable. Should we add it in the wiki ?
+    * How can we share/communicate with the community? There is several opam channel on OCamllabs slack, discord channels, discussion on discuss, etc. It is hard for someone that want to become a maintainer to see how the team works. There is all the Github interactions, having a completely open channel is hard as there will be too much people (not interesting for all of them, or too many unrelated discussion in it)
 
 ## 2024-07-15
 
