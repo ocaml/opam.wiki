@@ -19,7 +19,25 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Keryan ([@Keryan
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+PRs
+  * [#6132](https://github.com/ocaml/opam/issues/6132) **(git submodule enhancements)**: Raja will write the review
+  * [#6123](https://github.com/ocaml/opam/issues/6123) **(install --check bench)**: last review done, merged
+  * [#6122](https://github.com/ocaml/opam/issues/6122) **(install --check check all deps)**: to rebase, to review, and more important to bench: there is improvement in time and decrease with the rewrite. The idea is to bench all in the same time.
+
+Issues
+  * [#6122](https://github.com/ocaml/opam/issues/6122) **(curl on windows)**: Several person have issues with windows/opam, especially with curl, but different issues (code 43, 44, 35)
+  * [#6133](https://github.com/ocaml/opam/issues/6133) **(unstable package install state)**: not reproducible, found another (related) issue with `pin edit`, [#5922](https://github.com/ocaml/opam/issues/5922) is having related issue with opam upgrade
+  * [#6124](https://github.com/ocaml/opam/issues/6124), [#6128](https://github.com/ocaml/opam/issues/6128) (admin: compare 2 versions): Raja will review
+  * [#6135](https://github.com/ocaml/opam/issues/6135): Raja will update
+
+ocaml/opam projects:
+  * [opam-file-format#60](https://github.com/ocaml/opam-file-format/issues/60)**(thread safe using menhir)**: Raja will review
+  * opam-0install-cudf: Raja will take a look at PRs, light review
+  * opam-depext: release to do
+  * opam-publish: release to do
+  * ocaml-mccs: Kate iwill take a look at PRs
+  * opam.ocaml.org-legacy: empty repo, deleted
+  * Camelus: archived
 
 ## 2024-07-29
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
