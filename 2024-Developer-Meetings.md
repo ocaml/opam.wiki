@@ -3,15 +3,23 @@
 *Agenda*:
 * look at new issues/PRs in:
   * opam
-    * https://github.com/ocaml/opam/pull/6123
-    * https://github.com/ocaml/opam/issues/6133
-    * https://github.com/ocaml/opam/issues/6120
-    * https://github.com/ocaml/opam/pull/6132
   * opam-file-format
   * github.com/ocaml-opam/*
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-08-12
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Keryan ([@Keryan-dev](https://github.com/Keryan-dev)), Raja ([@rjbou](https://github.com/rjbou))
+
+*TOWRITE*
+
+## 2024-08-05
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+*TOWRITE*
 
 ## 2024-07-29
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
