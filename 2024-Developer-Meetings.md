@@ -1,4 +1,4 @@
-**Next meeting: 05/08/2024 14:00 CET**
+**Next meeting: 19/08/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -13,31 +13,50 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Keryan ([@Keryan-dev](https://github.com/Keryan-dev)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+### New issues/PRs
+
+Raja will try to write a script to automatically retrieve all new PR & issue of the ocaml-opam repositories. This way we can  have an overview of what's new at a glance.
+
+* [#6145](https://github.com/ocaml/opam/issues/6145) / [#6146](https://github.com/ocaml/opam/pull/6146) **(disable git shallow clone for sources)**: Raja will review it. It looks fine at a glimps.
+* [#6148](https://github.com/ocaml/opam/issues/6148) **(OCaml 5 support on windows)**: this could be fixed using by duplicating the file and using dune to use one or the other depending on the current OCaml version. However this brought up the question of the whether we want to keep supporting OCaml 4.14 in view of the PRs wanting to use domains such as [#5966](https://github.com/ocaml/opam/pull/5966) and [#5877](https://github.com/ocaml/opam/pull/5877). The cost of maintaining an abstraction layer for OCaml 4 support is uncertain and subject to future discussion.
+* [ocaml-opam/cache](https://github.com/ocaml-opam/cache) will be able to be archived once it is not used anymore in the 2.2 branch when [#6087](https://github.com/ocaml/opam/pull/6087) is merged
+
+The issues up to #6148 and PRs up to #6146 didn't require further discussions
+
+### Releases
+
+Kate released opam-publish but had issues with opam-depext as the release script seems to be broken (see [ocaml/opam-repository#26334](https://github.com/ocaml/opam-repository/pull/26334))
+
+### Triage old issues
+
+A new routine was introduced. Each week we ask for an approximate number of older PR to review.
+
+This week review list:
+- [#5317](https://github.com/ocaml/opam/pull/5317) **(speedup opam list)**
+- [#5665](https://github.com/ocaml/opam/pull/5665) **(mark packages unavailable when opam-version is unsupported)**
+- [#5858](https://github.com/ocaml/opam/pull/5858) **(improve CONTRIBUTING.md)**
+- [#5489](https://github.com/ocaml/opam/pull/5489) **(make all writes atomic)**
+- [#6098](https://github.com/ocaml/opam/pull/6098) **(improve opam switch list-available)**
+
+### Discussion: how to handle the next/3.0 branch
+
+Things to figure out:
+- How much things to we want to change?
+- How to do the transition between 2.x to 3.0?
+- How do we use branches and PRs to work effectively?
+
+The discussion mostly centered on the latter point. Different solutions were discussed, such as:
+- having just one 3.0 branch and potentially a meta issue to track the changes
+- having just individual PRs that we keep rebasing against master and a meta PR or issue
+- having individual PRs reviwed and merged in a 3.0 branch, a 3.0 branch rebased against master, then when we're ready, re-introduce each PRs individually against master (easy to do a diff of diffs)
+
+Rebases against master in the 3.0 branch could be automated using Github Action (e.g. daily).
 
 ## 2024-08-05
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-PRs
-  * [#6132](https://github.com/ocaml/opam/issues/6132) **(git submodule enhancements)**: Raja will write the review
-  * [#6123](https://github.com/ocaml/opam/issues/6123) **(install --check bench)**: last review done, merged
-  * [#6122](https://github.com/ocaml/opam/issues/6122) **(install --check check all deps)**: to rebase, to review, and more important to bench: there is improvement in time and decrease with the rewrite. The idea is to bench all in the same time.
-
-Issues
-  * [#6122](https://github.com/ocaml/opam/issues/6122) **(curl on windows)**: Several person have issues with windows/opam, especially with curl, but different issues (code 43, 44, 35)
-  * [#6133](https://github.com/ocaml/opam/issues/6133) **(unstable package install state)**: not reproducible, found another (related) issue with `pin edit`, [#5922](https://github.com/ocaml/opam/issues/5922) is having related issue with opam upgrade
-  * [#6124](https://github.com/ocaml/opam/issues/6124), [#6128](https://github.com/ocaml/opam/issues/6128) (admin: compare 2 versions): Raja will review
-  * [#6135](https://github.com/ocaml/opam/issues/6135): Raja will update
-
-ocaml/opam projects:
-  * [opam-file-format#60](https://github.com/ocaml/opam-file-format/issues/60)**(thread safe using menhir)**: Raja will review
-  * opam-0install-cudf: Raja will take a look at PRs, light review
-  * opam-depext: release to do
-  * opam-publish: release to do
-  * ocaml-mccs: Kate iwill take a look at PRs
-  * opam.ocaml.org-legacy: empty repo, deleted
-  * Camelus: archived
+*TOWRITE*
 
 ## 2024-07-29
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
