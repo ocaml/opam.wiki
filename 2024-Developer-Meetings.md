@@ -1,6 +1,7 @@
 **Next meeting: 19/08/2024 14:00 CET**
 
 *Agenda*:
+* opam 2.2.1
 * look at new issues/PRs in:
   * opam
   * opam-file-format
