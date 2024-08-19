@@ -1,7 +1,6 @@
-**Next meeting: 19/08/2024 14:00 CET**
+**Next meeting: 26/08/2024 14:00 CET**
 
 *Agenda*:
-* opam 2.2.1
 * look at new issues/PRs in:
   * opam
   * opam-file-format
@@ -9,6 +8,48 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-08-19
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Keryan ([@Keryan-dev](https://github.com/Keryan-dev)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6160 and PRs up to #6154 didn't require further discussions
+
+### Releases
+
+opam 2.2.1 was proposed to be released. One backport PR missing is [#6143](https://github.com/ocaml/opam/pull/6143) backporting a still-in-discussion PR to fix the issue Windows 11 have with a broken version of curl shipped by a recent update. We're unsure if the fix is correct and would like David's input before doing anything hasty. In its current state, the `2.2` branch backports regression fixes that users have noticed (see this [Discuss post](https://discuss.ocaml.org/t/how-to-list-all-root-dependencies-in-the-current-switch/15142)) so we think we can release it in its current state and look at a 2.2.2 release if necessary for the Windows 11/curl issue. The release announcement will contain a disclaimer about the current state of opam in Windows 11 to make sure users are aware of it.
+
+Kate released a new version of opam-depext as the previous release was broken. The cause is the lack of CI, however given the deprecated status of the package we will only add a new CI if further work is done or to be reviewed in opam-depext.
+
+### Triage old issues
+
+This week review list:
+- [#6106](https://github.com/ocaml/opam/pull/6106) **(fix unhelpful conflict messages)**
+- [#6130](https://github.com/ocaml/opam/pull/6130) **(upgrade to opam-0install-cudf)**
+- [#5665](https://github.com/ocaml/opam/pull/5665) **(mark unsupported versions of opam unavailable)**
+- [#6122](https://github.com/ocaml/opam/pull/6122) **(recursive opam install --check)**
+- [#6132](https://github.com/ocaml/opam/pull/6132) **(ensure git submodules are fetched correctly)**
+
+Further context were given on a couple of those PRs:  
+- [#6130](https://github.com/ocaml/opam/pull/6130): Kate is hoping to convince a number of users to switch to the `builtin-0install` solver as she believes the solver is ready for a more general day-to-day use outside of CI systems. Her goal would be to see if its day-to-day use is viable and if so, propose a switch from `builtin-mccs+glpk` to `builtin-0install` in opam 2.4 or 2.5 as it would fix most remaining solver timeouts and speedup every opam commands that use the solver (e.g. `opam install` or `opam upgrade`) by around 2 to 3 seconds each.
+- [#5665](https://github.com/ocaml/opam/pull/5665): One remaining interogation stemming from the review was whether or not having a special case when `Bad_version` is raised with a older version, is necessary. In its current state, the PR does not special case and has a general enough message for it to include both older or newer incompatible versions. This was deemed acceptable.
+
+### Discussion: how to handle the next/3.0 branch
+
+Following up on the discussion from last week, we tried to detail how to do a smooth transition between 2.x to 3.0.
+
+Draft of what could be our transition steps between 2.x and 3.0:
+* Add support for the transition between 2.x to 3.0 in `opam-package-upgrade`
+* Upgrade `opam-publish`, `opam-ed` and other plugins or tools using the opam library
+* Create `ocaml-opam/opam-repository3` as a temporary test repository where the master branch is using the `3.0` format
+  * Create an automatic upgrade tool that would take opam-repository master and transform it to its 3.0 format into opam-repository3 every couple of hours
+  * Create an automatic downgrade tool to ensure the repository can be downgraded to its previous state (will be used later)
+  * This repository would only be used during developement pre-alpha and maybe during the alpha phase and would be archived after
+* During the beta/rc phase, add a new `3.0` branch to opam-repository, move the content of `opam-repository3` to it and add a redirection to it in master and opam2web for users of opam 3.0
+* After the release, merge the `3.0` to master and move the old `master` branch to a `2.0` branch
+  * Use the downgrade tool mentioned above to upgrade the `2.0` branch with new packages. If a new package absolutely requires a new feature, then mark it unavailable with a description stating the reason for the unavaibility. It isn't clear how long the downgrade tool would need to run.
 
 ## 2024-08-12
 
