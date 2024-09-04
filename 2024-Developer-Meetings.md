@@ -15,7 +15,15 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 ### opam-repository compiler packages reorganization
 
-**TOWRITE**
+David talked about a way to make the `ocaml-base-compiler` and `ocaml-variants` packages easier to update and patch in opam-repository, in preparation for the patches required to have OCaml >= 4.08 with Windows support.
+
+Currently `ocaml-base-compiler.<version>` and `ocaml-variants.<version>+options` duplicate a good chunk of the package. The goal would be to unify them into a new `ocaml-compiler` package and make `ocaml-base-compiler` and `ocaml-variants` depend on it with the addition of `ocaml-option-vanilla` for the former.
+
+While talking about this, we also talked about the `host-*` and `arch-*` packages that have broken lock files since their merge in opam-repository ([#6042](https://github.com/ocaml/opam/issues/6042)).
+A temporary solution would be to make those packages be `os = "win32"` only. This change wouldn't require anyone to recompile their switch and would fix `opam lock` regardless of the opam version used.
+A more long term solution (e.g. packages like `eio_main` suffer from this too) would be to have a truely portable lock file by keeping filters in the lock file. Those filters might have to be merged with the `available` field of the package.
+
+We also briefly talked about possible future plans for package variables and cross-compilation.
 
 ### New issues/PRs
 
