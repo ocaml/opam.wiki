@@ -1,4 +1,4 @@
-**Next meeting: 09/09/2024 14:00 CET**
+**Next meeting: 16/09/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,18 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-09-10
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+
+### New issues/PRs
+
+The issues up to #6194 and PRs up to #6192 didn't require further discussions
+
+### opam 2.3 release
+
+*TOWRITE*
 
 ## 2024-09-03
 
