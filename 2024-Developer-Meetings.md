@@ -42,13 +42,10 @@ We also briefly talked about possible future plans for package variables and cro
 
 The issues up to #6185 and PRs up to #6186 didn't require further discussions
 
-### Old issues/PRs
+### Old issues/PRs and opam 2.3 release
 
-*TOWRITE*
-
-### opam 2.3 release
-
-*TOWRITE*
+We agreed on starting the release process for 2.3 but first we looked at all the issues and PRs in the 2.3.0\~alpha milestone and tried to finish and merge a handful of them together. 6 were finished, reviewed and merged, but 20 still remained to be looked at.  
+A handful of them were also moved to a new 2.4.0\~alpha1 milestone as we do not have time to work on them in a reasonable amount of time in this release cycle.
 
 ## 2024-08-19
 
