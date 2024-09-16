@@ -19,7 +19,8 @@ The issues up to #6194 and PRs up to #6192 didn't require further discussions
 
 ### opam 2.3 release
 
-*TOWRITE*
+We think the opam 2.3 release cycle could be started next Thursday. This would give us time to have an alpha, beta, rc and final with 2 weeks of testing between each of them, as well as giving everyone time to look at what's left in the 2.3.0\~alpha1 milestone, and still have the final release before November.  
+We will decide what to do at the next weekly meeting.
 
 ## 2024-09-03
 
@@ -43,11 +44,11 @@ The issues up to #6185 and PRs up to #6186 didn't require further discussions
 
 ### Old issues/PRs
 
-**TOWRITE**
+*TOWRITE*
 
 ### opam 2.3 release
 
-**TOWRITE**
+*TOWRITE*
 
 ## 2024-08-19
 
