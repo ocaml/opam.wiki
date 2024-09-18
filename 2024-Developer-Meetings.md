@@ -30,7 +30,8 @@ We agreed on trying-out branching the 2.3 branch for the alpha. The release is p
 
 ### Discussions
 
-*TOWRITE*
+- Weekly meetings can be advertised a little more than they are for people who want to contribute and come ask questions
+- Questions about the location of the install script came to us. We think it would be nice to have a install script in opam.ocaml.org/install.sh and in ocaml.org which would redirect to the github script. This would offer an easier way to remember how to install opam.
 
 ## 2024-09-10
 
