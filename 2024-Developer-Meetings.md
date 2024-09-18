@@ -1,4 +1,4 @@
-**Next meeting: 16/09/2024 14:00 CET**
+**Next meeting: 23/09/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,29 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-09-16
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6195 and PRs up to #6197 didn't require further discussions
+
+### opam 2.3 release
+
+We agreed on trying-out branching the 2.3 branch for the alpha. The release is planned for Thursday. Before then we'll have a look at:
+- [#5564](https://github.com/ocaml/opam/pull/5564) **(Stop populating opam file with extra-files)**
+- [#6124](https://github.com/ocaml/opam/pull/6124) **(opam admin compare-versions)**
+- [#5960](https://github.com/ocaml/opam/pull/5960) **(opam admin migrate-extrafiles)**
+- [#5665](https://github.com/ocaml/opam/pull/5665) **(mark future opam files as unavailable)**
+- [#5381](https://github.com/ocaml/opam/pull/5381) **(fix when user belong to more than 32 groups)** The bump to dune lang 2.6 needs to be in the changelog and the dune lower bound need to be updated in the opam files. Raja will review it
+- [#6027](https://github.com/ocaml/opam/pull/6027) **(improve rsync error message)** Raja will review it
+- [#6188](https://github.com/ocaml/opam/pull/6188) **(opam 2.2 misdiagnosing parse errors for opam-version: "2.2")**
+
+### Discussions
+
+*TOWRITE*
 
 ## 2024-09-10
 
