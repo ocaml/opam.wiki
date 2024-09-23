@@ -1,4 +1,4 @@
-**Next meeting: 23/09/2024 14:00 CET**
+**Next meeting: 30/09/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,19 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-09-23
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+
+### New issues/PRs
+
+- [#6202](https://github.com/ocaml/opam/issues/6202) **(opam exec -- ./script.sh fails)** David has an idea of what could be wrong and will have a look
+- We had a quick review of the [blog post for 2.3.0\~alpha1](https://github.com/ocaml/platform-blog/pull/105)
+
+### Old issues/PRs
+
+- [#5809](https://github.com/ocaml/opam/issues/5809) **(local git repositories include untracked files)** David wondered if someone is working on this issue in time for the next 2.3.0 alpha or beta. Kate remembers that Raja had a look at it during ICFP. The issue was assigned to Raja while waiting for next week's meeting.
 
 ## 2024-09-16
 
