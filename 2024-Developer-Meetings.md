@@ -3,6 +3,7 @@
 *Agenda*:
 * look at new issues/PRs in:
   * opam
+    * [#6124](https://github.com/ocaml/opam/pull/6124)
   * opam-file-format
   * github.com/ocaml-opam/*
 * discuss plans for a public meeting
