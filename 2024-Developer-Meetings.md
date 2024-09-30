@@ -1,15 +1,31 @@
-**Next meeting: 30/09/2024 14:00 CET**
+**Next meeting: 07/10/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
   * opam
-    * [#6124](https://github.com/ocaml/opam/pull/6124)
   * opam-file-format
   * github.com/ocaml-opam/*
-* discuss "what to do during alpha/beta/rc phase of a release cycle"
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-09-30
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+* *TOWRITE*
+
+The issues up to #6202 and PRs up to #6214 didn't require further discussions
+
+### Old issues/PRs
+
+* [#6124](https://github.com/ocaml/opam/pull/6124): *TOWRITE*
+
+### Discussion
+
+* subject "what to do during alpha/beta/rc phase of a release cycle": *TOWRITE*
 
 ## 2024-09-23
 
