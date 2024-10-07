@@ -1,4 +1,4 @@
-**Next meeting: 07/10/2024 14:00 CET**
+**Next meeting: 14/10/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,24 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-10-07
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+* [#6217](https://github.com/ocaml/opam/pull/6217) **(fix getconf call on openbsd)** is a PR to backport to 2.3. Do we want to backport the whole PR or just the fix? Kate thought it might be too annoying so it was agreed to backport the whole thing, but looking post-meeting it wasn't that bad so the question is still up in the air for now.
+* [#6219](https://github.com/ocaml/opam/pull/6219) **(fix lint W59 with local paths)** is a fix for a 2.3 regression. The question of whether a url is a local archive or a local directory can't be anwered only from reading the file. It could be interesting in the future to show this explicitly by either using the "unused" (currently aliased) `archive:` field or constructing a pseudo url `archive+file://...`. In the meantime the approximation for local paths was accepted. Raja will update the PR.
+
+The issues up to #6218 and PRs up to #6225 didn't require further discussions
+
+### 2.3 release cycle
+
+* [#6135](https://github.com/ocaml/opam/pull/6135) **(exhaustive tests for opam pin)** *TOWRITE*
+* The 2.3 release cycle is one week late compared to the anticipated schedule due to a couple of regressions detected in 2.3.0\~alpha1. We'll release an alpha2 or beta1 on Thursday.
+* While working on [#6135](https://github.com/ocaml/opam/pull/6135) Raja saw some issue with `opam pin scan` on windows which outputs spurious `\r`, however those characters are passed directly to `opam pin add` since it's piped to it. David will have a look at it.
+
 
 ## 2024-09-30
 
