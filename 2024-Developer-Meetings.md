@@ -5,6 +5,7 @@
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
+* discuss how to improve the release process
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
