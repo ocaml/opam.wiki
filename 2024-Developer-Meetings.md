@@ -1,4 +1,4 @@
-**Next meeting: 14/10/2024 14:00 CET**
+**Next meeting: 28/10/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -9,6 +9,14 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-10-21
+
+*TOWRITE*
+
+## 2024-10-14
+
+*TOWRITE*
 
 ## 2024-10-07
 
