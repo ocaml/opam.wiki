@@ -5,18 +5,38 @@
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
-* discuss how to improve the release process
+* discuss how to improve the testsuite
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
 ## 2024-10-21
 
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6248 and PRs up to #6252 didn't require further discussions
+
+### Discussion: improve the release process
+
 *TOWRITE*
+
 
 ## 2024-10-14
 
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+* [#6232](https://github.com/ocaml/opam/issues/6232) **(install.sh binaries do not work on OpenBSD 7.6)** Kate will have a look during the release of opam 2.3.0\~beta1 later today but the issue seems to be a bit tricky to deal with as previous versions of the API seem to not work at all
+
+The issues up to #6235 and PRs up to #6236 didn't require further discussions
+
+### Discussions
+
 *TOWRITE*
+
 
 ## 2024-10-07
 
