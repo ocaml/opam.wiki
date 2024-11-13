@@ -1,4 +1,4 @@
-**Next meeting: 12/11/2024 14:00 CET**
+**Next meeting: 20/11/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -9,6 +9,22 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-11-12
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6288 and PRs up to #6290 didn't require further discussions
+
+### Release 2.3.0
+
+The final release was given a go.
+
+### Discussion: improve the testsuite
+
+*TOWRITE*
 
 ## 2024-10-28
 
