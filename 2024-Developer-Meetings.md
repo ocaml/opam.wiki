@@ -1,15 +1,29 @@
-**Next meeting: 20/11/2024 14:00 CET**
+**Next meeting: 25/11/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
-* discuss how to improve the testsuite
-* look at issues/PRs tagged as "CONSIDER CLOSING"
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2024-11-18
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6300 and PRs up to #6303 didn't require further discussions
+
+### Looked at the "consider closing" tickets
+
+all consider for close tickets were closed (too old, fixed or no feedbacks) except for [#5762](https://github.com/ocaml/opam/pull/5762) which was deemed relevant in to help users test fixes locally easier/faster.
+
+### Discussion: software heritage fallback fixes (#6036)
+
+*TOWRITE*
 
 ## 2024-11-12
 
@@ -34,6 +48,10 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 ### New issues/PRs
 
 The issues up to #6269 and PRs up to #6256 didn't require further discussions
+
+### Discussion: improve the testsuite
+
+*TOWRITE*
 
 ## 2024-10-21
 
