@@ -19,11 +19,12 @@ The issues up to #6300 and PRs up to #6303 didn't require further discussions
 
 ### Looked at the "consider closing" tickets
 
-all consider for close tickets were closed (too old, fixed or no feedbacks) except for [#5762](https://github.com/ocaml/opam/pull/5762) which was deemed relevant in to help users test fixes locally easier/faster.
+All consider for close tickets were closed (too old, fixed or no feedbacks) except for [#5762](https://github.com/ocaml/opam/pull/5762) which was deemed relevant in to help users test fixes locally easier/faster.
 
 ### Discussion: software heritage fallback fixes (#6036)
 
-*TOWRITE*
+Summary in https://github.com/ocaml/opam/pull/6036#issuecomment-2483538866
+Once the fallback really used (with all the needed tooling, etc.), it'll be possible to reintroduce some other tools support.
 
 ## 2024-11-12
 
@@ -35,11 +36,17 @@ The issues up to #6291 and PRs up to #6290 didn't require further discussions
 
 ### Release 2.3.0
 
-The final release was given a go.
+The final release was given a go, no issue declared.
 
-### Discussion: improve the testsuite
+### Discussion: improve the testsuite - follow-up
 
-*TOWRITE*
+Following last dev meetin test suite discussion, we continued it with David.
+We precised some elements:
+* Once a prefix file is added, it can be changed only concerning the addition of new scripts, it can't be updated with an environment update
+* Several prefix files can be present (same level or waterfall)
+* We'd go for the move of existing test, first with the ones that are a command options exhaustivness (like lint or pin ones)
+* Keep in mind windows when doing the newt test engine :)
+* We should keep in mind performances, and more specifically the ability to run a specific test
 
 ## 2024-10-28
 
@@ -51,7 +58,29 @@ The issues up to #6269 and PRs up to #6256 didn't require further discussions
 
 ### Discussion: improve the testsuite
 
-*TOWRITE*
+There is an issue with the testsuite:
+* one file by command or subcommand
+* if it is not append, environment of test below the addition may change
+* if it is append only, we no more have tests of same element in the same area
+
+For example (not real): in an `opam install` test, if we want to add a test in the section in the middle of the test file concerning "--deps-only" by adding a new package in the used repository, it will change the repository to the rest of the test. If we remove the package from the repository after that added test, it still remains on an opam command, the environment may not be exactly the same. 
+
+The proposed solution is to change the testsuite from files to a set of layered files
+```
+tests/reftests/
+  |- pin
+    |- prefix.test <- the prefix for all the tests under this directory
+    |- scan
+      |- targets.test
+      |- kinds.test
+```
+Like that for we still have the test of same element in the same area, and we have the append only part. The prefix is here to avoid duplicating the several setup (scripts, repo, etc.).
+One of the cons is that it wil result in thousand of little test files. Not really an issue. The issue will be on the thousands of opam root créated, but it is not too big.
+It will also only target test not depending on OCaml opam repositories.
+There is also an issue on how to transfer current test suite to the new one:
+* keep as is and only add new ones in subdirectories: it goes against the same test near location idea, hard to find where this features is tested
+* move them into several tiny tests: we can't ensure that the new test reproduces exactly the same environement before the bug fix (it is possible but too time consuming)
+
 
 ## 2024-10-21
 
