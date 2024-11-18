@@ -17,7 +17,7 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 ### New issues/PRs
 
-The issues up to #6288 and PRs up to #6290 didn't require further discussions
+The issues up to #6291 and PRs up to #6290 didn't require further discussions
 
 ### Release 2.3.0
 
