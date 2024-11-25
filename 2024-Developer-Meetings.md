@@ -9,6 +9,28 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2024-11-25
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+* #6307: *TOWRITE*
+* #6308: *TOWRITE*
+* #6309: *TOWRITE*
+
+The issues up to #6310 and PRs up to #6309 didn't require further discussions
+
+### Old issues/PRs
+
+* #6274: *TOWRITE*
+* #6217: *TOWRITE*
+* #5563: *TOWRITE*
+
+### Discussion: What is the best way to start using OCaml 5 features?
+
+*TOWRITE*
+
 ## 2024-11-18
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
