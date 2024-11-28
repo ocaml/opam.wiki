@@ -1,4 +1,4 @@
-**Next meeting: 25/11/2024 14:00 CET**
+**Next meeting: 02/12/2024 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -15,21 +15,30 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 ### New issues/PRs
 
-* #6307: *TOWRITE*
-* #6308: *TOWRITE*
-* #6309: *TOWRITE*
-
 The issues up to #6310 and PRs up to #6309 didn't require further discussions
+
+Discussion are in the comments of these issues/PRs
+* [#6307 (comment)](https://github.com/ocaml/opam/issue/6307#issuecomment-2498025447), Running opam env in non-cygwin bash on windows adds /cygdrive prefixes to each entry of PATH
+* [#6308 (comment)](https://github.com/ocaml/opam/issue/6308#issuecomment-2494751528), Add action for publishing package to WinGet
+  * Very welcome!
+* [#6309 (comment)](https://github.com/ocaml/opam/issue/6309#issuecomment-2498035203), Don't ask confirmation when pinning a new package
+
 
 ### Old issues/PRs
 
-* #6274: *TOWRITE*
-* #6217: *TOWRITE*
-* #5563: *TOWRITE*
+Same here, resulting discussion are in the PRs as comment
+* [#6274 (comment)](https://github.com/ocaml/opam/issue/6309#issuecomment-2498035203), Make it so pin list display the current revision of the pinned repo
+* [#6217 (comment)](https://github.com/ocaml/opam/issue/6217#discussion_r1858702399), [#6217 (comment)](https://github.com/ocaml/opam/issue/6217#issuecomment-2501050272), Use a C stub to call uname(2) instead of calling the uname(1) command
+* [#5563 (comment)](https://github.com/ocaml/opam/issue/5563#issuecomment-2501493991), source: add `--no-checksums` & `--require-checksums` flags
+  * Lead to a more global discussion on how these options are handled, cf [#6311](https://github.com/ocaml/opam/issue/6311) & [#6312](https://github.com/ocaml/opam/issue/6312)
 
 ### Discussion: What is the best way to start using OCaml 5 features?
 
-*TOWRITE*
+* Existing PRs: [#5877](https://github.com/ocaml/opam/issue/5877) & [#6192](https://github.com/ocaml/opam/issue/6192)
+
+We can't switch to OCaml 5 only, some distribution would no more be able to ship opam because of the absence of OCaml 5. To handle that backward compatibility, it is possible to use thread implementation for 4.14, but it is slower ; or detect 4.14 usage and use another library, but it can lead to more complication.
+We aim to try to keep it possible to run "single-domain" so that OCaml 4 can be trivially shimmed. If that becomes too hard or, for example, we have a compelling case for effects, then we can revisit and perhaps decided to nominate an LTS release to keep native 32-bit support around for a bit longer.
+
 
 ## 2024-11-18
 
