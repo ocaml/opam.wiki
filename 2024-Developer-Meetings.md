@@ -17,14 +17,21 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6322 and PRs up to #6321 didn't require further discussions
 
-- https://github.com/ocaml/opam/pull/6316: TOWRITE
-- https://github.com/ocaml/opam/pull/6318: TOWRITE
-- https://github.com/ocaml/opam/pull/6319: TOWRITE
-- https://github.com/ocaml/opam/pull/6321: TOWRITE
+* Fail when trying to pin a package whose definition could not be found instead of forcing interactive edition: [#6319 (comment)](https://github.com/ocaml/opam/pull/6319#issuecomment-2523673953)
+* [#6321](https://github.com/ocaml/opam/issues/6321): Upgrade to opam-file-format 2.2.0
+  * waiting for opam-file-format menhir switch [off#60](https://github.com/ocaml/opam-file-format/pull/60) and [off#58](https://github.com/ocaml/opam-file-format/pull/58)
+  * needed for the OCaml 5 support
 
 ### Old issues/PRs
 
-TOWRITE
+We took a look to [2.4 list](https://github.com/ocaml/opam/milestone/62). There is already a lot of PRs, on all states (from rework to last review tbd), we will try to have the maximum merged.
+
+#4933 (repo add/set-url: add --no-action) lead us to a discussion to update `repos-config` file format, to be more simple and more descriptive (see [#4933 comment](https://github.com/ocaml/opam/pull/4933#issuecomment-2523714418) and [#6327](https://github.com/ocaml/opam/ssues/6327).
+
+### Discussion: release 2.4
+
+* Beginning of process on mars 2025 for a final release april
+* Kate wants to focus on performance works, patch & tar via libraries
 
 ## 2024-11-25
 
