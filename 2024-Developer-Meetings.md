@@ -17,12 +17,17 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6329 and PRs up to #6330 didn't require further discussions
 
-TOWRITE
+* Nix [issue](https://github.com/NixOS/nixpkgs/pull/363770) with sandbox, as they need to mount some directories inside `/run`. A PR will be opened ([#6333](https://github.com/ocaml/opam/issues/6333), but we need a more generic way to do it if the situation happens again.
 
 ### Old issues/PRs
 
-TOWRITE
+* [opam-publish#165 (comment)](https://github.com/ocaml-opam/opam-publish/issues/165#issuecomment-2545416381): Proposal: Integrate Opam CI Lint Functionality into opam-publish
+* [#6316](https://github.com/ocaml/opam/issues/6316): opam env for CI
+  * we are going for the json output way, and let the CI job work with that information
 
+### Discussion: release 2.4
+
+OCaml 5.4 is planned to be released on april, we can do the opam 2.4 release just before (as planned).
 
 ## 2024-12-02
 
