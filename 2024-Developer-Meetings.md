@@ -17,9 +17,11 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6339 and PRs up to #6335 didn't require further discussions
 
-- changes to opam admin check: *TOWRITE*
-- extraction of opam-admin: *TOWRITE*
-- look at the opam-publish PR: *TOWRITE*
+* [#6335 (comment)](https://github.com/ocaml/opam/pull/6335#issuecomment-2545824501): changes to opam admin check, disable `--with-*` selection
+
+### Old issues/PRs
+
+* [#6114 (comment](https://github.com/ocaml/opam/issues/6114#issuecomment-2546162563): preliminary work for externalising `opam admin` as a plugin
 
 ## 2024-12-10
 
