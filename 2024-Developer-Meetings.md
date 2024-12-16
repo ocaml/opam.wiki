@@ -17,7 +17,9 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6339 and PRs up to #6335 didn't require further discussions
 
-*TOWRITE*
+- changes to opam admin check: *TOWRITE*
+- extraction of opam-admin: *TOWRITE*
+- look at the opam-publish PR: *TOWRITE*
 
 ## 2024-12-10
 
