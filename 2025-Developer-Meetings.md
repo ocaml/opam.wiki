@@ -17,7 +17,13 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6366 and PRs up to #6367 didn't require further discussions
 
-*TOWRITE*
+### Discussions
+
+Alpha release of ocaml-patch soon, to integrate to opam for 2.4&
+
+## 2025-01-13
+
+No meeting
 
 ## 2025-01-07
 
