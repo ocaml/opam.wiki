@@ -30,8 +30,10 @@ only update it when a new package is added; but it needs a removal mechanism to
 remove already stored Nix packages from that internal install (there is no
 simple way to update that internal install, it would be an update of the file).
 It is a very delicate issue to remove depexts in other distribution (user
-managed system), but for internal ones (Nix, Cygwin) it is doable and
-preferable as the user has no way to interact with the internal install. It is
+managed system), but for internal ones (Nix, Cygwin) is doable but have its pro
+and cons: some think it is preferable as the user has no way to interact with
+the internal install, some think that it is as delicate a non internal install
+as user may change it. It is
 possible to add this functionality at `opam remove` as it is done now at `opam
 install` for system packages install. After some discussions and projections,
 we end up by keeping the way it is done currently in the PR (propagate the
