@@ -1,4 +1,4 @@
-**Next meeting: 10/02/2025 14:00 CET**
+**Next meeting: 17/02/2025 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,16 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-02-10
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6379 and PRs up to #6377 didn't require further discussions
+
+*TOWRITE*
 
 ## 2025-02-03
 
