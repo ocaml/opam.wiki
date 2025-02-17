@@ -1,4 +1,4 @@
-**Next meeting: 17/02/2025 14:00 CET**
+**Next meeting: 24/02/2025 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
