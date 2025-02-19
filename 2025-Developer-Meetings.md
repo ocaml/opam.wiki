@@ -15,9 +15,19 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 ### New issues/PRs
 
-The issues up to #6381 and PRs up to #6387 didn't require further discussions
+The issues up to #6387 and PRs up to #6381 didn't require further discussions
 
-*TOWRITE*
+### Discussions
+
+#### opam list selector precedence
+
+Issue [#6387](https://github.com/ocaml/opam/issues/6387)
+See [comment](https://github.com/ocaml/opam/issues/6387#issuecomment-2663192441) and [comment](https://github.com/ocaml/opam/issues/6387#issuecomment-2669449210)
+
+#### `opam install . --deps-only` issue
+
+Issue [#6379](https://github.com/ocaml/opam/issues/6379)/[#6248](https://github.com/ocaml/opam/issues/6248) & PR [#6256](https://github.com/ocaml/opam/issues/6256)
+see [comment](https://github.com/ocaml/opam/issues/6248#issuecomment-2669505384) and issue [#6390](https://github.com/ocaml/opam/issues/6390).
 
 ## 2025-02-10
 
@@ -27,7 +37,20 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6379 and PRs up to #6377 didn't require further discussions
 
-*TOWRITE*
+<!--
+https://github.com/dbuenzli/topkg/issues/142#issuecomment-2619545503
+https://github.com/ocaml/setup-ocaml/pull/933
+--!>
+
+### Discussions
+
+#### `opam admin` split
+
+There is no (simple) way to keep a complete working history, and it is not
+required for other plugins. The solution we would go for is to just keep the
+history and make plugins changes on top of that, like that we have at least a
+working `git blame`. Everything is ready for the split, we pause that until we
+see more with `opam admin` users.
 
 ## 2025-02-03
 
