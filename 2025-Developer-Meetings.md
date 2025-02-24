@@ -1,4 +1,4 @@
-**Next meeting: 24/02/2025 14:00 CET**
+**Next meeting: 03/03/2025 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,16 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-02-24
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6395 and PRs up to #6394 didn't require further discussions
+
+*TOWRITE*
 
 ## 2025-02-17
 
@@ -40,7 +50,7 @@ The issues up to #6379 and PRs up to #6377 didn't require further discussions
 <!--
 https://github.com/dbuenzli/topkg/issues/142#issuecomment-2619545503
 https://github.com/ocaml/setup-ocaml/pull/933
---!>
+-->
 
 ### Discussions
 
