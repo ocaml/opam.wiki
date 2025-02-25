@@ -17,7 +17,10 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 The issues up to #6395 and PRs up to #6394 didn't require further discussions
 
-*TOWRITE*
+### Discussions
+
+* PR [#6393](https://github.com/ocaml/opam/issues/6393): `repos-config` syntaxe & soft/hard update to discuss on next meeting, we took a tour of parser printer used for the new syntax
+* PR [#6394](https://github.com/ocaml/opam/issues/6394) on adding a job that test opam lib reverse dependencies, see [comment](https://github.com/ocaml/opam/pull/6394#issuecomment-2682571344)
 
 ## 2025-02-17
 
