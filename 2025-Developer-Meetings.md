@@ -7,6 +7,7 @@
   * github.com/ocaml-opam/*
 * https://github.com/dbuenzli/cmdliner/issues/200
 * discuss the soft/hard upgrade feature
+* https://github.com/ocaml/opam/pull/6307
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
