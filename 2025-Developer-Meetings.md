@@ -1,16 +1,37 @@
-**Next meeting: 03/03/2025 14:00 CET**
+**Next meeting: 10/03/2025 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
-* https://github.com/dbuenzli/cmdliner/issues/200
-* discuss the soft/hard upgrade feature
-* https://github.com/ocaml/opam/pull/6307
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-03-03
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6405 and PRs up to #6406 didn't require further discussions
+
+### Discussions
+#### cmdliner
+
+Issue [#200](https://github.com/dbuenzli/cmdliner/issues/200) on the removal of prefixes in cmdliner.
+We use and define opam options having in mind prefixes, having cli versioning too. We want to keep that behaviour, we will see how to: use the environment variable, fork, use internal API, etc.
+
+
+#### Init default compiler change
+
+PR [#6307](https://github.com/ocaml/opam/pull/6307), see issue [#6407](https://github.com/ocaml/opam/issues/6407)
+
+#### Light & hard upgrades
+
+PR [#6393](https://github.com/ocaml/opam/pull/6393) by default does an hard upgrade. We have the two mechanisms of light and hard upgrade: hard upgrade is a complete lock of opam root to update internal layout, while light upgrade permit to load old opam roots (even if internal files changed) in read only mode, blocking only if a write is needed (by state). This is useful for libraries that uses opam lib and read opam root (e.g. opam-dune-lint), the ones that need to write still need to have the same version for library than binary (e.g. opam-build).
+We will try to enforce the rule that no new version of hard upgrade will be defined (last one is `2.0.0~beta5`), only add mechanisms that permit light upgrades.
 
 ## 2025-02-24
 
