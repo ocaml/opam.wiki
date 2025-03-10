@@ -9,6 +9,20 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2025-03-10
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6413 and PRs up to #6412 didn't require further discussions
+
+- https://github.com/ocaml/opam/pull/6409: we discussed the proposed change of behaviour of `opam pin ./local-vcs-dir`. https://github.com/ocaml/opam/pull/4300 changed this behaviour in opam 2.1. opam 2.0 used to not handle local modifications of the opam files or untracked opam file. The proposal would change this behaviour back and was accepted on principal. A warning could be added to notify of the untracked changes in the opam files.
+
+### Discussions
+
+*TOWRITE*
+
 ## 2025-03-03
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
