@@ -1,4 +1,4 @@
-**Next meeting: 10/03/2025 14:00 CET**
+**Next meeting: 17/03/2025 14:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -17,11 +17,13 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 The issues up to #6413 and PRs up to #6412 didn't require further discussions
 
-- https://github.com/ocaml/opam/pull/6409: we discussed the proposed change of behaviour of `opam pin ./local-vcs-dir`. https://github.com/ocaml/opam/pull/4300 changed this behaviour in opam 2.1. opam 2.0 used to not handle local modifications of the opam files or untracked opam file. The proposal would change this behaviour back and was accepted on principal. A warning could be added to notify of the untracked changes in the opam files.
+- [#6409](https://github.com/ocaml/opam/pull/6409) (Fix opam file lookup when a pin is done with a local directory and a branch is specified): we discussed the proposed change of behaviour of `opam pin ./local-vcs-dir`. It seems that [#4300](https://github.com/ocaml/opam/pull/4300) changed this behaviour in opam 2.1 but it needs further investigations. The proposal would change this behaviour, a warning could be added to notify of the untracked changes in the opam files.
 
 ### Discussions
 
-*TOWRITE*
+* [#5982](https://github.com/ocaml/opam/pull/5982) (Support Nix depexts with opam env): Tested on an issue and iw working as expected. It reaffirms us on that it is the good way to do it.
+* patch: `ocaml-patch.3.0` is merged! Incoming PR.
+* The alpha is planned to the beginning of april.
 
 ## 2025-03-03
 
