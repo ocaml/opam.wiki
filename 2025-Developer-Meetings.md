@@ -15,6 +15,8 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 ### New issues/PRs
 
+The issues up to #6445 and PRs up to #6446 didn't require further discussions
+
 *TOWRITE*
 
 ## 2025-03-25
