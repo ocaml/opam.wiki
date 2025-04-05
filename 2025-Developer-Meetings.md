@@ -5,6 +5,9 @@
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
+* make a list of PRs we would like to merge before the 2.4 freeze next week
+  * make sure everything is in the milestone
+* remove the PRs/issues from the milestone we definitely won't have time to merge/fix before the 2.4 freeze
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
