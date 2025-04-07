@@ -17,9 +17,8 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 The issues up to #6462 and PRs up to #6450 didn't require further discussions
 
-*TOWRITE*
-
-### opam 2.4
+### Discussions
+#### opam 2.4
 
 The release is planned for next week.
 We triaged all the tickets and PRs present in the [2.4.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/62), kept the ones we plan to realistically look at or merge, moved the ones that we plan to look at during the alpha/beta phase to the [2.4.0~alpha2 milestone](https://github.com/ocaml/opam/milestone/69), and moved the ones we sadly won't have time to look at, to the [2.5.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/68).
@@ -32,7 +31,18 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 The issues up to #6445 and PRs up to #6446 didn't require further discussions
 
-*TOWRITE*
+### Discussions
+
+#### `cmdliner` ([cmdliner#200](https://github.com/dbuenzli/cmdliner/issues/200))
+
+There is no more need to have 1.3 compatibility as 2.0 will ensure prefixes
+usage. We may need to have it more global in our internal cmdliner.
+
+#### `opam list --latest-only` ([#6387](https://github.com/ocaml/opam/issues/6387))
+
+After somme discussion and tests, we want to test a new command that permit to
+query using high-level formulae language instead of trying to guess what user
+wanted by argument position.
 
 ## 2025-03-25
 
@@ -42,7 +52,34 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6430 and PRs up to #6431 didn't require further discussions
 
-*TOWRITE*
+### Discussions
+
+#### `cmdliner` ([cmdliner#200](https://github.com/dbuenzli/cmdliner/issues/200))
+
+We continued the discussion about cmdliner fork for opam needs. We can add
+cmdliner code in `opam-core` wit only our modification added. The simpler way
+to integrate it is to have all cmdliner code in a single module but it will
+make backport and updates very painful. Forking cmdliner could add some burden
+as it comes automatically with users that may need maintenance over it.
+We tend toward having the code in a subdirectory of `opam-core`, making it a
+full composant of that library, that is only for  opam lib usage.
+
+#### Shell completion per package
+
+Discussion related to [#6427](https://github.com/ocaml/opam/issues/6427) &
+[#3967](https://github.com/ocaml/opam/issues/3967).
+
+Some package may want to add their shell completion script to users shell
+session. One big issue is that it can be a potential security issue as it's
+shell scripts that are used for completion (even if opam does not check if the
+binary is malicious, shell scripts are little more dangerous).
+
+It does not need to be implemented in opam to be tested in the wild, it can be
+done by adding environment updates in the packages themselves in opam
+repository. This first step will permit us to test how it is used, and how
+people use it. It needs to be enforced by a `post-message` that inform user
+that shell completion was updated on the system.
+
 
 ## 2025-03-17
 
@@ -52,7 +89,16 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate
 
 The issues up to #6425 and PRs up to #6422 didn't require further discussions
 
-*TOWRITE*
+[#6423](https://github.com/ocaml/opam/issues/6423) (**opam admin add-constraint does not create dependencies**): see [comment](https://github.com/ocaml/opam/issues/6423#issuecomment-2783920933)
+
+[#6425](https://github.com/ocaml/opam/issues/6425) (**cmdliner 2.0.0
+support**): We took a tour of ideas for the fork of cmdliner in order to 1.
+keep the ability to have prefixes 2. add our proper functions 3. propose to the
+community a cmdliner 1.3 without splitting the repository. In order to that we
+need to have  proper library for OCaml users that is a cmdliner1 snapshot and
+another one that is our own fork that contains opam specific additions (or even
+modifications).
+
 
 ## 2025-03-10
 
