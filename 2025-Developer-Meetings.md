@@ -1,16 +1,28 @@
-**Next meeting: 07/04/2025 13:00 CET**
+**Next meeting: 14/04/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
-* make a list of PRs we would like to merge before the 2.4 freeze next week
-  * make sure everything is in the milestone
-* remove the PRs/issues from the milestone we definitely won't have time to merge/fix before the 2.4 freeze
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-04-07
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6462 and PRs up to #6450 didn't require further discussions
+
+*TOWRITE*
+
+### opam 2.4
+
+The release is planned for next week.
+We triaged all the tickets and PRs present in the [2.4.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/62), kept the ones we plan to realistically look at or merge, moved the ones that we plan to look at during the alpha/beta phase to the [2.4.0~alpha2 milestone](https://github.com/ocaml/opam/milestone/69), and moved the ones we sadly won't have time to look at in time to the [2.5.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/68).
 
 ## 2025-03-31
 
