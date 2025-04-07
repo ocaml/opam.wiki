@@ -22,7 +22,7 @@ The issues up to #6462 and PRs up to #6450 didn't require further discussions
 ### opam 2.4
 
 The release is planned for next week.
-We triaged all the tickets and PRs present in the [2.4.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/62), kept the ones we plan to realistically look at or merge, moved the ones that we plan to look at during the alpha/beta phase to the [2.4.0~alpha2 milestone](https://github.com/ocaml/opam/milestone/69), and moved the ones we sadly won't have time to look at in time to the [2.5.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/68).
+We triaged all the tickets and PRs present in the [2.4.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/62), kept the ones we plan to realistically look at or merge, moved the ones that we plan to look at during the alpha/beta phase to the [2.4.0~alpha2 milestone](https://github.com/ocaml/opam/milestone/69), and moved the ones we sadly won't have time to look at, to the [2.5.0~alpha1 milestone](https://github.com/ocaml/opam/milestone/68).
 
 ## 2025-03-31
 
