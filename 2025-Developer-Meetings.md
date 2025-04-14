@@ -19,6 +19,11 @@ The issues up to #6472 and PRs up to #6469 didn't require further discussions
 
 *TOWRITE*
 
+### Discussions
+#### opam 2.4
+
+We moved issues and PRs that we couldn't take a look in time to the `2.4.0~alpha2` and `2.5.0~alpha1` milestones, and approved the release of `2.4.0~alpha1` tomorrow after the merge of [#5982](https://github.com/ocaml/opam/pull/5982).
+
 ## 2025-04-07
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
