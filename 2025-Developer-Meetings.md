@@ -11,13 +11,18 @@
 
 ## 2025-04-14
 
-Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 ### New issues/PRs
 
 The issues up to #6472 and PRs up to #6469 didn't require further discussions
 
-*TOWRITE*
+* [#6465](https://github.com/ocaml/opam/issues/6465),
+[#6466](https://github.com/ocaml/opam/issues/6466) (change opam switch creation
+compiler default): it is something that can and should be done in the
+repository (there is no code in opam that choose `ocaml-system` over
+`ocaml-base-compiler`, it's the number of dependencies and solver criteria). We
+need to advertise well the change of default behaviour.
 
 ### Discussions
 #### opam 2.4
