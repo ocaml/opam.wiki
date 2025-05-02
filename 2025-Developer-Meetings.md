@@ -17,12 +17,90 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 The issues up to #6491 and PRs up to #6490 didn't require further discussions
 
-*TOWRITE*
-
 ### Discussions
-#### opam 2.4
 
-*TOWRITE*
+#### Windows / MSYS2
+
+There is a view to try to enforce MSYS2 support for 2.5 release.
+
+#### setup.exe
+
+Instead of having setup.exe in cache in opam.ocaml.org, we could add setup.exe
+embed in Windows opam binary. It adds only 2M and resolve all network issue
+related to that (plus Cygwin website seems to be no more reachable in some
+countries). The licensing seems good (GPL).
+
+Related issue: [#6497](https://github.com/ocaml/opam/issues/6497)
+
+#### ocaml-system & switch creation
+
+##### Context
+
+Currently, `ocaml-system` is the compiler installed by default is there is an
+ocaml binary on the system. This is very useful to have a quickly set switch,
+but with the time there was several issue encountered:
+* some system have the compiler installed but not the `compiler-libs`
+* some system installs several version of some libraries confusing opam install
+  actions
+
+Several proposition were discussed:
+* check if the install is consistent and the one needed by opam: it would
+  result into too much work to keep synchronised over several distributions.
+* remove completely `ocaml-system` from repository, but it is not what is
+  wanted: it would break too much process, especially CIs
+* remove compiler flag from `ocaml-system`: it would break opam 2.0 users,
+  where invariant was not yet introduced
+* [#6465](https://github.com/ocaml/opam/issues/6465) (use `default-compiler`
+  flag to select invariant): used with other repositories, it would need to
+  keep `default-compiler` up-to-date with newly added compilers
+* [#6464](https://github.com/ocaml/opam/issues/6464) (remove `eval-variables`
+  from invariant computation): it would remove the ability to use
+  `eval-variables` for other repositories to compute invariant
+
+We tend for a solution like [#6464](https://github.com/ocaml/opam/issues/6464)
+with an option in the global config to re-enable `eval-variables` in invariant
+computation. But this won't resolve having `ocaml-system` selected when install
+local switchs, or install a switch with the compiler `ocaml` (which ends up as
+an invariant).
+
+We finally agreed on a solution of having an `explicit` flag for `ocaml-system`
+that would make it installable only if requested explicitly, like that it is
+won't be installed by default on switches with an invariant, and won't be
+included on computed invariants. It is possible with mccs, we need to check if
+it is possible with 0install.
+
+The general behaviour of `explicit` flag would be: the package won't be
+installed unless explicitly required via CLI or in the invariant, not if it is
+in package dependency.
+
+<!--
+ocaml-system:
+* having by default : some distro, archlinux mainly
+  * there is missing some libraries
+  * arch linux -> compiler libs
+  * num on macos, you can install different version
+  * archlinux: install dune, it installs also the libraries, bc of ocamlfind (system directory avant sitelibs)
+  * compiler-lib is another issue
+  * macos : num installed, ocamlfind sees it but not opam so it tries to install
+* can't check if we have a good install, too much work, we need to check all files for each distro
+  * too much work, it is already dirty the way we do it now
+  * another point: system compiler are not tested by CI repo, and it is not possible to test the check
+* remove ocaml-system
+  * break some CIs
+  * some compiler users workflows
+  * no dev compiler impacted
+* remove compiler flag
+  * breaks 2.0 users
+* 6465: issue is when there is other compilers, you need to remember to add it
+* 6466: configuration on opamrc to re enable eval variables
+* opam switch create ocaml : not a lot of usages, and people don't end up doing that
+* local switches are also impacted: the same way
+* proposed solution: have an explicit flag to require its install, you can install ocaml-system only if required explicitely
+* confirmation: no more give the ability unless it explicitly requested, via cli, via invariant, not via package dependency
+  * remove explicits from guess compiler
+* Ask if avoid-version / priority can be added in 0install
+* avoid-version -> already here for mccs, not for 0install
+--!>
 
 ## 2025-04-22
 
@@ -32,12 +110,41 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 The issues up to #6480 and PRs up to #6476 didn't require further discussions
 
-*TOWRITE*
-
 ### Discussions
-#### opam 2.4
+#### Cygwin `setup.exe` retrieval
 
-*TOWRITE*
+Related to issue [#6474](https://github.com/ocaml/opam/issues/6474)
+
+There is more and more Cygwin `setup.exe` issues. Having opam.ocaml.org as a
+mirror could help. We end up that we don't want to have a full cygwin mirror on
+opam.ocaml.org, but we still can store `setup.exe` and its sha, it is easy to
+maintain.
+
+We also need to add a fallback when `setup.exe` fetch fails and there is an
+already one present (see #XXXX)
+
+#### 2.4.0~alpha2
+
+We need to have : [#6448](https://github.com/ocaml/opam/issues/6448) (patch
+failures) and
+[#6465](https://github.com/ocaml/opam/issues/6465)/[#6466](https://github.com/ocaml/opam/issues/6466)
+(no longer have ocaml-system at switch creation b default)
+
+#### ocaml-system & switch creation
+
+related [#6465](https://github.com/ocaml/opam/issues/6465) &
+[#6466](https://github.com/ocaml/opam/issues/6466)
+
+After some tests, it is not possible to use the flag `avoid-version` as it is
+not working with the solver 0install (it doesn't handles priorities). We need
+to find the good way to do it, it seems to be by removing `eval-variables` at
+invariant computation, we need more time to validate it or another procedure.
+
+Related issues :
+* [#6496](https://github.com/ocaml/opam/issues/6496) : Move eval-variables
+  variables from opam default configuration to repository one
+* [#6497](https://github.com/ocaml/opam/issues/6497) : Externalise default
+  opamrc
 
 ## 2025-04-14
 
@@ -52,6 +159,7 @@ The issues up to #6472 and PRs up to #6469 didn't require further discussions
 compiler default): it is something that can and should be done in the
 repository (there is no code in opam that choose `ocaml-system` over
 `ocaml-base-compiler`, it's the number of dependencies and solver criteria). We
+could use the flag `avoid-version` in order to have the wanted behaviour. We
 need to advertise well the change of default behaviour.
 
 ### Discussions
