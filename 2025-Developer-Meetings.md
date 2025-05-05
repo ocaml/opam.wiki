@@ -121,7 +121,7 @@ opam.ocaml.org, but we still can store `setup.exe` and its sha, it is easy to
 maintain.
 
 We also need to add a fallback when `setup.exe` fetch fails and there is an
-already one present (see #XXXX)
+already one present (see [#6495](https://github.com/ocaml/opam/issues/6495))
 
 #### 2.4.0~alpha2
 
