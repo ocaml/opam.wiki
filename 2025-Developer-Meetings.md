@@ -1,4 +1,4 @@
-**Next meeting: 05/05/2025 13:00 CET**
+**Next meeting: 19/05/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,24 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-05-12
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6514 and PRs up to #6515 didn't require further discussions
+
+* [#6514](https://github.com/ocaml/opam/issues/6514) (**source cache shouldn't be indexed by the checksum only**) : it is definitively something todo, see [comment](https://github.com/ocaml/opam/issues/6514#issuecomment-2876783449)
+
+## 2025-05-05
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+
+### Discussions
+
+Discussed implementation of #6461 **Move the depexts availability calculation at opam update time**
 
 ## 2025-04-28
 
