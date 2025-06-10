@@ -1,4 +1,4 @@
-**Next meeting: 19/05/2025 13:00 CET**
+**Next meeting: 16/06/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,27 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-06-10
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6536 and PRs up to #6531 didn't require further discussions
+
+- [#6535](https://github.com/ocaml/opam/issues/6535): we need to flip the new switch state field from the overwritten opams to the simulated opams
+- [#6528](https://github.com/ocaml/opam/pull/6528), [#6520](https://github.com/ocaml/opam/pull/6520), etc...: sum up of the current statuses of the different experiments. Solution chosen: We merge #6520 in 2.4 and work on a better solution in 2.5.
+- [ocurrent/opam-repo-ci#441](https://github.com/ocurrent/opam-repo-ci/issues/441): looked at the issue. It could be an issue with either [#6436](https://github.com/ocaml/opam/pull/6436) or the recent changes to pinned packages. Kate was unable to reproduce locally but we'll try again.
+
+### opam 2.4.0~beta1
+
+We're hoping to start the release by the end of the week.
+TODO:
+- Rebase and merge [#6520](https://github.com/ocaml/opam/pull/6520): Raja
+- Open a PR to enable the embedded cygwin setup on Windows in the release script: Kate
+- Debug [ocurrent/opam-repo-ci#441](https://github.com/ocurrent/opam-repo-ci/issues/441): Raja
+- Test memory usage of large updates (e.g. from [the before-phase1 tag](https://github.com/ocaml/opam-repository/releases/tag/2025-01-before-archiving-phase1)): Kate
 
 ## 2025-05-19
 
