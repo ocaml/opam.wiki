@@ -17,18 +17,18 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 The issues up to #6548 and PRs up to #6552 didn't require further discussions
 
-* https://github.com/ocaml/opam/issues/6541 we don't need more than 8 or 16 anyway since ocaml will not compile any faster
+* [#6541](https://github.com/ocaml/opam/issues/6541) we don't need more than 8 or 16 anyway since ocaml will not compile any faster
 
 ### opam 2.4.0~beta1
 
 TODO:
 - Debug GHA: kate
-- review 6544: raja
-- review 6420: david
-- review 6549: kate
-- make sure the test in 6539 matches the actual behaviour of opam-repo-ci: raja
+- review [#6544](https://github.com/ocaml/opam/issues/6544): raja
+- review [#6520](https://github.com/ocaml/opam/issues/6520): david
+- review [#6549](https://github.com/ocaml/opam/issues/6549): kate
+- make sure the test in [#6539](https://github.com/ocaml/opam/issues/6539) matches the actual behaviour of opam-repo-ci: raja
   - once done, review it: kate
-- review 6550 after the other PRs are merge and this one is rebased: kate
+- review [#6550](https://github.com/ocaml/opam/issues/6550) after the other PRs are merge and this one is rebased: kate
 - release: kate
 
 ## 2025-06-10
