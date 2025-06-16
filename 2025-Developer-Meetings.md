@@ -1,4 +1,4 @@
-**Next meeting: 16/06/2025 13:00 CET**
+**Next meeting: 23/06/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,28 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-06-16
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6548 and PRs up to #6552 didn't require further discussions
+
+* https://github.com/ocaml/opam/issues/6541 we don't need more than 8 or 16 anyway since ocaml will not compile any faster
+
+### opam 2.4.0~beta1
+
+TODO:
+- Debug GHA: kate
+- review 6544: raja
+- review 6420: david
+- review 6549: kate
+- make sure the test in 6539 matches the actual behaviour of opam-repo-ci: raja
+  - once done, review it: kate
+- review 6550 after the other PRs are merge and this one is rebased: kate
+- release: kate
 
 ## 2025-06-10
 
@@ -20,6 +42,9 @@ The issues up to #6536 and PRs up to #6531 didn't require further discussions
 - [#6535](https://github.com/ocaml/opam/issues/6535): we need to flip the new switch state field from the overwritten opams to the simulated opams
 - [#6528](https://github.com/ocaml/opam/pull/6528), [#6520](https://github.com/ocaml/opam/pull/6520), etc...: sum up of the current statuses of the different experiments. Solution chosen: We merge #6520 in 2.4 and work on a better solution in 2.5.
 - [ocurrent/opam-repo-ci#441](https://github.com/ocurrent/opam-repo-ci/issues/441): looked at the issue. It could be an issue with either [#6436](https://github.com/ocaml/opam/pull/6436) or the recent changes to pinned packages. Kate was unable to reproduce locally but we'll try again.
+
+
+
 
 ### opam 2.4.0~beta1
 
