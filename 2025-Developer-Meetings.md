@@ -43,10 +43,17 @@ The issues up to #6536 and PRs up to #6531 didn't require further discussions
 - [#6528](https://github.com/ocaml/opam/pull/6528), [#6520](https://github.com/ocaml/opam/pull/6520), etc...: sum up of the current statuses of the different experiments. Solution chosen: We merge #6520 in 2.4 and work on a better solution in 2.5.
 - [ocurrent/opam-repo-ci#441](https://github.com/ocurrent/opam-repo-ci/issues/441): looked at the issue. It could be an issue with either [#6436](https://github.com/ocaml/opam/pull/6436) or the recent changes to pinned packages. Kate was unable to reproduce locally but we'll try again.
 
+### Discussions
 
+#### `deps-only` behaviour
 
+In order to have the intuitive workflow for users we decided to change the
+whole behaviour as described in
+[#6520](https://github.com/ocaml/opam/issues/6520) (no self-conflict) and then
+take time to do a more fine grained specification for 2.5 (remove only if it is
+accurate the removal of installed package).
 
-### opam 2.4.0~beta1
+#### opam 2.4.0~beta1
 
 We're hoping to start the release by the end of the week.
 TODO:
@@ -54,6 +61,36 @@ TODO:
 - Open a PR to enable the embedded cygwin setup on Windows in the release script: Kate
 - Debug [ocurrent/opam-repo-ci#441](https://github.com/ocurrent/opam-repo-ci/issues/441): Raja
 - Test memory usage of large updates (e.g. from [the before-phase1 tag](https://github.com/ocaml/opam-repository/releases/tag/2025-01-before-archiving-phase1)): Kate
+
+## 2025-06-02
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6521 and PRs up to #6523 didn't require further discussions
+
+### Discussions
+
+#### opam 2.4.0~beta1
+
+* [#6513](https://github.com/ocaml/opam/issues/6513): the fix is in `patch`, it has been released and PR will follow to updte external sources patch
+* [#6504](https://github.com/ocaml/opam/issues/6504): Kate will finish the PR, then a review
+* [#6501](https://github.com/ocaml/opam/issues/6501): deps-only behaviour, we need to test the new behaviour and add some tests
+
+## 2025-05-26
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6521 and PRs up to #6523 didn't require further discussions
+
+### Discussions
+
+#### opam 2.4.0~beta1
+
+We discussed needed PRs for the release, the current plan is : beta1 02/06, rc 09/06, final 16/06
 
 ## 2025-05-19
 
@@ -63,7 +100,16 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 The issues up to #6514 and PRs up to #6516 didn't require further discussions
 
-*TOWRITE*
+### Discussions
+
+#### opam 2.4.0~beta1
+
+Release PRs & issues:
+* [#6501](https://github.com/ocaml/opam/issues/6501) : dps-onyl issue, Raja reproduced, she will look at it
+* [#6513](https://github.com/ocaml/opam/issues/6513) : stack overflow, guess that it is an issue on `patch`
+* [#6498](https://github.com/ocaml/opam/issues/6498) : windows / setup.exe, Raja will give it a try
+
+The current plan is to have the final on 10/06
 
 ## 2025-05-12
 
