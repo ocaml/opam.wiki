@@ -18,6 +18,7 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate
 The issues up to #6564 and PRs up to #6568 didn't require further discussions
 
 * [#6562](https://github.com/ocaml/opam/issues/6562) let's keep it open so that it can be discovered more easily if people encounter this.
+* Artemiy discovered an issue with the reftests on macOS where `wc` doesn't have the same output as on Linux, making the `admin.test` reftest fail.
 
 ### opam 2.4.0~beta1
 
