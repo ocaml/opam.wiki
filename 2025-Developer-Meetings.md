@@ -1,4 +1,4 @@
-**Next meeting: 23/06/2025 13:00 CET**
+**Next meeting: 30/06/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs in:
@@ -8,6 +8,27 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-06-23
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+The issues up to #6564 and PRs up to #6568 didn't require further discussions
+
+* [#6562](https://github.com/ocaml/opam/issues/6562) let's keep it open so that it can be discovered more easily if people encounter this.
+
+### opam 2.4.0~beta1
+
+We moved the remaining issues unlikely to be fixed before the final release to the 2.5.0~alpha1 milestone and divided the remaining work amongst ourselves:
+* [#6407](https://github.com/ocaml/opam/issues/6407) can be done during the rc phase
+* [#5896](https://github.com/ocaml/opam/pull/5896): raja will look into the unexpected increase in time taken by `read` that doesn't happen locally
+* [#6394](https://github.com/ocaml/opam/pull/6394): artemiy might take over the PR and finish it
+* [#6536](https://github.com/ocaml/opam/issues/6536): kate will look into whether or not the ticket was ever a bug or not
+* [#6560](https://github.com/ocaml/opam/issues/6560): raja
+* [#6561](https://github.com/ocaml/opam/issues/6561) / [#6567](https://github.com/ocaml/opam/pull/6567) / [#6568](https://github.com/ocaml/opam/pull/6568): kate
+* [#6563](https://github.com/ocaml/opam/issues/6563): raja
 
 ## 2025-06-16
 
