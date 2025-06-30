@@ -21,13 +21,13 @@ The issues up to #6574 and PRs up to #6573 didn't require further discussions
 
 The rc1 should be ready by the end the week. Some things are left to do:
 
-* https://github.com/ocaml/opam/pull/6571 / https://github.com/ocaml/opam/issues/6563: raja
-* https://github.com/ocaml/opam/pull/6568: kate
-* Test benchmark locally https://github.com/ocaml/opam/pull/5896: raja
-* https://github.com/ocaml/opam/pull/5896 / https://github.com/ocaml/opam/pull/6567 / https://github.com/ocaml/opam/issues/6561: kate
-* https://github.com/ocaml/opam/issues/6560: kate
-* https://github.com/ocaml/opam/pull/6394: raja & kate
-* https://github.com/ocaml/opam/issues/6407: post rc1
+* [#6571](https://github.com/ocaml/opam/pull/6571) / [#6563](https://github.com/ocaml/opam/issues/6563): raja
+* [#6568](https://github.com/ocaml/opam/pull/6568): kate
+* Test benchmark locally [#5896](https://github.com/ocaml/opam/pull/5896): raja
+* [#5896](https://github.com/ocaml/opam/pull/5896) / [#6567](https://github.com/ocaml/opam/pull/6567) / [#6561](https://github.com/ocaml/opam/issues/6561): kate
+* [#6560](https://github.com/ocaml/opam/issues/6560): kate
+* [#6394](https://github.com/ocaml/opam/pull/6394): raja & kate
+* [#6407](https://github.com/ocaml/opam/issues/6407): post rc1
 
 ## 2025-06-23
 
