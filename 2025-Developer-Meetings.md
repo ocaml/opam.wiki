@@ -262,7 +262,7 @@ ocaml-system:
   * remove explicits from guess compiler
 * Ask if avoid-version / priority can be added in 0install
 * avoid-version -> already here for mccs, not for 0install
---!>
+-->
 
 ## 2025-04-22
 
