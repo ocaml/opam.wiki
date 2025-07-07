@@ -9,6 +9,16 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2025-07-07
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+
+### New issues/PRs
+
+The issues up to #6589 and PRs up to #6586 didn't require further discussions
+
+*TOWRITE*
+
 ## 2025-06-30
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
