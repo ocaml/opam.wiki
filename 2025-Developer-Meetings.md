@@ -1,7 +1,7 @@
 **Next meeting: 30/06/2025 13:00 CET**
 
 *Agenda*:
-* look at new issues/PRs in:
+* look at new issues/PRs (ordered by "Last updated") in:
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
@@ -17,7 +17,9 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 The issues up to #6589 and PRs up to #6586 didn't require further discussions
 
-*TOWRITE*
+### opam 2.4
+
+The rc1 release happened last week as planned, everything went well. Next week should see the stable release if everything goes right.
 
 ## 2025-06-30
 
