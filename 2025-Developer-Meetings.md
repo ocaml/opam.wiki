@@ -1,4 +1,4 @@
-**Next meeting: 15/07/2025 13:00 CET**
+**Next meeting: 21/07/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -8,6 +8,18 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-07-15
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### New issues/PRs
+
+- [#6596](https://github.com/ocaml/opam/pull/6596): we should remove the previous section and replace it by a link to the API
+
+### opam 2.4
+
+- Modulo one regression fix ([#6598](https://github.com/ocaml/opam/pull/6598)) and an addition to the documentation ([#6407](https://github.com/ocaml/opam/issues/6407)) that we can add during the release, the stable release of opam 2.4 is ready and should start later this week.
 
 ## 2025-07-07
 
