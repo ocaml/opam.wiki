@@ -1,7 +1,7 @@
 **Next meeting: 15/07/2025 13:00 CET**
 
 *Agenda*:
-* look at new issues/PRs (ordered by "Last updated") in:
+* look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
   * opam
   * opam-file-format
   * github.com/ocaml-opam/*
