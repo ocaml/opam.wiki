@@ -21,6 +21,10 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate
 
 - Modulo one regression fix ([#6598](https://github.com/ocaml/opam/pull/6598)) and an addition to the documentation ([#6407](https://github.com/ocaml/opam/issues/6407)) that we can add during the release, the stable release of opam 2.4 is ready and should start later this week.
 
+### opam 2.5
+
+- Artemiy is looking at [#5824](https://github.com/ocaml/opam/issues/5824) and asked some precisions about it
+
 ## 2025-07-07
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
