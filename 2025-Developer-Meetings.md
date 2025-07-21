@@ -9,6 +9,19 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+### 2025-07-21
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+- we went through the 19 new or updated issues and PRs
+- [#5824](https://github.com/ocaml/opam/issues/5824): Artemiy has a branch and will open a PR soon
+- [#6611](https://github.com/ocaml/opam/pull/6611): this needs more tests before merging and a way to test multiple inputs without using `expect` (either by implementing expect ourselves in the reftest system, or by adding a new environment variable that lists answers to questions/menus like `OPAMANSWERS="pin-and-install=n;try-install-anyway=y" opam install ...`)
+- [#6574](https://github.com/ocaml/opam/issues/6574): Kate shared her test-case
+
+### opam 2.4.1
+
+[#6612](https://github.com/ocaml/opam/pull/6612) just needs a review and we should be able to release a quick 2.4.1 in the next couple of days.
+
 ## 2025-07-15
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
