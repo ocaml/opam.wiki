@@ -14,7 +14,13 @@
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 - We went through the 13 new or updated issues and PRs
-- *TOWRITE*
+- [#6615](https://github.com/ocaml/opam/issues/6615): we discussed several issues with the current behaviour (repository reload when upgrading a patch version, possible breaking out of safe-mode by writing new cache files, …) and concluded that we should at least probably have a variable containing a hash of the current shape of the cache (probably the same string that the `cache-*` files use)
+- [#6614](https://github.com/ocaml/opam/pull/6614): we looked at it together and tried to find ways to factorize some of the code which detects the path of opam files but it turned out that the code does very minimal checks regarding the location of the opam files in a repository. The PR in its current file should more or less be ok, but it might be worth to look at repositories structures once again in the future, in a future PR.
+- [#6621](https://github.com/ocaml/opam/issues/6621): we were able to reproduce with 2.3 and 2.2 so this isn't a regression
+- [#6623](https://github.com/ocaml/opam/issues/6623): on first sight we agreed that these two cases should probably be errors
+- [#6489](https://github.com/ocaml/opam/pull/6489): a review was still mistakenly in its draft/pending form
+- [#6622](https://github.com/ocaml/opam/issues/6622): we'll look at what happened during the 2.2 release cycle
+- [#6596](https://github.com/ocaml/opam/pull/6596): kate tried to debug how opam2web copies html files to the /www directory and did some experiment last week but wasn't able to make staging.opam.ocaml.org to copy the generated html files beyond the already available index.html for both /doc/api and /doc/man.
 
 ## 2025-07-21
 
