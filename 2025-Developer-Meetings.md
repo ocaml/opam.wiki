@@ -15,7 +15,7 @@ Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https:
 
 - We went through the 30 new or updated issues and PRs
 - [#6417](https://github.com/ocaml/opam/pull/6417): David will review it when he has time
-- [#6633](https://github.com/ocaml/opam/issues/6633): David recalled a similar problem with MSYS2 fixed with a patch to `ocamlfind`. He'll have a look into it.
+- [#6633](https://github.com/ocaml/opam/issues/6633): David recalled a similar problem with MSYS2 fixed with a patch to `ocamlfind`. He'll have a look into it when he has time
 
 ## 2025-08-04
 
