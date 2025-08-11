@@ -1,4 +1,4 @@
-**Next meeting: 04/08/2025 13:00 CET**
+**Next meeting: 18/08/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -8,6 +8,18 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-08-11
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
+
+- We went through the 30 new or updated issues and PRs
+- [#6417](https://github.com/ocaml/opam/pull/6417): David will review it when he has time
+- [#6633](https://github.com/ocaml/opam/issues/6633): David recalled a similar problem with MSYS2 fixed with a patch to `ocamlfind`. He'll have a look into it.
+
+## 2025-08-04
+
+*No meeting*
 
 ## 2025-07-28
 
