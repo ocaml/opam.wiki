@@ -1,4 +1,4 @@
-**Next meeting: 18/08/2025 13:00 CET**
+**Next meeting: 01/09/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -8,6 +8,17 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-08-25
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+- We went through the 28 new or updated issues and PRs
+- No notable discussion that wasn't reported on the tickets
+
+### opam 2.5
+
+*TOWRITE*
 
 ## 2025-08-11
 
