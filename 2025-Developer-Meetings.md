@@ -20,6 +20,10 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate
 
 *TOWRITE*
 
+## 2025-08-18
+
+*No meeting*
+
 ## 2025-08-11
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate))
