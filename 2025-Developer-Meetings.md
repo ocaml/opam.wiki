@@ -13,7 +13,22 @@
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+### Discussion: change in the dev meeting notes format
+
+Consensus: live note taking by Raja, transcription by Kate. By default, we'll try to put everything in the PRs being discussed and only put a pico-summary (a few words) with a link to those comments or new issues. Everything else can stay in the notes in a "recap format".
+
+### New or newly updated PRs/issues
+
+* #6659: [discussed the origin of the variable and different solutions as the PR in its current form would break opam-bin](https://github.com/ocaml/opam/pull/6659#issuecomment-3270665606)
+* #6668: [briefly mentioned alternative solution](https://github.com/ocaml/opam/issues/6668#issuecomment-3270686268)
+* #6565: *TOWRITE*
+* [#6489](https://github.com/ocaml/opam/pull/6489): Raja will review it in its current state then Kate will review after the final rebase
+* #6675: [Raja will fix the tricky regexp](https://github.com/ocaml/opam/pull/6675#pullrequestreview-3189633216)
+* #6673: *TOWRITE*
+* #6614: [Artemiy will add some benchmarks](https://github.com/ocaml/opam/pull/6614#pullrequestreview-3190203118)
+* #6670: [Kate will improve our CI script to support compiler pre-releases](https://github.com/ocaml/opam/pull/6670#issuecomment-3271013386)
+* #6625: [Kate is splitting the new abstraction to a separate PR](https://github.com/ocaml/opam/pull/6625#issuecomment-3270843439)
+* [opam-publish#166](https://github.com/ocaml-opam/opam-publish/pull/166): Raja will review it
 
 ## 2025-09-01
 
