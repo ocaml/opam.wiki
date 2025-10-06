@@ -1,4 +1,4 @@
-**Next meeting: 06/10/2025 13:00 CET**
+**Next meeting: 13/10/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
