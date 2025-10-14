@@ -51,10 +51,10 @@ Consensus: live note taking by Raja, transcription by Kate. By default, we'll tr
 
 * #6659: [discussed the origin of the variable and different solutions as the PR in its current form would break opam-bin](https://github.com/ocaml/opam/pull/6659#issuecomment-3270665606)
 * #6668: [briefly mentioned alternative solution](https://github.com/ocaml/opam/issues/6668#issuecomment-3270686268)
-* #6565: *TOWRITE*
+* #6565: [discussed what needs to be done to finish this PR](https://github.com/ocaml/opam/pull/6565#issuecomment-3400831004)
 * [#6489](https://github.com/ocaml/opam/pull/6489): Raja will review it in its current state then Kate will review after the final rebase
 * #6675: [Raja will fix the tricky regexp](https://github.com/ocaml/opam/pull/6675#pullrequestreview-3189633216)
-* #6673: *TOWRITE*
+* [#6673](https://github.com/ocaml/opam/pull/6673): Raja wants to do it another way to simplify more of the `OpamSystem` code. We should document the behaviour of negative debug level at some point and [move the notion of repeatable-debug to a specilised variable](https://github.com/ocaml/opam/issues/6687)
 * #6614: [Artemiy will add some benchmarks](https://github.com/ocaml/opam/pull/6614#pullrequestreview-3190203118)
 * #6670: [Kate will improve our CI script to support compiler pre-releases](https://github.com/ocaml/opam/pull/6670#issuecomment-3271013386)
 * #6625: [Kate is splitting the new abstraction to a separate PR](https://github.com/ocaml/opam/pull/6625#issuecomment-3270843439)
