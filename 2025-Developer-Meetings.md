@@ -37,7 +37,37 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+* [#6679](https://github.com/ocaml/opam/issues/6679) (**OpamFile.OPAM API: No longer assume that internal opam repositories are directories**):
+  It is almost ready but there is an issue with `opam lint --package` that
+  changes behaviour as it no longer take the raw file but the processed one
+  [comment#6679](https://github.com/ocaml/opam/pull/6679#discussion_r2358616318)
+* [#6680](https://github.com/ocaml/opam/issues/6680) (**Abstract opam repository root**):
+  To look at later, it is queued on other PRs
+* [#6682](https://github.com/ocaml/opam/issues/6682) (**opam update updates the sources of previously VCS pinned packages**):
+  [comment#6682](https://github.com/ocaml/opam/issues/6682#issuecomment-3457511563)
+* [#6683](https://github.com/ocaml/opam/issues/6683) (post-messages should not be displayed on reinstall/upgrades if the message is the same):
+  [comment#6683](https://github.com/ocaml/opam/issues/6683#issuecomment-3457525094)
+* [#6684](https://github.com/ocaml/opam/issues/6684) (**GHA: Add OCaml 5.4 and trunk to the test matrix**):
+  [comment#6684](https://github.com/ocaml/opam/pull/6684#issuecomment-3457541592)
+* [#6685](https://github.com/ocaml/opam/issues/6685) (**opam lint --check-upstream doesn't check extra-source**):
+  [comment#6685](https://github.com/ocaml/opam/issues/6685#issuecomment-3457547145)
+* [#6686](https://github.com/ocaml/opam/issues/6686) (**Re-use already loaded opam files in `OpamRepositoryCommand.update_with_auto_upgrade`**):
+  Noticed on [#6614](https://github.com/ocaml/opam/issues/6614),
+  [comment#6686](https://github.com/ocaml/opam/issues/6686#issuecomment-3457558235)
+* [#6688](https://github.com/ocaml/opam/issues/6688) (**Add a test showing the behaviour of opam tree on local packages that happen to be already pinned**):
+  Raja will review it
+* Since 2.2, untarring once package archives doesn't keep timestamps, which
+  slow down automake jobs. This issue is seen in
+  [opam-repository#28495](https://github.com/ocaml/opam-repository/pull/28495)
+  ([comment](https://github.com/ocaml/opam-repository/pull/28495#issuecomment-3280007809).
+  It could be fixed by [#6440](https://github.com/ocaml/opam/issues/6440) (to
+  confirm). An issue [#6693](https://github.com/ocaml/opam/issues/6693) is
+  opened.
+* [#6659](https://github.com/ocaml/opam/issues/6659) (**Make the computation of pkg:opamfile match its specification**): Raja will review it
+* On the alpha release, we plan to release it around the 13th October. The only
+  mandatory PR that needs to be integrated is [#6611 - Fix pinned depends begin
+  ignored on simulated pins](https://github.com/ocaml/opam/issues/6611), we can
+  split it if depends PRs are blocking it.
 
 ## 2025-09-08
 
