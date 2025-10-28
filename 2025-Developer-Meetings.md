@@ -116,7 +116,7 @@ Consensus: live note taking by Raja, transcription by Kate. By default, we'll tr
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+No notes
 
 ## 2025-08-25
 
@@ -127,7 +127,7 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate
 
 ### opam 2.5
 
-*TOWRITE*
+No notes
 
 ## 2025-08-18
 
