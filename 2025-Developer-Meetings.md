@@ -49,16 +49,30 @@ Consensus: live note taking by Raja, transcription by Kate. By default, we'll tr
 
 ### New or newly updated PRs/issues
 
-* #6659: [discussed the origin of the variable and different solutions as the PR in its current form would break opam-bin](https://github.com/ocaml/opam/pull/6659#issuecomment-3270665606)
-* #6668: [briefly mentioned alternative solution](https://github.com/ocaml/opam/issues/6668#issuecomment-3270686268)
-* #6565: [discussed what needs to be done to finish this PR](https://github.com/ocaml/opam/pull/6565#issuecomment-3400831004)
-* [#6489](https://github.com/ocaml/opam/pull/6489): Raja will review it in its current state then Kate will review after the final rebase
-* #6675: [Raja will fix the tricky regexp](https://github.com/ocaml/opam/pull/6675#pullrequestreview-3189633216)
-* [#6673](https://github.com/ocaml/opam/pull/6673): Raja wants to do it another way to simplify more of the `OpamSystem` code. We should document the behaviour of negative debug level at some point and [move the notion of repeatable-debug to a specilised variable](https://github.com/ocaml/opam/issues/6687)
-* #6614: [Artemiy will add some benchmarks](https://github.com/ocaml/opam/pull/6614#pullrequestreview-3190203118)
-* #6670: [Kate will improve our CI script to support compiler pre-releases](https://github.com/ocaml/opam/pull/6670#issuecomment-3271013386)
-* #6625: [Kate is splitting the new abstraction to a separate PR](https://github.com/ocaml/opam/pull/6625#issuecomment-3270843439)
-* [opam-publish#166](https://github.com/ocaml-opam/opam-publish/pull/166): Raja will review it
+* [#6659](https://github.com/ocaml/opam/issues/6659) (**Make the computation of `pkg:opamfile` match its specification**):
+  [discussed the origin of the variable and different solutions as the PR in
+  its current form would break opam-bin](https://github.com/ocaml/opam/pull/6659#issuecomment-3270665606)
+* [#6668](https://github.com/ocaml/opam/issues/6668) (**enrich lock file to contain info about original opam**):
+  [briefly mentioned alternative solution](https://github.com/ocaml/opam/issues/6668#issuecomment-3270686268)
+* [#6565](https://github.com/ocaml/opam/issues/6565) (**Enforce dry run not changing opam root**):
+  [discussed what needs to be done to finish this PR](https://github.com/ocaml/opam/pull/6565#issuecomment-3400831004)
+* [#6489](https://github.com/ocaml/opam/issues/6489) (**Do depexts status check at opam update time**):
+  Raja will review it in its current state then Kate will review after the
+  final rebase
+* [#6675](https://github.com/ocaml/opam/issues/6675) (**Reftest: update `sed-cmd`**):
+  [Raja will fix the tricky regexp](https://github.com/ocaml/opam/pull/6675#pullrequestreview-3189633216)
+* [#6673](https://github.com/ocaml/opam/issues/6673) (**logging: fix log file management for tests**):
+  Raja wants to do it another way to simplify more of the `OpamSystem` code. We
+  should document the behaviour of negative debug level at some point and [move
+  the notion of repeatable-debug to a specilised variable](https://github.com/ocaml/opam/issues/6687)
+* [#6614](https://github.com/ocaml/opam/issues/6614) (**opam update: load only changed opam files**):
+  [Artemiy will add some benchmarks](https://github.com/ocaml/opam/pull/6614#pullrequestreview-3190203118)
+* [#6670](https://github.com/ocaml/opam/issues/6670) (**Add support for OCaml 5.5**):
+  [Kate will improve our CI script to support compiler pre-releases](https://github.com/ocaml/opam/pull/6670#issuecomment-3271013386)
+* [#6625](https://github.com/ocaml/opam/issues/6625) (**internal repositories stored as archives and loaded in memory**):
+  [Kate is splitting the new abstraction to a separate PR](https://github.com/ocaml/opam/pull/6625#issuecomment-3270843439)
+* [opam-publish#166](https://github.com/ocaml-opam/opam-publish/pull/166):
+  Raja will review it
 
 ## 2025-09-01
 
