@@ -9,6 +9,14 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2025-10-27
+
+*No meeting*
+
+## 2025-10-20
+
+*No meeting*
+
 ## 2025-10-13
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
