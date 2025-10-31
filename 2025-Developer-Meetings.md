@@ -39,7 +39,24 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+* [#5484](https://github.com/ocaml/opam/issues/5484) (**opam update, Could not update repository "default": Failed to extract archive**):
+  [comment#5484](https://github.com/ocaml/opam/issues/5484#issuecomment-3473862072)
+* [#4558](https://github.com/ocaml/opam/issues/4558) (**Opam 2.0.8 doesn't pick new compiler variants when updating a repo**):
+  We need to think about what do we want for repositories default, it remain an open question
+* [#6049](https://github.com/ocaml/opam/issues/6049) (**opam layout upgrade from 2.2~alpha to 2.2~beta seems to delete empty switches**):
+  [comment#6049](https://github.com/ocaml/opam/issues/6049#issuecomment-3473863534)
+* [#6181](https://github.com/ocaml/opam/issues/6181) (**[Windows] Internal cygwin installation should not populate to the path**):
+  moved to setup ocaml
+* [#5967](https://github.com/ocaml/opam/issues/5967) (**Opam windows: ocaml vs ocaml.exe: "Cannot find file topfind"**):
+  Issue in finding `ocamlfind` in Cygwin. Moved to opam repository
+* [#6642](https://github.com/ocaml/opam/issues/6642) (**:The archive-mirrors value from repo files are not overridable, displayed nor deduplicated**):
+  [comment#6642](https://github.com/ocaml/opam/issues/6642#issuecomment-3473884337)
+* [#6674](https://github.com/ocaml/opam/issues/6674) (**Solver inconsistency between 0install and mccs**):
+  David will take a look
+* [#5693](https://github.com/ocaml/opam/issues/5693) (**opam updates a package, then forgets that it did so**):
+  [comment#5693](https://github.com/ocaml/opam/issues/5693#issuecomment-3318705022)
+
+*TOBECONTINUED*
 
 ## 2025-09-15
 
