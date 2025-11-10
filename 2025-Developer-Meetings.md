@@ -15,16 +15,26 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 ### Backlog
 
-* [#6767](https://github.com/ocaml/opam/issues/6767) (**GHA: Run the main workflows when a change happened in the shell/ directory**): Raja to review
-* [#6768](https://github.com/ocaml/opam/issues/6768) (**GHA: Rename the hygiene script for shell/install.sh to install-check**): Approved during meeting
-* [#6771](https://github.com/ocaml/opam/issues/6771) (**GHA: Remove the unconditional Windows binary uploads on PRs**): Approved during meeting
-* [#6750](https://github.com/ocaml/opam/issues/6750) (**Remove the unused admin scripts**): Raja & David to review
-* [#6760](https://github.com/ocaml/opam/issues/6760) (**`install.sh`: update and fix apparmor section**): Queued, Kate to review
-* [#6751](https://github.com/ocaml/opam/issues/6751) (**Harden the Makefile's inline shell scripts**): Raja & David to review
-* [#6777](https://github.com/ocaml/opam/issues/6777) (**Document how to create a switch with some OCaml compiler configure-time options**): Raja & David to review
-* [#6778](https://github.com/ocaml/opam/issues/6778) (**Document how opam chooses the default compiler during opam init and opam switch create**): Raja & David to review
-* [#6779](https://github.com/ocaml/opam/issues/6779) (**Allow moving a file to a directory with the same name (and vice-versa) in opam repositories**): PR opened to highlight and add the test, the implementation is to come, not urgent
-* [#6567](https://github.com/ocaml/opam/issues/6567) (**Add an even larger real-world diff to benchmark opam update**): Artemiy to review
+* [#6767](https://github.com/ocaml/opam/issues/6767) (**GHA: Run the main workflows when a change happened in the shell/ directory**):
+  * Raja to review
+* [#6768](https://github.com/ocaml/opam/issues/6768) (**GHA: Rename the hygiene script for shell/install.sh to install-check**):
+  * Approved during meeting
+* [#6771](https://github.com/ocaml/opam/issues/6771) (**GHA: Remove the unconditional Windows binary uploads on PRs**):
+  * Approved during meeting
+* [#6750](https://github.com/ocaml/opam/issues/6750) (**Remove the unused admin scripts**):
+  * Raja & David to review
+* [#6760](https://github.com/ocaml/opam/issues/6760) (**`install.sh`: update and fix apparmor section**):
+  * Queued, Kate to review
+* [#6751](https://github.com/ocaml/opam/issues/6751) (**Harden the Makefile's inline shell scripts**):
+  * Raja & David to review
+* [#6777](https://github.com/ocaml/opam/issues/6777) (**Document how to create a switch with some OCaml compiler configure-time options**):
+  * Raja & David to review
+* [#6778](https://github.com/ocaml/opam/issues/6778) (**Document how opam chooses the default compiler during opam init and opam switch create**):
+  * Raja & David to review
+* [#6779](https://github.com/ocaml/opam/issues/6779) (**Allow moving a file to a directory with the same name (and vice-versa) in opam repositories**):
+  * PR opened to highlight and add the test, the implementation is to come, not urgent
+* [#6567](https://github.com/ocaml/opam/issues/6567) (**Add an even larger real-world diff to benchmark opam update**):
+  * Artemiy to review
 * [#6736](https://github.com/ocaml/opam/issues/6736) (**old openssl version linked by dream prevents installation of downstream packages**):
   * [comment#6736](https://github.com/ocaml/opam/issues/6736#issuecomment-3512797681)
   * It worth adding a test for file depends, issue opened [#6794](https://github.com/ocaml/opam/issues/6794)
@@ -43,28 +53,41 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 ### Backlog
-  * [#6680](https://github.com/ocaml/opam/issues/6680) (**[API] Abstract over repository roots to simplify the addition of new repository formats**): Raja to review
-  * [#3830](https://github.com/ocaml/opam/issues/3830) (**opam update patch fails on a file->dir rename in opam repository**):
-    [comment#3830](https://github.com/ocaml/opam/issues/3830#issuecomment-3488227913)
-  * [#6393](https://github.com/ocaml/opam/issues/6393) (**Internal repos-config new syntax**): Raja will update it
-  * [#6747](https://github.com/ocaml/opam/issues/6747) (**Bump version to `2.5.0~alpha2~dev`**): closed as irrelevant, we don't use `~dev` in branches
-  * [#6751](https://github.com/ocaml/opam/issues/6751) (**Harden the Makefile's inline shell scripts**): It needs an update to fix CI [comment#6751](https://github.com/ocaml/opam/pull/6751#issuecomment-3480466731)
-  * [#6746](https://github.com/ocaml/opam/issues/6746) (**Revert "Update Windows bootstrap dependencies #6592"**): Kate will close this one and open a new PR
-  * [#6750](https://github.com/ocaml/opam/issues/6750) (**Remove the unused admin scripts**): Kate will update it
-  * [#4797](https://github.com/ocaml/opam/issues/4797) (**Allow the macOS sandbox to write in the /var/folders/ and /var/db/mds/ directories**): Approved during meeting
-  * [#6720](https://github.com/ocaml/opam/issues/6720) (**Allow the macOS sandbox to write in the /var/folders/ and /var/db/mds/ directories**): PR to update, Kate and Raja will do another review
-  * [#6425](https://github.com/ocaml/opam/issues/6425), [#6755](https://github.com/ocaml/opam/issues/6755), [#6756](https://github.com/ocaml/opam/issues/6756), [#6757](https://github.com/ocaml/opam/issues/6757) (**vendoring cmdliner 1.3**):
-    * As stated in several comments in the issues/PRs, it is not possible for us to use the environment variable (not complete, not sustainable), ftm, as we want to keep the old mechanism, there is no other option than vendor. This will continue to be discussed.
-    * We need to take into account opam-installer, it needs cmdliner too
-  * [#6758](https://github.com/ocaml/opam/issues/6758) (**build(deps): bump actions/upload-artifact from 4 to 5**):
-  [comment#6758](https://github.com/ocaml/opam/pull/6758#issuecomment-3513302873)
-  * [#6754](https://github.com/ocaml/opam/issues/6754) (**Syntaxic differences in version numbers are kept accross updates**): Artemiy will take a look
-  * [#6759](https://github.com/ocaml/opam/issues/6759), [#6761](https://github.com/ocaml/opam/issues/6761) (**./configure --bindir option is not respected**):
-   [comment#6759](https://github.com/ocaml/opam/issues/6759#issuecomment-3513317432)
-  * [#6760](https://github.com/ocaml/opam/issues/6760) (**install.sh: update and fix apparmor section**): [comment#6760](https://github.com/ocaml/opam/pull/6760#issuecomment-3513399623)
-  * [#6765](https://github.com/ocaml/opam/issues/6765) (**Fix the placement of the vendored archives in the release tarball**): Raja to review
-  * [#6764](https://github.com/ocaml/opam/issues/6764) (**installer script: Ensure AppArmor supports the 4.0 abi when dealing with AppArmor**): Approved
-  * [opam-publish#179](https://github.com/ocaml-opam/opam-publish/pull/179) (**Automatically migrate user's ssh remotes to https**): Kate & Raja to review
+* [#6680](https://github.com/ocaml/opam/issues/6680) (**[API] Abstract over repository roots to simplify the addition of new repository formats**):
+* Raja to review
+* [#3830](https://github.com/ocaml/opam/issues/3830) (**opam update patch fails on a file->dir rename in opam repository**):
+  * [comment#3830](https://github.com/ocaml/opam/issues/3830#issuecomment-3488227913)
+* [#6393](https://github.com/ocaml/opam/issues/6393) (**Internal repos-config new syntax**):
+  * Raja will update it
+* [#6747](https://github.com/ocaml/opam/issues/6747) (**Bump version to `2.5.0~alpha2~dev`**):
+  * closed as irrelevant, we don't use `~dev` in branches
+* [#6751](https://github.com/ocaml/opam/issues/6751) (**Harden the Makefile's inline shell scripts**):
+  * It needs an update to fix CI [comment#6751](https://github.com/ocaml/opam/pull/6751#issuecomment-3480466731)
+* [#6746](https://github.com/ocaml/opam/issues/6746) (**Revert "Update Windows bootstrap dependencies #6592"**):
+  * Kate will close this one and open a new PR
+* [#6750](https://github.com/ocaml/opam/issues/6750) (**Remove the unused admin scripts**):
+  * Kate will update it
+* [#4797](https://github.com/ocaml/opam/issues/4797) (**Allow the macOS sandbox to write in the /var/folders/ and /var/db/mds/ directories**):
+  * Approved during meeting
+* [#6720](https://github.com/ocaml/opam/issues/6720) (**Allow the macOS sandbox to write in the /var/folders/ and /var/db/mds/ directories**):
+  * PR to update, Kate and Raja will do another review
+* [#6425](https://github.com/ocaml/opam/issues/6425), [#6755](https://github.com/ocaml/opam/issues/6755), [#6756](https://github.com/ocaml/opam/issues/6756), [#6757](https://github.com/ocaml/opam/issues/6757) (**vendoring cmdliner 1.3**):
+  * As stated in several comments in the issues/PRs, it is not possible for us to use the environment variable (not complete, not sustainable), ftm, as we want to keep the old mechanism, there is no other option than vendor. This will continue to be discussed.
+  * We need to take into account opam-installer, it needs cmdliner too
+* [#6758](https://github.com/ocaml/opam/issues/6758) (**build(deps): bump actions/upload-artifact from 4 to 5**):
+  * [comment#6758](https://github.com/ocaml/opam/pull/6758#issuecomment-3513302873)
+* [#6754](https://github.com/ocaml/opam/issues/6754) (**Syntaxic differences in version numbers are kept accross updates**):
+  * Artemiy will take a look
+* [#6759](https://github.com/ocaml/opam/issues/6759), [#6761](https://github.com/ocaml/opam/issues/6761) (**./configure --bindir option is not respected**):
+  * [comment#6759](https://github.com/ocaml/opam/issues/6759#issuecomment-3513317432)
+* [#6760](https://github.com/ocaml/opam/issues/6760) (**install.sh: update and fix apparmor section**):
+  * [comment#6760](https://github.com/ocaml/opam/pull/6760#issuecomment-3513399623)
+* [#6765](https://github.com/ocaml/opam/issues/6765) (**Fix the placement of the vendored archives in the release tarball**):
+  * Raja to review
+* [#6764](https://github.com/ocaml/opam/issues/6764) (**installer script: Ensure AppArmor supports the 4.0 abi when dealing with AppArmor**):
+  * Approved
+* [opam-publish#179](https://github.com/ocaml-opam/opam-publish/pull/179) (**Automatically migrate user's ssh remotes to https**):
+  * Kate & Raja to review
 
  ### 2.5 release
   * It'll be an beta1
@@ -102,21 +125,21 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 * [#5484](https://github.com/ocaml/opam/issues/5484) (**opam update, Could not update repository "default": Failed to extract archive**):
-  [comment#5484](https://github.com/ocaml/opam/issues/5484#issuecomment-3473862072)
+  * [comment#5484](https://github.com/ocaml/opam/issues/5484#issuecomment-3473862072)
 * [#4558](https://github.com/ocaml/opam/issues/4558) (**Opam 2.0.8 doesn't pick new compiler variants when updating a repo**):
-  We need to think about what do we want for repositories default, it remain an open question
+  * We need to think about what do we want for repositories default, it remain an open question
 * [#6049](https://github.com/ocaml/opam/issues/6049) (**opam layout upgrade from 2.2~alpha to 2.2~beta seems to delete empty switches**):
-  [comment#6049](https://github.com/ocaml/opam/issues/6049#issuecomment-3473863534)
+  * [comment#6049](https://github.com/ocaml/opam/issues/6049#issuecomment-3473863534)
 * [#6181](https://github.com/ocaml/opam/issues/6181) (**[Windows] Internal cygwin installation should not populate to the path**):
-  moved to setup ocaml
+  * moved to setup ocaml
 * [#5967](https://github.com/ocaml/opam/issues/5967) (**Opam windows: ocaml vs ocaml.exe: "Cannot find file topfind"**):
-  Issue in finding `ocamlfind` in Cygwin. Moved to opam repository
+  * Issue in finding `ocamlfind` in Cygwin. Moved to opam repository
 * [#6642](https://github.com/ocaml/opam/issues/6642) (**:The archive-mirrors value from repo files are not overridable, displayed nor deduplicated**):
-  [comment#6642](https://github.com/ocaml/opam/issues/6642#issuecomment-3473884337)
+  * [comment#6642](https://github.com/ocaml/opam/issues/6642#issuecomment-3473884337)
 * [#6674](https://github.com/ocaml/opam/issues/6674) (**Solver inconsistency between 0install and mccs**):
-  David will take a look
+  * David will take a look
 * [#5693](https://github.com/ocaml/opam/issues/5693) (**opam updates a package, then forgets that it did so**):
-  [comment#5693](https://github.com/ocaml/opam/issues/5693#issuecomment-3318705022)
+  * [comment#5693](https://github.com/ocaml/opam/issues/5693#issuecomment-3318705022)
 
 *TOBECONTINUED*
 
@@ -125,26 +148,26 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
 * [#6679](https://github.com/ocaml/opam/issues/6679) (**OpamFile.OPAM API: No longer assume that internal opam repositories are directories**):
-  It is almost ready but there is an issue with `opam lint --package` that
+  * It is almost ready but there is an issue with `opam lint --package` that
   changes behaviour as it no longer take the raw file but the processed one
   [comment#6679](https://github.com/ocaml/opam/pull/6679#discussion_r2358616318)
 * [#6680](https://github.com/ocaml/opam/issues/6680) (**Abstract opam repository root**):
-  To look at later, it is queued on other PRs
+  * To look at later, it is queued on other PRs
 * [#6682](https://github.com/ocaml/opam/issues/6682) (**opam update updates the sources of previously VCS pinned packages**):
-  [comment#6682](https://github.com/ocaml/opam/issues/6682#issuecomment-3457511563)
+  * [comment#6682](https://github.com/ocaml/opam/issues/6682#issuecomment-3457511563)
 * [#6683](https://github.com/ocaml/opam/issues/6683) (post-messages should not be displayed on reinstall/upgrades if the message is the same):
-  [comment#6683](https://github.com/ocaml/opam/issues/6683#issuecomment-3457525094)
+  * [comment#6683](https://github.com/ocaml/opam/issues/6683#issuecomment-3457525094)
 * [#6684](https://github.com/ocaml/opam/issues/6684) (**GHA: Add OCaml 5.4 and trunk to the test matrix**):
-  [comment#6684](https://github.com/ocaml/opam/pull/6684#issuecomment-3457541592)
+  * [comment#6684](https://github.com/ocaml/opam/pull/6684#issuecomment-3457541592)
 * [#6685](https://github.com/ocaml/opam/issues/6685) (**opam lint --check-upstream doesn't check extra-source**):
-  [comment#6685](https://github.com/ocaml/opam/issues/6685#issuecomment-3457547145)
+  * [comment#6685](https://github.com/ocaml/opam/issues/6685#issuecomment-3457547145)
 * [#6686](https://github.com/ocaml/opam/issues/6686) (**Re-use already loaded opam files in `OpamRepositoryCommand.update_with_auto_upgrade`**):
-  Noticed on [#6614](https://github.com/ocaml/opam/issues/6614),
+  * Noticed on [#6614](https://github.com/ocaml/opam/issues/6614),
   [comment#6686](https://github.com/ocaml/opam/issues/6686#issuecomment-3457558235)
 * [#6688](https://github.com/ocaml/opam/issues/6688) (**Add a test showing the behaviour of opam tree on local packages that happen to be already pinned**):
-  Raja will review it
+  * Raja will review it
 * Since 2.2, untarring once package archives doesn't keep timestamps, which
-  slow down automake jobs. This issue is seen in
+  * slow down automake jobs. This issue is seen in
   [opam-repository#28495](https://github.com/ocaml/opam-repository/pull/28495)
   ([comment](https://github.com/ocaml/opam-repository/pull/28495#issuecomment-3280007809).
   It could be fixed by [#6440](https://github.com/ocaml/opam/issues/6440) (to
@@ -152,7 +175,7 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
   opened.
 * [#6659](https://github.com/ocaml/opam/issues/6659) (**Make the computation of pkg:opamfile match its specification**): Raja will review it
 * On the alpha release, we plan to release it around the 13th October. The only
-  mandatory PR that needs to be integrated is [#6611 - Fix pinned depends begin
+  * mandatory PR that needs to be integrated is [#6611 - Fix pinned depends begin
   ignored on simulated pins](https://github.com/ocaml/opam/issues/6611), we can
   split it if depends PRs are blocking it.
 
@@ -167,29 +190,29 @@ Consensus: live note taking by Raja, transcription by Kate. By default, we'll tr
 ### New or newly updated PRs/issues
 
 * [#6659](https://github.com/ocaml/opam/issues/6659) (**Make the computation of `pkg:opamfile` match its specification**):
-  [discussed the origin of the variable and different solutions as the PR in
+  * [discussed the origin of the variable and different solutions as the PR in
   its current form would break opam-bin](https://github.com/ocaml/opam/pull/6659#issuecomment-3270665606)
 * [#6668](https://github.com/ocaml/opam/issues/6668) (**enrich lock file to contain info about original opam**):
-  [briefly mentioned alternative solution](https://github.com/ocaml/opam/issues/6668#issuecomment-3270686268)
+  * [briefly mentioned alternative solution](https://github.com/ocaml/opam/issues/6668#issuecomment-3270686268)
 * [#6565](https://github.com/ocaml/opam/issues/6565) (**Enforce dry run not changing opam root**):
-  [discussed what needs to be done to finish this PR](https://github.com/ocaml/opam/pull/6565#issuecomment-3400831004)
+  * [discussed what needs to be done to finish this PR](https://github.com/ocaml/opam/pull/6565#issuecomment-3400831004)
 * [#6489](https://github.com/ocaml/opam/issues/6489) (**Do depexts status check at opam update time**):
-  Raja will review it in its current state then Kate will review after the
+  * Raja will review it in its current state then Kate will review after the
   final rebase
 * [#6675](https://github.com/ocaml/opam/issues/6675) (**Reftest: update `sed-cmd`**):
-  [Raja will fix the tricky regexp](https://github.com/ocaml/opam/pull/6675#pullrequestreview-3189633216)
+  * [Raja will fix the tricky regexp](https://github.com/ocaml/opam/pull/6675#pullrequestreview-3189633216)
 * [#6673](https://github.com/ocaml/opam/issues/6673) (**logging: fix log file management for tests**):
-  Raja wants to do it another way to simplify more of the `OpamSystem` code. We
+  * Raja wants to do it another way to simplify more of the `OpamSystem` code. We
   should document the behaviour of negative debug level at some point and [move
   the notion of repeatable-debug to a specilised variable](https://github.com/ocaml/opam/issues/6687)
 * [#6614](https://github.com/ocaml/opam/issues/6614) (**opam update: load only changed opam files**):
-  [Artemiy will add some benchmarks](https://github.com/ocaml/opam/pull/6614#pullrequestreview-3190203118)
+  * [Artemiy will add some benchmarks](https://github.com/ocaml/opam/pull/6614#pullrequestreview-3190203118)
 * [#6670](https://github.com/ocaml/opam/issues/6670) (**Add support for OCaml 5.5**):
-  [Kate will improve our CI script to support compiler pre-releases](https://github.com/ocaml/opam/pull/6670#issuecomment-3271013386)
+  * [Kate will improve our CI script to support compiler pre-releases](https://github.com/ocaml/opam/pull/6670#issuecomment-3271013386)
 * [#6625](https://github.com/ocaml/opam/issues/6625) (**internal repositories stored as archives and loaded in memory**):
-  [Kate is splitting the new abstraction to a separate PR](https://github.com/ocaml/opam/pull/6625#issuecomment-3270843439)
+  * [Kate is splitting the new abstraction to a separate PR](https://github.com/ocaml/opam/pull/6625#issuecomment-3270843439)
 * [opam-publish#166](https://github.com/ocaml-opam/opam-publish/pull/166):
-  Raja will review it
+  * Raja will review it
 
 ## 2025-09-01
 
