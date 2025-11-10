@@ -42,7 +42,34 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+### Backlog
+  * [#6680](https://github.com/ocaml/opam/issues/6680) (**[API] Abstract over repository roots to simplify the addition of new repository formats**): Raja to review
+  * [#3830](https://github.com/ocaml/opam/issues/3830) (**opam update patch fails on a file->dir rename in opam repository**):
+    [comment#3830](https://github.com/ocaml/opam/issues/3830#issuecomment-3488227913)
+  * [#6393](https://github.com/ocaml/opam/issues/6393) (**Internal repos-config new syntax**): Raja will update it
+  * [#6747](https://github.com/ocaml/opam/issues/6747) (**Bump version to `2.5.0~alpha2~dev`**): closed as irrelevant, we don't use `~dev` in branches
+  * [#6751](https://github.com/ocaml/opam/issues/6751) (**Harden the Makefile's inline shell scripts**): It needs an update to fix CI [comment#6751](https://github.com/ocaml/opam/pull/6751#issuecomment-3480466731)
+  * [#6746](https://github.com/ocaml/opam/issues/6746) (**Revert "Update Windows bootstrap dependencies #6592"**): Kate will close this one and open a new PR
+  * [#6750](https://github.com/ocaml/opam/issues/6750) (**Remove the unused admin scripts**): Kate will update it
+  * [#4797](https://github.com/ocaml/opam/issues/4797) (**Allow the macOS sandbox to write in the /var/folders/ and /var/db/mds/ directories**): Approved during meeting
+  * [#6720](https://github.com/ocaml/opam/issues/6720) (**Allow the macOS sandbox to write in the /var/folders/ and /var/db/mds/ directories**): PR to update, Kate and Raja will do another review
+  * [#6425](https://github.com/ocaml/opam/issues/6425), [#6755](https://github.com/ocaml/opam/issues/6755), [#6756](https://github.com/ocaml/opam/issues/6756), [#6757](https://github.com/ocaml/opam/issues/6757) (**vendoring cmdliner 1.3**):
+    * As stated in several comments in the issues/PRs, it is not possible for us to use the environment variable (not complete, not sustainable), ftm, as we want to keep the old mechanism, there is no other option than vendor. This will continue to be discussed.
+    * We need to take into account opam-installer, it needs cmdliner too
+  * [#6758](https://github.com/ocaml/opam/issues/6758) (**build(deps): bump actions/upload-artifact from 4 to 5**):
+  [comment#6758](https://github.com/ocaml/opam/pull/6758#issuecomment-3513302873)
+  * [#6754](https://github.com/ocaml/opam/issues/6754) (**Syntaxic differences in version numbers are kept accross updates**): Artemiy will take a look
+  * [#6759](https://github.com/ocaml/opam/issues/6759), [#6761](https://github.com/ocaml/opam/issues/6761) (**./configure --bindir option is not respected**):
+   [comment#6759](https://github.com/ocaml/opam/issues/6759#issuecomment-3513317432)
+  * [#6760](https://github.com/ocaml/opam/issues/6760) (**install.sh: update and fix apparmor section**): [comment#6760](https://github.com/ocaml/opam/pull/6760#issuecomment-3513399623)
+  * [#6765](https://github.com/ocaml/opam/issues/6765) (**Fix the placement of the vendored archives in the release tarball**): Raja to review
+  * [#6764](https://github.com/ocaml/opam/issues/6764) (**installer script: Ensure AppArmor supports the 4.0 abi when dealing with AppArmor**): Approved
+  * [opam-publish#179](https://github.com/ocaml-opam/opam-publish/pull/179) (**Automatically migrate user's ssh remotes to https**): Kate & Raja to review
+
+ ### 2.5 release
+  * It'll be an beta1
+  * It'll contain cmdliner vendoring, alpha specific bugs (release with dune, version equivalent & update)
+  * if we have time, is should contain macos sandbox fix & build-env one.
 
 ## 2025-10-27
 
