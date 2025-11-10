@@ -1,4 +1,4 @@
-**Next meeting: 03/11/2025 13:00 CET**
+**Next meeting: 17/11/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -8,6 +8,35 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-11-10
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+
+* [#6767](https://github.com/ocaml/opam/issues/6767) (**GHA: Run the main workflows when a change happened in the shell/ directory**): Raja to review
+* [#6768](https://github.com/ocaml/opam/issues/6768) (**GHA: Rename the hygiene script for shell/install.sh to install-check**): Approved during meeting
+* [#6771](https://github.com/ocaml/opam/issues/6771) (**GHA: Remove the unconditional Windows binary uploads on PRs**): Approved during meeting
+* [#6750](https://github.com/ocaml/opam/issues/6750) (**Remove the unused admin scripts**): Raja & David to review
+* [#6760](https://github.com/ocaml/opam/issues/6760) (**`install.sh`: update and fix apparmor section**): Queued, Kate to review
+* [#6751](https://github.com/ocaml/opam/issues/6751) (**Harden the Makefile's inline shell scripts**): Raja & David to review
+* [#6777](https://github.com/ocaml/opam/issues/6777) (**Document how to create a switch with some OCaml compiler configure-time options**): Raja & David to review
+* [#6778](https://github.com/ocaml/opam/issues/6778) (**Document how opam chooses the default compiler during opam init and opam switch create**): Raja & David to review
+* [#6779](https://github.com/ocaml/opam/issues/6779) (**Allow moving a file to a directory with the same name (and vice-versa) in opam repositories**): PR opened to highlight and add the test, the implementation is to come, not urgent
+* [#6567](https://github.com/ocaml/opam/issues/6567) (**Add an even larger real-world diff to benchmark opam update**): Artemiy to review
+* [#6736](https://github.com/ocaml/opam/issues/6736) (**old openssl version linked by dream prevents installation of downstream packages**):
+  * [comment#6736](https://github.com/ocaml/opam/issues/6736#issuecomment-3512797681)
+  * It worth adding a test for file depends, issue opened [#6794](https://github.com/ocaml/opam/issues/6794)
+* [#6783](https://github.com/ocaml/opam/issues/6783), [#6782](https://github.com/ocaml/opam/issues/6782) (**First repository update after git package rename uses stale state (version-equivalent packages)**):
+  * [comment#6782](https://github.com/ocaml/opam/issues/6782#issuecomment-3512823041)
+* [#6772](https://github.com/ocaml/opam/issues/6772) (**Update to patch 3.1.0**):
+  * [comment#6772](https://github.com/ocaml/opam/pull/6772#issuecomment-3512866571)
+* [#6540](https://github.com/ocaml/opam/issues/6540) (**When doing opam sw create ... --dry-run, avoid creating of the directories**):
+  * We integrate the fix as is in 2.5. The more complete PR [##6565](https://github.com/ocaml/opam/issues/#6565) is not yet ready and won't be until 2.5 release, it is bumped to 2.6. Other subsequent PRs are closed ([##6785](https://github.com/ocaml/opam/issues/#6785), [##6788](https://github.com/ocaml/opam/issues/#6788), [##6792](https://github.com/ocaml/opam/issues/#6792)).
+
+### 2.5 release
+* We have everything for beta1, entering in release proces
 
 ## 2025-11-03
 
