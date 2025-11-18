@@ -1,4 +1,4 @@
-**Next meeting: 17/11/2025 13:00 CET**
+**Next meeting: 24/11/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -8,6 +8,57 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2025-11-17
+
+Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+#### opam
+
+* [#6793](https://github.com/ocaml/opam/issues/6793) - **reftest: Fix failure when two hashes start with the same two characters**:
+  * see [comment#6793](https://github.com/ocaml/opam/pull/6793#issuecomment-3541765718)
+* [#6567](https://github.com/ocaml/opam/issues/6567):
+  * Artemiy added a big diff, there is no big difference, see [comment#6567](https://github.com/ocaml/opam/pull/6567#issuecomment-3512669492)
+  * First Artemiy review & merge \o/
+* [#6772](https://github.com/ocaml/opam/issues/6772) - **Update to patch 3.1.0**:
+  * Kate to update the PR
+* [#6751](https://github.com/ocaml/opam/issues/6751) - **Harden the Makefile's inline shell scripts**:
+  * See [comment#6751](https://github.com/ocaml/opam/pull/6751#issuecomment-3546539370)
+  * Raja to review
+  * retrouver l'article sur les tableau d'exit code
+* [#6767](https://github.com/ocaml/opam/issues/6767) - **GHA: Run the main workflows when a change happened in the shell/ directory**:
+  * Kate to update the PR
+* [#6760](https://github.com/ocaml/opam/issues/6760) - **install.sh: update and fix apparmor section**:
+  * Raja to update the PR once [#6767](https://github.com/ocaml/opam/issues/6767) merged_
+* [#6797](https://github.com/ocaml/opam/issues/6797) - **opam list --installable: the semantics are not clear in the manpage**:
+  * The user is not blocked, it's a pure documentation requirement issue
+* [#6777](https://github.com/ocaml/opam/issues/6777)/[#6778](https://github.com/ocaml/opam/issues/6778) - **Documentation on compiler selection**:
+  * Kate to update the PR
+* [#6489](https://github.com/ocaml/opam/issues/6489) - **Do depexts status check at opam update time**:
+  * see [comment#6489](https://github.com/ocaml/opam/pull/6489#issuecomment-3546601372)
+* [#6680](https://github.com/ocaml/opam/issues/6680) - **[API] Abstract over repository roots to simplify the addition of new repository formats**:
+  * Raja reviewed partially. It'll be reviewed partially once [#6625](https://github.com/ocaml/opam/issues/6625) finished, as it is tied to its use in that PR
+
+#### opam-publish
+
+* [#181](https://github.com/ocaml-opam/opam-publish/pull/181) - **Restore pre-opam-2.5 compatibility**:
+  * see [comment#181](https://github.com/ocaml-opam/opam-publish/pull/181#issuecomment-3547209168)
+  * approved during meeting
+  * opam issue on depends job (origin of the issue) opened [#6798](https://github.com/ocaml/opam/issues/6798)
+  * opam issue on cache versioning opened [#6799](https://github.com/ocaml/opam/issues/6799)
+* [#179](https://github.com/ocaml-opam/opam-publish/pull/179) - **Automatically migrate user's ssh remotes to https**:
+  * Raja to test & review
+  * opened an issue about http token error update [#187](https://github.com/ocaml-opam/opam-publish/issues/187)
+  * see [comment#179](https://github.com/ocaml-opam/opam-publish/pull/179#issuecomment-3547236530)
+* [#184](https://github.com/ocaml-opam/opam-publish/pull/184) - **Advertise the need, and check, for the 'workflow' scope for github personal access tokens**:
+  * Kate to update
+* More general: add a proper CI to opam-publish, at least to check compilation
+  * issue opened [#185](https://github.com/ocaml-opam/opam-publish/issues/185)
+
+### Releases
+* No bug reported, 2.5.0#rc1 good to go
+* Once [opam-publish#181](https://github.com/ocaml-opam/opam-publish/pull/181) & [opam-publish#179](https://github.com/ocaml-opam/opam-publish/pull/179)
 
 ## 2025-11-10
 
