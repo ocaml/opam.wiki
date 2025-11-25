@@ -1,4 +1,4 @@
-**Next meeting: 24/11/2025 13:00 CET**
+**Next meeting: 01/12/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -13,7 +13,33 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+* [#6427](https://github.com/ocaml/opam/issues/6427) - **Should $(opam env) or .opam/opam-init/* setup paths for shell completion scripts ?**:
+  * Something good to have
+* [#6489](https://github.com/ocaml/opam/issues/6489) - **Do depexts status check at opam update time**:
+  * Check with Artemiy if there is something to update
+* [#6801](https://github.com/ocaml/opam/issues/6801) - **Support for version inside extra-source?**:
+  * [comment#6801](https://github.com/ocaml/opam/issues/6801#issuecomment-3571060361)
+* [#6455](https://github.com/ocaml/opam/issues/6455) - **opam init should clear environment variables from previous nuked opam roots**:
+  * [comment#6455](https://github.com/ocaml/opam/issues/6455#issuecomment-3576422689)
+* [#6803](https://github.com/ocaml/opam/issues/6803) - **shell/build-putenv.ml fails on MSYS2**:
+  * [comment#6803](https://github.com/ocaml/opam/issues/6803#issuecomment-3576427533)
+* [#6804](https://github.com/ocaml/opam/issues/6804) - **Harden makefile invariants**:
+  * Kate to update, then Raja to review
+* [#6809](https://github.com/ocaml/opam/issues/6809) & opam2web#250 - **Documentation: Replace the API example by a link to the API** and [opam2web#250](Add links to the API documentation and man-pages ) - **Add links to the API documentation and man-pages**:
+  * Raja to review
+* [#6810](https://github.com/ocaml/opam/issues/6810) - **GHA: the doc job isn't triggered when doc/Makefile is modified**:
+  * [comment#6810](https://github.com/ocaml/opam/issues/6810#issuecomment-3576452571)
+* [#6807](https://github.com/ocaml/opam/issues/6807) - **Call man2html only on actual man pages**:
+  * Reviewed during meeting
+* [#5979](https://github.com/ocaml/opam/issues/5979) - **Display an appropriate error message when the file given to opam init --config does not exist**:
+  * Raja to review
+* [opam-publish#186](https://github.com/ocaml-opam/opam-publish/pull/186) - **Add 3-attempt limit to get_user_token**:
+  * Kate & Raja to review
+* [opam-publish#166](https://github.com/ocaml-opam/opam-publish/pull/166) - **Run opam-ci-check lints before submitting a package**:
+  * Puneeth to update
+
+### 2.5 release
+* No bug reported, final release planned this week
 
 ## 2025-11-17
 
