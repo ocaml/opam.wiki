@@ -1,4 +1,4 @@
-**Next meeting: 01/12/2025 13:00 CET**
+**Next meeting: 08/12/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -9,10 +9,50 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2025-12-01
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+* [#6814](https://github.com/ocaml/opam/issues/6814) - **opam init: fail gracefully when several config files are incorrect**:
+  * [comment#6814](https://github.com/ocaml/opam/issues/6814#issuecomment-3607080054)
+* [#6625](https://github.com/ocaml/opam/issues/6625) - **Improve performance of opam update/init by changing the structure of the internal http opam repositories (use the tar.gz as-is)**:
+  * Raja to look at replies on PR, kate ongoing work
+  * [comment#6625](https://github.com/ocaml/opam/issues/6814#issuecomment-3607080054)
+* [#6816](https://github.com/ocaml/opam/issues/6816) - **Warn when creating switched without a default repository**:
+  * [comment#6816](https://github.com/ocaml/opam/issues/6816#issuecomment-3607225731)
+* [#6393](https://github.com/ocaml/opam/issues/6393) - **Internal repos-config new syntax**:
+  * [comment#6393](https://github.com/ocaml/opam/pull/6393#issuecomment-3607243913)
+  * Raja will prepare a branch for David to look into the issue
+  * Raja will push the remaining error fix
+* [#6818](https://github.com/ocaml/opam/issues/6818) - **opam show: Reduce I/O when multiple versions of a package exist**:
+  * [comment#6818](https://github.com/ocaml/opam/pull/6818#discussion_r2585441274)
+* [#6821](https://github.com/ocaml/opam/issues/6821) - **Update the changelog, GHA and documentation after the release of opam 2.5.0**:
+  * Approved during the session
+  * [comment#6821](https://github.com/ocaml/opam/pull/6821#issuecomment-3607264584)
+* [#6820](https://github.com/ocaml/opam/issues/6820) - **Sandboxing is not working on your platform neon**:
+  * Kate is on it
+* [#6815](https://github.com/ocaml/opam/issues/6815) - **opam env_hook is too agressive, and makes the default install configuration of opam behave invasively in the shell environment**:
+  * David will reply
+* [#6812](https://github.com/ocaml/opam/issues/6812) - **Set environment variables needed for bash, zsh completion in opam env**:
+  * PR to review
+  * Kate highlighted a possible security issue, will ask Hannes a Reynir to be sure [comment#6812](https://github.com/ocaml/opam/pull/6812#issuecomment-3597692781)
+* [opam-publish#190](https://github.com/ocaml-opam/opam-publish/pull/190) - **Write the user token only once**:
+  * Long time issue, Raja to review
+* [opam-publish#189](https://github.com/ocaml-opam/opam-publish/issues/189) - **Add support for cmdliner 2.0.0**:
+  * [comment#189](https://github.com/ocaml-opam/opam-publish/issues/189#issuecomment-3607370195)
+
+### Other discussions
+* `opam-user-setup`:
+  * the project was quite abandoned, some update are needed
+* Release:
+  * Kate proposed to bump ocaml to 5.5 for `make cold`, we'll have some performance enhancement especially for release binaries (not a lot of users launch `make cold`)
+
 ## 2025-11-24
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
+### Backlog
 * [#6427](https://github.com/ocaml/opam/issues/6427) - **Should $(opam env) or .opam/opam-init/* setup paths for shell completion scripts ?**:
   * Something good to have
 * [#6489](https://github.com/ocaml/opam/issues/6489) - **Do depexts status check at opam update time**:
