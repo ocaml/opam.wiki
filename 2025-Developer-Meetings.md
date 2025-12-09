@@ -1,4 +1,4 @@
-**Next meeting: 08/12/2025 13:00 CET**
+**Next meeting: 15/12/2025 13:00 CET**
 
 *Agenda*:
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
@@ -8,6 +8,30 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+
+## 2025-12-08
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+* [#6824](https://github.com/ocaml/opam/issues/6824) - **builtin-0install: Avoid removing or downgrading packages on upgrades**:
+  * It's a good to have
+* [#6253](https://github.com/ocaml/opam/issues/6821)/[#6251](https://github.com/ocaml/opam/issues/6827) - **Descr & url handling**:
+  * Kate & Raja discussed it last week
+  * Raja to open an issue
+  * Kate opened a PR
+* [#6812](https://github.com/ocaml/opam/issues/6812) - **Set environment variables needed for bash, zsh completion in opam env**:
+  * There is no strong consensus about a security breach, especially that it is already possible to shadow an already present binary with an opam install.
+* [#6828](https://github.com/ocaml/opam/issues/6828) - **Confusing confirmation behavior when running opam in dumb terminals**:
+  * PR [#6829](https://github.com/ocaml/opam/issues/6829) opened by reporter
+  * merged during the session
+* [#6830](https://github.com/ocaml/opam/issues/6830) - **Simplify the user input method by avoiding termio**:
+  * Seems a good idea
+  * Kate to update
+* [#6826](https://github.com/ocaml/opam/issues/6826) - **Avoid downgrading root packages as much as possible when using the builtin-0install solver**:
+  * It's a good to have, all agreed
+* [#6831](https://github.com/ocaml/opam/issues/6831) - **Mitigate DNF explosion for depends field with disjoint disjunctions**:
+  * Kate to review
 
 ## 2025-12-01
 
