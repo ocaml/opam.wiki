@@ -271,6 +271,7 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
+### Backlog
 * [#5484](https://github.com/ocaml/opam/issues/5484) (**opam update, Could not update repository "default": Failed to extract archive**):
   * [comment#5484](https://github.com/ocaml/opam/issues/5484#issuecomment-3473862072)
 * [#4558](https://github.com/ocaml/opam/issues/4558) (**Opam 2.0.8 doesn't pick new compiler variants when updating a repo**):
@@ -287,13 +288,61 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
   * David will take a look
 * [#5693](https://github.com/ocaml/opam/issues/5693) (**opam updates a package, then forgets that it did so**):
   * [comment#5693](https://github.com/ocaml/opam/issues/5693#issuecomment-3318705022)
+* [#5504](https://github.com/ocaml/opam/issues/5504) (**"resolution of the request timed out" even with OPAMSOLVERTIMEOUT=1200**):
+  * Closing [comment#5504](https://github.com/ocaml/opam/issues/5504#issuecomment-3479870685)
+* [#5302](https://github.com/ocaml/opam/issues/5302) (**opam switch create fails/passes seemingly at random**):
+  * Closing [comment#5302](https://github.com/ocaml/opam/issues/5302#issuecomment-3318731904)
+* [#4762](https://github.com/ocaml/opam/issues/4762) (**opam upgrade is confusing when nothing can be upgraded any further because of the current switch invariant**):
+  * To dig on
+* [#6692](https://github.com/ocaml/opam/issues/6692) (**Pinning a package makes its running its pre-pin removal commands fail**):
+  * This is a new pin issue, the new url is fetched instead of the old one. We should be able to retrieve the information from `packages/` to have the good old url, if it wasn't upgraded yet.
+  * When installing a package, we could backup old source dir or package to be sure to have the source available somewhere, even if the old url iois no longer reachable.
+* [#6440](https://github.com/ocaml/opam/issues/6440)/[#6693](https://github.com/ocaml/opam/issues/6693) (**opam > 2.1 changes the timestamp on source files**):
+  * Discussed last week, the issue was opened
+* [#6694](https://github.com/ocaml/opam/issues/6694) (**Package builds fail with linking errors**):
+  * This should be fixed with 2.4, [comment#6694](https://github.com/ocaml/opam/issues/6694#issuecomment-3318787876)
+* [#6697](https://github.com/ocaml/opam/issues/6697) (**Add repository variables update via opam var**):
+  * This is a draft PR to test and validatie new syntaxe regarding how we want to use it: adding configuration, variables, etc.
+* [#6698](https://github.com/ocaml/opam/issues/6698) (**Use tiny11 to build Windows release binaries instead of Windows 10**):
+  * David is not certain about tiny11 usage
+* [#6455](https://github.com/ocaml/opam/issues/6455) (**opam init should clear environment variables from previous nuked opam roots**):
+* [#6672](https://github.com/ocaml/opam/issues/6672) (**opam remove --force no longer run commands in current directory**):
+  * Queued on [reftest-sed-cmd](https://github.com/ocaml/opam/pull/6675), which need some windows debug
+* [#6699](https://github.com/ocaml/opam/issues/6699) (**opam source <pkgname> doesn't default to the pinned version of pkgname**):
+  * The issue here is that it should take the currently installed or pinned package. To investigate.
+* [#6701](https://github.com/ocaml/opam/issues/6701) (**Simplify the src_ext/update-sources.sh script**):
+  * David to review
+* [#6489](https://github.com/ocaml/opam/issues/6489) (**Do depexts status check at opam update time**):
+  * Artemiy to update
+* [#6606](https://github.com/ocaml/opam/issues/6606) (**VSCode remote ssh mode isn't detected as interactive mode by our bash shell support**):
+  * To dig on
+* [#6695](https://github.com/ocaml/opam/issues/6695) (**Clean all created temporary files at exit**):
+  * It supports only directories ftm
+* [#5896](https://github.com/ocaml/opam/issues/5896) (**Speedup OpamSystem.read by 8%**):
+  * We need to check what does re regarding file copy for OCaml 5 compatibility
+* [#6665](https://github.com/ocaml/opam/issues/6665) (**opam show displays a source-hash that is not the installed commit**):
+  * Already disussed, it is here by design, we may change the behaviour ?
+* [#6393](https://github.com/ocaml/opam/issues/6393) (**Internal repos-config new syntax**):
+  * Raja to continue todolist
+* [#6679](https://github.com/ocaml/opam/issues/6679) (**OpamFile.OPAM API: No longer assume that internal opam repositories are directories**):
+  * raja will look at it regarding temp dir cleaning
+* [#6614](https://github.com/ocaml/opam/issues/6614) (**opam update: load only changed opam files**):
+  * No update to do in the end as we still want it fail at install time if there is extra-files mismatching
+* [#6702](https://github.com/ocaml/opam/issues/6702) (**RFC: thinking out loud about signed-by field to accompany git: urls**):
+  * Ongoing discussion with hannes, especially regarding connex
+* [opam-publish#175](https://github.com/ocaml-opam/opam-publish/pull/175) (**Use a token to push commits instead of SSH keys**):
+  * Originates from the need to publish via Github Actions
+* [opam2web#247](https://github.com/ocaml-opam/opam2web/pull/247) (**Avoid duplicated archive-mirrors: field in the repo file**):
+ * Deduplicate `archive-mirrors`, this can be done stand-alone, opam repo edits anyway their repo file
 
-*TOBECONTINUED*
+### Release
+* Release of opam-publish 2.6.0 this week
 
 ## 2025-09-15
 
 Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
+### Backlog
 * [#6679](https://github.com/ocaml/opam/issues/6679) (**OpamFile.OPAM API: No longer assume that internal opam repositories are directories**):
   * It is almost ready but there is an issue with `opam lint --package` that
   changes behaviour as it no longer take the raw file but the processed one
