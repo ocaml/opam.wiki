@@ -265,7 +265,42 @@ Present: Artemiy ([@arozovyk](https://github.com/arozovyk)), David ([@dra27](htt
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+### Backlog
+* [#6695](https://github.com/ocaml/opam/issues/6695)/[#6704](https://github.com/ocaml/opam/issues/6704) (**temporary dirs and their cleaning**):
+  * We need to be careful to avoid conflicts between 2 opams launced at the same time
+  * there is an error in the current code (if & ;), we may not need first PR, but to investigate on removal process as it seems already done
+* [#6698](https://github.com/ocaml/opam/issues/6698) (**Use tiny11 to build Windows release binaries instead of Windows 10**):
+* [#6711](https://github.com/ocaml/opam/issues/6711) (**GHA re-runs fail during "opam init --no-git-location" with "C:\Program Files\Git\cmd\git.exe fetch -q exited with code 128"**):
+  * Windows cache issue, missing `git4windows`, so opam don't find how to call git
+* [#6574](https://github.com/ocaml/opam/issues/6574) (**build-env: doesn't seem to be honoured**):
+  * the issue is that `setenv` is priotirised over `builenv`
+  * [#6713](https://github.com/ocaml/opam/issues/6713) (**Order build-env after setenv**):
+    * It would be better to have the code of env vars update & their priorities in one single place
+    * We also need to check about precedence for nix variables
+* [#6712](https://github.com/ocaml/opam/issues/6712) (**Symlink behaviour under MSys2**):
+ * [comment#6712](https://github.com/ocaml/opam/issues/6712#issuecomment-3647600092)
+* [#6505](https://github.com/ocaml/opam/issues/6505) (**Fix erroneous recompilations on files with empty but present build/runtest/install/remove field**):
+  * Raja to review
+* [#6647](https://github.com/ocaml/opam/issues/6647) (**Add AppArmor support to the install script**):
+  * Raja tested the PR it is working, but she doesn't know enough apparmor to have an opinion on the permission granularity.
+  * We'll try to look up for someone that know beter appaarmor.
+* [#6679](https://github.com/ocaml/opam/issues/6679) (**OpamFile.OPAM API: No longer assume that internal opam repositories are directories**):
+  * About `opam lint --package`, we could restrain it to pinned packages, but it is a behaviour change (even if not used a lot)
+  * About `orig_opam_file` vs `overlay_opam_file`: the change was don because if we remove `lint --package` support, we no longer need to retrieve the origin of the file from repo but only from overlay.
+  * We are moving towards a compromise solution: keep the function that permit to access repository files, but to use with care because with tar repository, it will be a time & power consuming operation.
+* [#6709](https://github.com/ocaml/opam/issues/6709) (**Add support for the OPAMAUTOANSWER environment variable (for internal use only)**):
+  * There is a completeness issue, we need to think about the feature as a whole to avoir iteration with breakage
+    * First, we keep/merge that PR with the minimal set that we need to unlock [#6611](https://github.com/ocaml/opam/issues/6611)
+    * Then, we conceive the whole feature, adding all confirm name in the map, documentation, etc. to be used by users
+* [#6614](https://github.com/ocaml/opam/issues/6614) (**opam update: load only changed opam file**):
+  * For extra files, w need to read anyway to have the same behaviour for mismatching files
+  * Raja added some tests
+  * Raja will update the PR and it should be good to go
+  * depends on [#6715](https://github.com/ocaml/opam/issues/6715), ça devrait être bon a mergé
+* [opam-publish#175](https://github.com/ocaml-opam/opam-publish/pull/175) (**Use a token to push commits instead of SSH keys**) - [opam-publish#176](https://github.com/ocaml-opam/opam-publish/pull/176) (**Switch from lwt_ssl to tls-lwt**):
+  * Tested by KAte, good to go
+* [opam-publish#166](https://github.com/ocaml-opam/opam-publish/pull/166) (**Run opam-ci-check lints before submitting a package**):
+  * Puneeth to act on it
 
 ## 2025-09-22
 
