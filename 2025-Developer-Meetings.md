@@ -9,6 +9,28 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2025-12-22
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+* [#5283](https://github.com/ocaml/opam/issues/5283) - [#6836](https://github.com/ocaml/opam/issues/6836) - **Add argument --ignore-available-on to ignore availibility of specific packages**:
+  * Raja to review
+* [#6812](https://github.com/ocaml/opam/issues/6812) - **Set environment variables needed for bash, zsh completion in opam env**:
+  * Kate & raja to review
+  * There is a consensus on there is no security issue added by adding completion, regarding what opam permit to do today
+  * Kate wants to check further what are done with fpath & datadir
+* [#6837](https://github.com/ocaml/opam/issues/6837) [#6838](https://github.com/ocaml/opam/issues/6838) - **Speedup pinning local git packages by avoiding the git transport protocol**:
+  * Failing test to investigate, to determine if it originates from the cache or from the changes (e.g. permissions)
+* [#6839](https://github.com/ocaml/opam/issues/6839) - **Fix switch & repo format upgrade**:
+  * Main comment updated with related PRs
+  * Merged in session
+* [opam-publish#197](https://github.com/ocaml-opam/opam-publish/issues/197) - **Opam publish to my local opam-repository**:
+  * We should add some cram tests using local repository when issue resolved
+* [opam-publish#186](https://github.com/ocaml-opam/opam-publish/issues/186) - [opam-publish#190](https://github.com/ocaml-opam/opam-publish/issues/190) - **Write the user token only once**:
+  * [comment#190](https://github.com/ocaml-opam/opam-publish/pull/190#issuecomment-3689377035)
+* [dune#13004](https://github.com/ocaml/dune/issues/13004#issuecomment-3676860941) - **don't write rule db and digest caches when building with -p**:
+  * [comment#13004](https://github.com/ocaml/dune/issues/13004#issuecomment-3689477597)
+
 ## 2025-12-15
 
 Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
