@@ -9,6 +9,18 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2025-12-15
+
+Present: David ([@dra27](https://github.com/dra27)), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+* [#6832](https://github.com/ocaml/opam/issues/6832) - **GHA: Regenerate the cache when OPAM_TEST_REPO_SHA is changed**:
+  * Raja to review
+* [#6833](https://github.com/ocaml/opam/issues/6833) - **opam pin add doesn't upgrade local git repository when the package was already pinned on the same location**:
+  * to dig on
+* [#5283](https://github.com/ocaml/opam/issues/5283) - **--ignore-constraints-on doesn't ignore package available constraints**:
+  * [comment#5283](https://github.com/ocaml/opam/issues/5283#issuecomment-36555941915283)
+* lock issue on windows seen on [#6393](https://github.com/ocaml/opam/issues/6393):
+  * PR to open, the fix is adding the global lock file into the global state record
 
 ## 2025-12-08
 
