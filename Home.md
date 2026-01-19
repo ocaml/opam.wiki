@@ -3,6 +3,7 @@ and release processes.
 
 # Dev Meetings
 
+* [[2026 Developer Meetings]]
 * [[2025 Developer Meetings]]
 * [[2024 Developer Meetings]]
 * [[2023 Developer Meetings]]
