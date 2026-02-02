@@ -10,6 +10,43 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2026-02-02
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+* [#6844](https://github.com/ocaml/opam/issues/6844) - **Correct maintainership assertion in README.md**:
+  * [comment#6844](https://github.com/ocaml/opam/pull/6844#issuecomment-3836938862)
+* [#6845](https://github.com/ocaml/opam/issues/6845) - **Add a MAINTAINERS file**:
+  * [comment#6845](https://github.com/ocaml/opam/pull/6845#issuecomment-3836965571)
+  * `ocaml/opam-dev` team is part of projects: opam, opam-file-format, opam.ocaml.org, platform-blog
+  * `ocaml-opam/developers` team is part of: opam2web, opam-user-setup, opam-compiler, opam-publish, opam-rt, opam-0install-solver, ocaml-mccs
+    * in all those projects, add personally users and remove the team
+  * Propagate a maintenance file in all those projects could help users to know who to ping
+* [#6850](https://github.com/ocaml/opam/issues/6850) - **opam remove leaves a package as "restorable"**:
+  * Kate & Raja to dig on it
+* [#6851](https://github.com/ocaml/opam/issues/6851) - **Show a working opam switch create command when opam init fails to create the default switch**:
+  * Kate will add a test then Raja will review (looks good on the idea)
+* [#6852](https://github.com/ocaml/opam/issues/6852) - **Display the origin opam repository when installing a package available in several repositories**:
+  * [comment#6852](https://github.com/ocaml/opam/issues/6852#issuecomment-3837118518)
+* [#6854](https://github.com/ocaml/opam/issues/6854) - **Source compatibility with newer cmdliner versions**:
+  * Raja to review
+* [#5884](https://github.com/ocaml/opam/issues/5884) - **opam install should cleanup the build directory right after a successful install instead of waiting until the end of the command**:
+  * It would help remove OOM kills of OCSF jobs (all in RAM)
+* [#6849](https://github.com/ocaml/opam/issues/6849) - **Internal OpamCmdliner lagging behind, missing fixes in upstream cmdliner**:
+  * [comment#6849](https://github.com/ocaml/opam/issues/6849#issuecomment-3837135041)
+* 6846 - **document raw-field syntax more prominently**:
+  * [comment#6846](https://github.com/ocaml/opam/pull/6846#issuecomment-3837207403)
+  * Kate or Raja to split the PR
+* [opam-publish#199](https://github.com/ocaml-opam/opam-publish/issues/199) - **Query fork name from GH to support users who have a custom 'opam-repository' repo**:
+  * Raja to review
+* [opam-publish#200](https://github.com/ocaml-opam/opam-publish/issues/200) - **Using opam-publish to publish changes to your own opam-repository**:
+  * Raja to catch up
+
+## 2026-01-26
+
+*No meeting*
+
 ## 2026-01-19
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
