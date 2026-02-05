@@ -1,4 +1,4 @@
-**Next meeting: 19/01/2026 13:00 CET**
+**Next meeting: 09/02/2026 13:00 Paris time**
 
 *Agenda*:
 * Link: https://meet.jit.si/opam-dev-meeting
