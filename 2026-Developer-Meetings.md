@@ -1,7 +1,7 @@
-**Next meeting: 09/02/2026 13:00 Paris time**
+**Next meeting: 02/03/2026 13:00 CET**
 
 *Agenda*:
-* Link: https://meet.jit.si/opam-dev-meeting
+* Link: https://meet.jit.si/opam-dev-meeting - **Please let us know before joining**
 * look at new issues/PRs (ordered by ["Last updated"](https://github.com/ocaml/opam/issues?q=is%3Aopen%20sort%3Aupdated-desc)) in:
   * opam
   * opam-file-format
@@ -9,6 +9,30 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+
+## 2026-02-23
+
+*No meeting*
+
+## 2026-02-16
+
+*No meeting*
+
+
+## 2026-02-09
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Chukwuma ([@aguluman](https://github.com/aguluman))
+
+## Backlog
+
+* [#6489](https://github.com/ocaml/opam/issues/6489)
+  * There is a pain points on read only system that fails with depexts, the discussed solution is to add a read-only check for sandboxed envrionment that doesn't check for depexts
+
+* [#6849](https://github.com/ocaml/opam/issues/6849)
+  * Definitively good to have!
+
+* opam-publish
+  * Several PRs that Raja needs to review
 
 ## 2026-02-02
 
