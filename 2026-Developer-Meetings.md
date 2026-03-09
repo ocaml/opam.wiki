@@ -10,6 +10,10 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 
+## 2026-03-02
+
+*No meeting*
+
 ## 2026-02-23
 
 *No meeting*
