@@ -31,7 +31,7 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Chukwuma ([@aguluman](https://github.com/aguluman))
 
-## Backlog
+### Backlog
 
 * [#6489](https://github.com/ocaml/opam/issues/6489)
   * There is a pain points on read only system that fails with depexts, the discussed solution is to add a read-only check for sandboxed envrionment that doesn't check for depexts
