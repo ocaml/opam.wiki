@@ -9,6 +9,7 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
+* Move? Mirror? to Codeberg? (c.f. [#6866](https://github.com/ocaml/opam/pull/6866))
 
 ## 2026-03-16
 
