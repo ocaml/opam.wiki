@@ -1,4 +1,4 @@
-**Next meeting: 23/03/2026 13:00 CET**
+**Next meeting: 30/03/2026 13:00 CET**
 
 *Agenda*:
 * Link: https://meet.jit.si/opam-dev-meeting - **Please let us know before joining**
@@ -9,7 +9,11 @@
 * discuss plans for a public meeting
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
-* Move? Mirror? to Codeberg? (c.f. [#6866](https://github.com/ocaml/opam/pull/6866))
+* push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
+
+## 2026-03-23
+
+*TOWRITE*
 
 ## 2026-03-16
 
