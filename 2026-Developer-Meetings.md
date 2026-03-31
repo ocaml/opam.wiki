@@ -11,21 +11,91 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 
-## 2026-03-30
+## 2026-04-06
 
-*TOWRITE*
+*No meeting*
+
+## 2026-03-30
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+* [#6440](https://github.com/ocaml/opam/issues/6440) - **Save disk space by only caching dev packages into the internal 'sources' directory**:
+  * Updated by kate
+  * Raja to review
+* [#6874](https://github.com/ocaml/opam/issues/6874) - **Follow symlinks transparently in get_diff**:
+  * [comment#6874](https://github.com/ocaml/opam/pull/6874#issuecomment-4162199667)
+* [#6873](https://github.com/ocaml/opam/issues/6873) - **Nushell support**:
+  * [comment#6873](https://github.com/ocaml/opam/pull/6873#issuecomment-4162375763)
+
+### Discussions
+#### [#6625](https://github.com/ocaml/opam/issues/6625) - **Store repositories as archive internally**:
+  * Follow up of the big rewriting
 
 ## 2026-03-23
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+### Backlog
+
+* [#6870](https://github.com/ocaml/opam/issues/6870) - **Opam publish gets confused when run automatically after being installed**:
+  * issue hold, not reproducible
+* [#6454](https://github.com/ocaml/opam/issues/6454) - **opam switch create ocaml-base-compiler does not take the latest version of ocaml-base-compiler**:
+  * API discusssions, fixed
+
+### Discussions
+
+#### Github repository
+* Do we want to have another repository out of Github
+  * It would be nice to have a mirror on [codeberg](https://codeberg.com)
+  * We don't need to set up the whole setup, especially CI, we can test PR on our personal Github repositories
+  * We will see how to handle issues & PR as things unfold
+    * issues: once resolved, open one on Github and refer to codeberg one
+    * PRs: once finished, backport it to Github
+  * We'll create the org `ocaml` and the repo `opam`, and discuss with the foundation about it.
+
+#### [#6625](https://github.com/ocaml/opam/issues/6625) - **Store repositories as archive internally**:
+  * Follow up of the big rewriting
 
 ## 2026-03-16
 
-*TOWRITE*
+Present: Brian ([@WardBrian](https://github.com/WardBrian), Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+
+* [#6862](https://github.com/ocaml/opam/issues/6862) - **specify Windows version for windows.h**:
+  * [comment#6862](https://github.com/ocaml/opam/pull/6862#issuecomment-4067855141)
+* [#6866](https://github.com/ocaml/opam/issues/6866) - **OpamDarcs: remove Num patches fallback**:
+  * [comment#6866](https://github.com/ocaml/opam/pull/6866#issuecomment-4071738692)
+* [#6865](https://github.com/ocaml/opam/issues/6865) - **opam admin should support `add-conflict`**:
+  * [comment#6865](https://github.com/ocaml/opam/issues/6865#issuecomment-4067751683)
+* [#4227](https://github.com/ocaml/opam/issues/4227) - **opam install/pin from opam file**:
+  * [comment#4227](https://github.com/ocaml/opam/issues/4227#issuecomment-4070980819)
+* [opam-file-format#65](https://github.com/ocaml/opam-file-format/pull/65) :
+  * Raja to review
+
+### Discussions
+#### Brian
+  * Brian wants to help on some issues on opam
+  * We did a presentation tour, chatted on how the team works, how PRs are organised, etc.
+  * Current PRs are mainly on `cmdliner` support on opam, cf. [#6854](https://github.com/ocaml/opam/issues/6854), [#6867](https://github.com/ocaml/opam/issues/6867), [#6868](https://github.com/ocaml/opam/issues/6868), [#6869](https://github.com/ocaml/opam/issues/6869)
+
+#### [#6625](https://github.com/ocaml/opam/issues/6625) - **Store repositories as archive internally**:
+  * Follow up of the big rewriting
 
 ## 2026-03-09
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-*TOWRITE*
+### Backlog
+* [#4227](https://github.com/ocaml/opam/issues/4227) - **opam install/pin from opam file**:
+  * [comment#4227](https://github.com/ocaml/opam/issues/4227#issuecomment-4023877224)
+* [#6859](https://github.com/ocaml/opam/issues/6859) - **Update PATH in place in env hook**:
+  * [comment#6859](https://github.com/ocaml/opam/pull/6859#pullrequestreview-3915669367)
+* [#6862](https://github.com/ocaml/opam/issues/6862) - **specify Windows version for windows.h**:
+  * We need to ask david for advice
+  * Kate will test
+* [#6863](https://github.com/ocaml/opam/issues/6863)/[#6864](https://github.com/ocaml/opam/issues/6864) - **Actions list order**:
+  * Simple review in session, seems ok.
+* opam-publish : 3.0.0 released
+* opam-file-format: Kate will propose a PR for [menhir dependency #64](https://github.com/ocaml/opam-file-format/issues/64)
 
 ## 2026-03-02
 
@@ -38,7 +108,6 @@
 ## 2026-02-16
 
 *No meeting*
-
 
 ## 2026-02-09
 
