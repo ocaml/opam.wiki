@@ -11,6 +11,34 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 
+## 2026-06-29
+
+TBA
+
+## 2026-06-22
+
+*No meeting*
+
+## 2026-06-15
+
+*No meeting*
+
+## 2026-06-08
+
+*No meeting*
+
+## 2026-06-01
+
+*No meeting*
+
+## 2026-05-18
+
+*No meeting*
+
+## 2026-05-18
+
+*TOWRITE*
+
 ## 2026-05-04
 
 *TOWRITE*
