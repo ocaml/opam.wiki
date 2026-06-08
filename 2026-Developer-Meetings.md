@@ -31,7 +31,7 @@ TBA
 
 *No meeting*
 
-## 2026-05-18
+## 2026-05-25
 
 *No meeting*
 
