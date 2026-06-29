@@ -15,7 +15,7 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-## Backlog
+### Backlog
 
 * [#6978](https://github.com/ocaml/opam/issues/6978) - **Stop the opam 1.2 to 2.0 repository upgrade process from downloading packages without checksums to add a non-trusted md5**:
   * Raja reviewed, update in session, reviewed in session
