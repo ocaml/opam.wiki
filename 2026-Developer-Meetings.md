@@ -41,7 +41,22 @@ TBA
 
 ## 2026-05-04
 
-*TOWRITE*
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), NathanReb
+
+### Backlog
+* [#6910](https://github.com/ocaml/opam/issues/6910) - **Remove unnecessary use of chdir**:
+  * Almost done
+  * Issue opened [#6985](https://github.com/ocaml/opam/issues/6985) to discuss `opam install .` confirmations
+* [#5367](https://github.com/ocaml/opam/issues/5367) - **TODO: Document a little better the behaviour of filters in depopts**:
+  * External contribution [#6920](https://github.com/ocaml/opam/issues/6920) - **Improve visibility of depopts filter note in documentation**: Good to merge
+* [#6919](https://github.com/ocaml/opam/issues/6919) - **Add a prefix field to .install files**:
+  *  We discussed how to add the prefix information
+* [#6921](https://github.com/ocaml/opam/issues/6921) - **docs(man): homogenise references highlighting**:
+  * [comment#6921](https://github.com/ocaml/opam/pull/6921#issuecomment-4388453704)
+* [#5692](https://github.com/ocaml/opam/issues/5692) - **RFC: allowing adding npm packages (and potentially others) as depexts**:
+  * Kate will answer
+* [opam2web#255](https://github.com/ocaml-opam/opam2web/pull/255) - **Add a link to the API index and man-pages to the Documentation drop-down menu**:
+  * Queued on other PRs
 
 ## 2026-04-28
 
