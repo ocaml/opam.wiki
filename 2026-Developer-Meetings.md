@@ -45,7 +45,40 @@ TBA
 
 ## 2026-04-28
 
-*TOWRITE*
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+* [#6881](https://github.com/ocaml/opam/issues/6881) - **Test and document reinit --cygwin-extra-packages**:
+  * Waiting for answer
+* [#6884](https://github.com/ocaml/opam/issues/6884) - **opam pin edit doesn't display the current opam file of the repository**:
+  * It is something that we want to fix, not a priority
+* [#6883](https://github.com/ocaml/opam/issues/6883) - **Standardise allocating c stubs**:
+  * David to reveiw, then Kate to finalise
+* [#6890](https://github.com/ocaml/opam/issues/6890) - **GHA: occasional failures in legacy-local on Windows**:
+  * It is a possible race condition
+* [#6896](https://github.com/ocaml/opam/issues/6896) - **OpamFilename.might_escape ~sep:Unspecified: Fix escape detection on Windows**:
+  * Closed in session
+* [#6900](https://github.com/ocaml/opam/issues/6900) - **Request: switch to immutable releases for github**:
+  * [comment#6900]()https://github.com/ocaml/opam/issues/6900#issuecomment-4834746346
+* [#6905](https://github.com/ocaml/opam/issues/6905) - **GHA depexts improvements**:
+  * Merged in session
+* [#6907](https://github.com/ocaml/opam/issues/6907) - **opam-installer has dependency cycles in some contexts**:
+  * [comment#6907](https://github.com/ocaml/opam/issues/6900#issuecomment-4834746346)
+* [#6908](https://github.com/ocaml/opam/issues/6908) - **depexts package names are not subject to %{var}% expansion**:
+  * This is an opam3 feature
+* [#6873](https://github.com/ocaml/opam/issues/6873) - **Nushell support**:
+  * Ongoing PR
+* [#5872](https://github.com/ocaml/opam/issues/5872) - **ocamlopt defaults to system install on OCaml 5 bytecode-only architectures**:
+  * The update is a follow up by Daniel
+* [#6909](https://github.com/ocaml/opam/issues/6909) - **failure upgrading menhir on Windows**:
+  * [comment#6909](https://github.com/ocaml/opam/issues/6909#issuecomment-4834991911)
+* [#6906](https://github.com/ocaml/opam/issues/6906) - **Remove the build directory as soon as possible when installing a package**:
+  * Reviewed in session
+* [#6910](https://github.com/ocaml/opam/issues/6910) - **Remove unnecessary use of chdir**:
+  * Finished soon
+  * There is the related PR opam-publish opened, and Kate will take a look at opam-rt
+* [#6625](https://github.com/ocaml/opam/issues/6625) - **Improve performance of opam update/init by changing the structure of the internal http opam repositories (use the tar.gz as-is)**:
+  * It will be split on several PRs
 
 ## 2026-04-20
 
