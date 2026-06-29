@@ -37,7 +37,37 @@ TBA
 
 ## 2026-05-18
 
-*TOWRITE*
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), NathanReb ([NathanReb](https://github.com/NathanReb))
+
+Kate will take a medical break for 6 weeks, we discussed organisation for that time
+
+## 2026-05-11
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), NathanReb ([NathanReb](https://github.com/NathanReb))
+
+### Backlog
+* [#6881](https://github.com/ocaml/opam/issues/6881) - **Test and document reinit --cygwin-extra-packages**:
+  * [comment#6881](https://github.com/ocaml/opam/issues/6881#issuecomment-4371690585)
+* [#6910](https://github.com/ocaml/opam/issues/6910) - **Remove unnecessary use of chdir**:
+  * Raja to review
+* [#6923](https://github.com/ocaml/opam/issues/6923) - **Offer to remove autopin pkgs on install failure**:
+ * To look ate after chdir PR [#6910](https://github.com/ocaml/opam/issues/6910)
+* [#6927](https://github.com/ocaml/opam/issues/6927) - **GHA: trigger CI upon changes in doc/**:
+  * Reviewed in session
+* [#6928](https://github.com/ocaml/opam/issues/6928) - **Add the lib-tests target to the main Makefile**:
+  * Reviewed in session
+* [#6890](https://github.com/ocaml/opam/issues/6890) - **GHA: occasional failures in legacy-local on Windows**:
+  * Windows issue, to investigate
+* [#6921](https://github.com/ocaml/opam/issues/6921) - **docs(man): homogenise references highlighting**:
+  * Ok to have in bold all non replaceable elements (environment variables, etc.)
+  * [comment#6921](https://github.com/ocaml/opam/pull/6921#issuecomment-4420761498)
+* [#6930](https://github.com/ocaml/opam/issues/6930) - **added return 0 for zsh to prevent leaking error codes**:
+  * [comment#6930](https://github.com/ocaml/opam/pull/6930#issuecomment-4430196164)
+* TODO: open an issue to move `OpamRepositoryPath` to `opam-format`
+* [opam2web#255](https://github.com/ocaml-opam/opam2web/pull/255) - **Add a link to the API index and man-pages to the Documentation drop-down menu**:
+  * Reviewed in session
+* [opam2web#256](https://github.com/ocaml-opam/opam2web/pull/256) - **Show the link to the documentation on the package pages, if set**:
+  * Reviewed in session
 
 ## 2026-05-04
 
