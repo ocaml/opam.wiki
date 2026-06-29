@@ -1,4 +1,4 @@
-**Next meeting: 11/05/2026 13:00 CET**
+**Next meeting: 06/07/2026 13:00 CET**
 
 *Agenda*:
 * Link: https://meet.jit.si/opam-dev-meeting - **Please let us know before joining**
@@ -13,7 +13,42 @@
 
 ## 2026-06-29
 
-TBA
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+## Backlog
+
+* [#6978](https://github.com/ocaml/opam/issues/6978) - **Stop the opam 1.2 to 2.0 repository upgrade process from downloading packages without checksums to add a non-trusted md5**:
+  * Raja reviewed, update in session, reviewed in session
+  * unlocks [#6972](https://github.com/ocaml/opam/issues/6972), [#6947](https://github.com/ocaml/opam/issues/6947), [#6983](https://github.com/ocaml/opam/issues/6983) (to update)
+* [#6938](https://github.com/ocaml/opam/issues/6938) - **Add root and rootexec sections to .install files**:
+ * This PR needs an update on checks about lib/bin/etc directories, and it will be good to go
+ * Raja or Brian will do it
+* [#6941](https://github.com/ocaml/opam/issues/6941) - **Reftests add repository layout test**:
+  * It needs some update and it ill be good to go
+  * Required for [#6625](https://github.com/ocaml/opam/issues/6625)
+* [#6625](https://github.com/ocaml/opam/issues/6625) - **Improve performance of opam update/init by changing the structure of the internal http opam repositories (use the tar.gz as-is)**:
+  * Once [#6941](https://github.com/ocaml/opam/issues/6941) merged, Raja will update it and Kate to review it
+* [#6931](https://github.com/ocaml/opam/issues/6931) - **Calling opam <plugin> that require DLLs installed via the depexts system fail on startup on Windows**:
+  * [comment#6931](https://github.com/ocaml/opam/issues/6931#issuecomment-4834511861)
+* [#6932](https://github.com/ocaml/opam/issues/6932) - **Allow dynlinked executables to be ran more easily on native shells**:
+  * This a big good feature to have
+* [#6930](https://github.com/ocaml/opam/issues/6930) - **added return 0 for zsh to prevent leaking error codes**:
+  * Updated & reviewed in session
+* [#3709](https://github.com/ocaml/opam/issues/3709) - **ctrl-c not reliable on opam 2.0.2 during installation**:
+  * [comment#3709](https://github.com/ocaml/opam/issues/3709#issuecomment-4834595505)
+* [#6933](https://github.com/ocaml/opam/issues/6933) - **Add support for terminal resizing detection on Solaris/Illumos**:
+  * Reviewed in session
+* [#6936](https://github.com/ocaml/opam/issues/6936) - **Fix opam config subst handling of absolute paths**:
+  * Reviewed & updated in session
+* [#6859](https://github.com/ocaml/opam/issues/6859) - **Update PATH in place in env hook**:
+  * Same conclusion that in previous [comment#6859](https://github.com/ocaml/opam/pull/6859#pullrequestreview-3915669367)
+* [#6956](https://github.com/ocaml/opam/issues/6956) - **reftest: add '.install' exhaustive test for all fields**:
+  * Raja to update
+* [#6935](https://github.com/ocaml/opam/issues/6935) - **Lock file does not use disjunction for transitive dependencies of with-doc and with-dev-setup**:
+  * [comment#6935](https://github.com/ocaml/opam/issues/6935#issuecomment-4834634950)
+* We added a `AREA:LOCK` label as there is a lot of issues lock feature related
+* [#6937](https://github.com/ocaml/opam/issues/6937) - **opam update fails between 4ae3c774e4 and latest master: OpamSystem.Internal_patch_error("Patch \"in directory /home/edwint/.opam/repo/test\" does not apply cleanly.")**:
+  * [comment#6937](https://github.com/ocaml/opam/issues/6937#issuecomment-4834679282)
 
 ## 2026-06-22
 
