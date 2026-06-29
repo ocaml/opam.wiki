@@ -53,7 +53,31 @@ TBA
 
 ## 2026-04-13
 
-*TOWRITE*
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), NathanReb ([NathanReb](https://github.com/NathanReb))
+
+* [#6625](https://github.com/ocaml/opam/issues/6625) - **Improve performance of opam update/init by changing the structure of the internal http opam repositories (use the tar.gz as-is)**:
+  * Ongoing work
+  * We had an [answer](https://github.com/ocaml/opam/pull/6625#discussion_r3050484933) for tar library use
+* [#6873](https://github.com/ocaml/opam/issues/6873) - **Nushell support**:
+  * Kate reviewed it partially
+  * Added in 2.6 milestone
+* [#6878](https://github.com/ocaml/opam/issues/6878) - **Dependency lower bounds spring cleanup**:
+  * Raja to review
+  * CI to fix
+* [#6864](https://github.com/ocaml/opam/issues/6864) - **Reorder the list of actions by increased priority**:
+  * [comment#6787](https://github.com/ocaml/opam/pull/6864#discussion_r3482230047)
+  * [comment#6878](https://github.com/ocaml/opam/pull/6864#issuecomment-4236463984)
+* [#6600](https://github.com/ocaml/opam/issues/6600) - **Some commands aren't resistent to missing source directory of pinned packages**:
+  * Nathan can take a look
+* [#6833](https://github.com/ocaml/opam/issues/6833) - **opam pin add doesn't upgrade local git repository when the package was already pinned on the same location**:
+  * Nathan can take a look
+* [#6879](https://github.com/ocaml/opam/issues/6879) - **Remove support for building opam with OCaml 4.08, 4.09 and 4.10**:
+  * Reviewed in session
+* [#6880](https://github.com/ocaml/opam/issues/6880) - **uname: register roots for intermediate strings to avoid GC corruption**:
+  * Kate to review
+
+### Security concerns
+  * Discussion on some security issues
 
 ## 2026-04-06
 
