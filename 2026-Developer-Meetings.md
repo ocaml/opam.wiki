@@ -10,6 +10,7 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
+* think about how to handle bigger features and time-based releases
 
 ## 2026-06-29
 
