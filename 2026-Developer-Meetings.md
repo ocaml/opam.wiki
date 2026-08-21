@@ -1,4 +1,4 @@
-**Next meeting: 06/07/2026 13:00 CET**
+**Next meeting: 25/08/2026 13:00 CET**
 
 *Agenda*:
 * Link: https://meet.jit.si/opam-dev-meeting - **Please let us know before joining**
@@ -11,6 +11,41 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 * think about how to handle bigger features and time-based releases
+
+## 2026-08-18
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+## Backlog
+  * [#7027](https://github.com/ocaml/opam/issues/7027) - **Parallelise removal of the build dir while other things are being built/installed**:
+    * [#7027 comment]}(https://github.com/ocaml/opam/issues/7027#issuecomment-5358563227)
+  * [#7032](https://github.com/ocaml/opam/issues/7032) - **opam repo does not follow the 'redirect' field **:
+    * [#7032 comment](https://github.com/ocaml/opam/issues/7032#issuecomment-5358593351)
+  * [#6468](https://github.com/ocaml/opam/issues/6468) - **depext: enforce dry run for non query commands**:
+    * Raja to answer the review
+  * [#7034](https://github.com/ocaml/opam/issues/7034) - **Factorise OpamSystem.remove_file**:
+    * [#7034 comment](https://github.com/ocaml/opam/pull/7034#issuecomment-5358721478)
+    * Issues created to to clean `OpamSystem` [#7093](https://github.com/ocaml/opam/issues/7093)
+  * [#6831](https://github.com/ocaml/opam/issues/6831) - **Mitigate DNF explosion for depends field with disjoint disjunctions - #6831**:
+    * TODO: add tests & some benchs
+  * [#7041](https://github.com/ocaml/opam/issues/7041) - **opam switch list doesn't display things on the same number of columns on Unix vs. Windows**:
+    * closing
+  * [#7052](https://github.com/ocaml/opam/issues/7052) - **Upgrade the autoconf generated files to 2.72**:
+    * [#7052 comment](https://github.com/ocaml/opam/pull/7052#pullrequestreview-4995391441)
+  * [#6867](https://github.com/ocaml/opam/issues/6867) - **Update cmdliner vendor to 2.1.1**:
+    * Kate & Raja to review
+  * [#7054](https://github.com/ocaml/opam/issues/7054) - **repository set-url fails when Git fsmonitor leaves a socket under .git**:
+    * Kate to look at
+  * [#7055](https://github.com/ocaml/opam/issues/7055) - **Can't download anything via wget**:
+    * [#7055 comment](https://github.com/ocaml/opam/issues/7055#issuecomment-5372589415)
+  * [#7065](https://github.com/ocaml/opam/issues/7065) - **Modifying opam repository files containing CRLF makes opam update fail**:
+    * Kate to dig on
+  * [#6890](https://github.com/ocaml/opam/issues/6890) - **Parallel read/write of internal files on Windows**:
+    * [#6890 comment](https://github.com/ocaml/opam/issues/6890#issuecomment-5372619776)
+  * [#7074](https://github.com/ocaml/opam/issues/7074) - **opam admin repo upgrade generates ocaml packages not reflecting the repository current ones**:
+    * [#7074 comment](https://github.com/ocaml/opam/issues/7074#issuecomment-5331209069)
+  * [#7077](https://github.com/ocaml/opam/issues/7077) - **When fixing global config switch list, global switches are not fixed**:
+    * [#7077 comment](https://github.com/ocaml/opam/issues/7077)
 
 ## 2026-08-17
 
