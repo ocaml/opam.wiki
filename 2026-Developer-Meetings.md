@@ -12,6 +12,36 @@
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 * think about how to handle bigger features and time-based releases
 
+## 2026-08-17
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Nathan ([@NathanReb](https://github.com/NathanReb))
+
+*TOWRITE*
+
+## 2026-08-10
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+*TOWRITE*
+
+## 2026-07-13
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+*TOWRITE*
+
+## 2026-07-06
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+*TOWRITE*
+
+## 2026-07-03
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+*TOWRITE*
+
 ## 2026-06-29
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
