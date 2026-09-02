@@ -12,6 +12,47 @@
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 * think about how to handle bigger features and time-based releases
 
+## 2026-08-25
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+## Release
+  * 2.6.0.beta1 released last week
+  * There is 1 regression, to fix for a beta2
+  * The planned schedule is
+    * beta2: 28/08
+    * rc: 07/09
+    final: 16/09
+
+## Backlog
+  * [#7084](https://github.com/ocaml/opam/issues/7084) - **OpamFilename.parse_patch: change labelled argument name and type - #7084#7084**:
+    * Raja to review
+  * [#7085](https://github.com/ocaml/opam/issues/7085) - **Use /dev/null on both Unix and Windows when setting GIT_CONFIG_* - #7085#7085**:
+    * Some checks need to be done by Kate to undraft the PR
+  * [#7086](https://github.com/ocaml/opam/issues/7086) - **Improve the performance of OpamStd.Env.Name.{equal,compare} on Windows - #7086#7086**:
+    * Kate to polish the PR
+  * [#7087](https://github.com/ocaml/opam/issues/7087) - **nix should be the os-family for both nixos and for users requesting Nix #7087**:
+      * [comment #7087](https://github.com/ocaml/opam/issues/7087#issuecomment-5507037729)
+    * [#4440](https://github.com/ocaml/opam/issues/4440) - **depexts: Find the optimal scheme for conf-* packages for maxium coverage and non-overlaping**:
+      * [comment #4440](https://github.com/ocaml/opam/issues/4440#issuecomment-5507047931)
+  * [#7088](https://github.com/ocaml/opam/issues/7088) - **Make memoised mutable structure explicitly lazy**:
+    * [comment #7088](https://github.com/ocaml/opam/pull/7088#issuecomment-5410871561)
+    * [issue opened #7125](https://github.com/ocaml/opam/issues/7125)
+  * [#7089](https://github.com/ocaml/opam/issues/7089) - **Disable developer mode in reftests**:
+    * [comment #7089](https://github.com/ocaml/opam/issues/7089#issuecomment-5412387264)
+    * [opened issue #7104](https://github.com/ocaml/opam/issues/7104)
+  * [#7090](https://github.com/ocaml/opam/issues/7090) - **Disable git's fsmonitor on repositories managed by opam**:
+    * [comment #7090](https://github.com/ocaml/opam/pull/7090#discussion_r3853368324)
+  * [#7096](https://github.com/ocaml/opam/issues/7096) - **Harden the release script against known sshpass instability - #7096**:
+    * Reviewed in session
+  * [#7097](https://github.com/ocaml/opam/issues/7097) - **Reproducible windows release**:
+    * Review in session
+    * [comment #7097](https://github.com/ocaml/opam/pull/7097#pullrequestreview-5019511122)
+  * [#7101](https://github.com/ocaml/opam/issues/7101) - **Stop scanning opam projects recursively for nautht**:
+    * [comment #7093](https://github.com/ocaml/opam/issues/7093#issuecomment-5507079633)
+  * [#7100](https://github.com/ocaml/opam/issues/7100) - **Make the GC work harder on low-end hardware instead of calling Gc.compact**:
+    * [opened issue #7126](https://github.com/ocaml/opam/issues/7126)
+
 ## 2026-08-18
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
