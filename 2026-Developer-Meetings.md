@@ -1,4 +1,4 @@
-**Next meeting: 25/08/2026 13:00 CET**
+**Next meeting: 07/09/2026 13:00 CET**
 
 *Agenda*:
 * Link: https://meet.jit.si/opam-dev-meeting - **Please let us know before joining**
@@ -11,6 +11,21 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 * think about how to handle bigger features and time-based releases
+
+## 2026-08-31
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+## Backlog
+  * [#7105](https://github.com/ocaml/opam/issues/7105) - **Add a new --exclude-sections argument to opam-installer**:
+    * [comment #7105](https://github.com/ocaml/opam/issues/7105#issuecomment-5496170595)
+  * [#7106](https://github.com/ocaml/opam/issues/7106) - **Stop scanning certain directories twice and attempt removal of a non-existing directory during removal of packages - #7106#7106**:
+    * Reviewed in session
+  * [#7108](https://github.com/ocaml/opam/issues/7108) - **opam show --normalise doesn't do anything when used in conjunction with --raw #7108**:
+    * Raja to look up how to simply do that
+  * [#7110](https://github.com/ocaml/opam/issues/7110) - **opam install --no-lint #7110**:
+    * [comment #7110](https://github.com/ocaml/opam/issues/7110#issuecomment-5496529994)
+    * [linting categories issues #7118](https://github.com/ocaml/opam/issues/7118)
 
 ## 2026-08-25
 
