@@ -16,7 +16,7 @@
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-## Backlog
+### Backlog
   * [#7105](https://github.com/ocaml/opam/issues/7105) - **Add a new --exclude-sections argument to opam-installer**:
     * [comment #7105](https://github.com/ocaml/opam/issues/7105#issuecomment-5496170595)
   * [#7106](https://github.com/ocaml/opam/issues/7106) - **Stop scanning certain directories twice and attempt removal of a non-existing directory during removal of packages - #7106#7106**:
@@ -31,7 +31,7 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-## Release
+### Release
   * 2.6.0.beta1 released last week
   * There is 1 regression, to fix for a beta2
   * The planned schedule is
@@ -39,7 +39,7 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
     * rc: 07/09
     final: 16/09
 
-## Backlog
+### Backlog
   * [#7084](https://github.com/ocaml/opam/issues/7084) - **OpamFilename.parse_patch: change labelled argument name and type - #7084#7084**:
     * Raja to review
   * [#7085](https://github.com/ocaml/opam/issues/7085) - **Use /dev/null on both Unix and Windows when setting GIT_CONFIG_* - #7085#7085**:
@@ -72,7 +72,7 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
 
-## Backlog
+### Backlog
   * [#7027](https://github.com/ocaml/opam/issues/7027) - **Parallelise removal of the build dir while other things are being built/installed**:
     * [#7027 comment]}(https://github.com/ocaml/opam/issues/7027#issuecomment-5358563227)
   * [#7032](https://github.com/ocaml/opam/issues/7032) - **opam repo does not follow the 'redirect' field **:
