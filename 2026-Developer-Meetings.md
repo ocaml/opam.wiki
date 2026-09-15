@@ -12,6 +12,32 @@
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 * think about how to handle bigger features and time-based releases
 
+## 2026-09-09
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+  * [#7120](https://github.com/ocaml/opam/issues/7120) - **release: Ensure 32bit binaries have matching architectures**:
+    * reviewed in session
+  * [#7121](https://github.com/ocaml/opam/issues/7121) - **release: use 'make compiler' instead of duplicating compiler build steps - #7121**:
+    * [comment on #7121](https://github.com/ocaml/opam/pull/7121#issuecomment-5682306307)
+  * [#7123](https://github.com/ocaml/opam/issues/7123) - **opam install --save**:
+    * [comment on #7121](https://github.com/ocaml/opam/issues/7123#issuecomment-5682327304)
+  * [#7124](https://github.com/ocaml/opam/issues/7124) - **Speed-up `OpamFile.OPAM.*equal` when the two parameters are strictly equal**:
+    * [comment on #7124](https://github.com/ocaml/opam/pull/7124#issuecomment-5682335321)
+  * [#7127](https://github.com/ocaml/opam/issues/7127) - **Add an exhaustive test showing the behaviour of the conflicts field**:
+    * Raja to review
+  * [#6714](https://github.com/ocaml/opam/issues/6714) - [#7128](https://github.com/ocaml/opam/issues/7128) - **OpamProcess.create_process_env: Fix empty argument handling when calling a Cygwin binary**:
+    * Kate: add an explanatory comment about the underlying issue
+  * [#7132](https://github.com/ocaml/opam/issues/7132) - **Unlisted extra-files from the files/ directory aren't copied to the build directory when installing packages from a 1.2 repository**:
+    * [comment on #7132](https://github.com/ocaml/opam/issues/7132#issuecomment-5682343867)
+  * [#7133](https://github.com/ocaml/opam/issues/7133) - **reftest: add <pkg: helper that doesn't launch an opam update**:
+    * [comment on #7133](https://github.com/ocaml/opam/issues/7132#issuecomment-5682343867)
+  * [#7130](https://github.com/ocaml/opam/issues/7130) - **Use stdlib version of Map.update**:
+    * Raja to review
+  * [#7136](https://github.com/ocaml/opam/issues/7136) - **Upgrade the lockfile to use OCaml5 by default to build opam on 64bit platforms**:
+    * [comment on #7136](https://github.com/ocaml/opam/pull/7136#issuecomment-5682351926)
+
 ## 2026-08-31
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
