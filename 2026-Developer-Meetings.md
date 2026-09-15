@@ -1,4 +1,4 @@
-**Next meeting: 07/09/2026 13:00 CET**
+**Next meeting: 21/09/2026 13:00 CET**
 
 *Agenda*:
 * Link: https://meet.jit.si/opam-dev-meeting - **Please let us know before joining**
@@ -11,6 +11,30 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 * think about how to handle bigger features and time-based releases
+
+## 2026-09-14
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Nathan ([@NathanReb](https://github.com/NathanReb))
+
+### Release
+  * so far so good, schedules this week
+  * final release this week
+
+### Backlog
+  * [#7113](https://github.com/ocaml/opam/issues/7113) - **Opam should have opam-audit integrated #7113**:
+    * Kate: Looking at how CVE notes are calculated, it worth to update opam ones on ocaml advisory databas
+  * [#7138](https://github.com/ocaml/opam/issues/7138) - **Add explicit support for Haiku**:
+    * Raja to review
+    * Depexts for Haiku are in another PR, [#6614]((https://github.com/ocaml/opam/issues/6614)
+
+### Discussion
+  * Nathan: On the story of switching `installed` switch state set to a map to
+  ensure by the type that there is no 2 package name with different version in
+  that set. We discussed the structure to use, and its implications.
+  * Kate: Removing `extlib` dependency from `cudf`, and after that, try to
+  remove `dose3` dependency as we only use some simple functions. The idea is
+  to vendor them. It would remove some dependencies for opam, and especially
+  unmaintained ones.
 
 ## 2026-09-09
 
