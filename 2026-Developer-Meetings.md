@@ -11,6 +11,7 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 * 8+4 months release cycle?
+* meeting notes format
 
 ## 2026-09-14
 
