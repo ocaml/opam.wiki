@@ -26,7 +26,7 @@ Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](h
     * Kate: Looking at how CVE notes are calculated, it worth to update opam ones on ocaml advisory databas
   * [#7138](https://github.com/ocaml/opam/issues/7138) - **Add explicit support for Haiku**:
     * Raja to review
-    * Depexts for Haiku are in another PR, [#6614]((https://github.com/ocaml/opam/issues/6614)
+    * Depexts for Haiku are in another PR, [#6614](https://github.com/ocaml/opam/issues/6614)
 
 ### Discussion
   * Nathan: On the story of switching `installed` switch state set to a map to
