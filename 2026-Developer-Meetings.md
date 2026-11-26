@@ -13,6 +13,35 @@
 * 8+4 months release cycle?
 * meeting notes format
 
+## 2026-09-28
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+  * [#7157](https://github.com/ocaml/opam/issues/7157) - **Deduplicate some depexts related code in OpamSwitchState**:
+    * Raja to review
+  * [#7154](https://github.com/ocaml/opam/issues/7154) - **Remove unnecessary set operations in OpamSwitchState.universe**:
+    * Raja to review
+  * [#7160](https://github.com/ocaml/opam/issues/7160) - **Remove the dose3 dependency and use the builtin-0install solver to print conflicts instead**:
+    * We want to recreate how the diagnosis is done by Dose3, which is not part of 0install. Once done, we'll need to optimise it.
+  * [#7140](https://github.com/ocaml/opam/issues/7140) - **Investigate landlock(7) as a replacement to bubblewrap**:
+    * We discussed landlock use. We'll need to write an C binary that is shipped into opam.
+    * Discussion #6 opened to discuss sandbox
+
+### Old PRs
+  * [#5625](https://github.com/ocaml/opam/issues/5625) - **Line edit About.md**:
+    * Set as consider closing, we'll need to update the about
+  * [#5641](https://github.com/ocaml/opam/issues/5641) - **Line edits for Manual doc**:
+    * Set as consider closing
+  * [#5486](https://github.com/ocaml/opam/issues/5486) - **No opam init hook eval when .envrc from direnv**:
+    * Is it resolved ? [comment #5486](https://github.com/ocaml/opam/pull/5486#issuecomment-5871561339)
+    * Set as consider closing, [comment2 #5486](https://github.com/ocaml/opam/pull/5486#issuecomment-7170453455)
+  * [#5981](https://github.com/ocaml/opam/issues/5981) - **Add a "trust cache" repository option**:
+    * Closed, issue [#7167](https://github.com/ocaml/opam/issues/7167) opened to track the issue
+
+## 2.6.1
+  * Some remaining PRs
+
 ## 2026-09-21
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
