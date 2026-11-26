@@ -13,6 +13,53 @@
 * 8+4 months release cycle?
 * meeting notes format
 
+## 2026-09-21
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+  * [#6963](https://github.com/ocaml/opam/issues/6963) - **opam fails on git ls-files**:
+    * It will be in 2.6.1, it can seen as a regression
+  * [#7144](https://github.com/ocaml/opam/issues/7144) - **depexts: Add support for brew 6.0.0's interactive mode**:
+    * To test
+  * [#7145](https://github.com/ocaml/opam/issues/7145) - **Upgrade to cudf 0.11~rc1**:
+    * We can vendor the needed part of Dose
+    * It remains a part of the solver that is hard to untie. The idea is to switch to 0install functions.
+    * Reviewed in session
+  * [#7149](https://github.com/ocaml/opam/issues/7149) - **Change in behavior on index.tar.gz with leading slash**:
+    * [comment #1749](https://github.com/ocaml/opam/issues/7149#issuecomment-5760555852)
+  * [#7151](https://github.com/ocaml/opam/issues/7151) - **Post 2.6.0 release bumps**:
+    * It is queued because of [#6963](https://github.com/ocaml/opam/issues/6963) git config failures
+  * [#7152](https://github.com/ocaml/opam/issues/7152) - **opam 2.6.0 ignores git system/global config, suggest using envvar**:
+    * [comment #7152](https://github.com/ocaml/opam/issues/7152#issuecomment-5760802572)
+    * We'll need to add some documentation about `GIT_` variables, no longer hide git errors
+  * [#7138](https://github.com/ocaml/opam/issues/7138) - **Add explicit support for Haiku**:
+    * Raja to review
+  * [#6693](https://github.com/ocaml/opam/issues/6693) - **opam > 2.1 changes the timestamp on source files**:
+    * [comment #6693](https://github.com/ocaml/opam/issues/6693#issuecomment-6043178087), PR opened with the fix [#7196](https://github.com/ocaml/opam/pull/7196)
+  * [#7153](https://github.com/ocaml/opam/issues/7153) - **opam install --deps-only no longer installs the target package's own depexts**:
+    * [comment #7153](https://github.com/ocaml/opam/issues/7153#issuecomment-5760988116)
+  * [#7155](https://github.com/ocaml/opam/issues/7155) - **opam init --reinit -i doesn't update ~/.bashrc if it contains alias o='eval $(opam env)'**:
+    * [comment #7155](https://github.com/ocaml/opam/issues/7155#issuecomment-5761118355)
+  * [opam2web/#263](https://github.com/ocaml-opam/opam2web/pull/263):
+    * Reviewed in session
+
+### Old PRs
+  * [#3958](https://github.com/ocaml/opam/issues/3958) - **Support etc_root and etcexec_root in opam-installer**:
+    * Good to update
+  * [#5184](https://github.com/ocaml/opam/issues/5184) - **Add --keep-default-environment flag to admin list**:
+    * issue #7254 opeend
+  * [#5335](https://github.com/ocaml/opam/issues/5335) - **Improve non UTF8 output - #5335**:
+    * Closing
+    * [comment #5335](https://github.com/ocaml/opam/pull/5335#issuecomment-5762381062)
+  * [#5372](https://github.com/ocaml/opam/issues/5372) - **Check for available packages with homebrew**:
+    * Now that we have depexts update at opam update, we can have slow availablitiy polling commands
+    * [comment #5372](https://github.com/ocaml/opam/pull/5372#issuecomment-5761629877)
+  * [#5449](https://github.com/ocaml/opam/issues/5449) - **Reftests: Clone opam-repository once and use it locally instead of downloading individual commits**:
+    * Raja to test
+  * [#5475](https://github.com/ocaml/opam/issues/5475) - **Failing switch reinstall no more drop switch layout**:
+    * To update
+
 ## 2026-09-14
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Nathan ([@NathanReb](https://github.com/NathanReb))
