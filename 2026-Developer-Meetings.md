@@ -1,4 +1,4 @@
-**Next meeting: 21/09/2026 13:00 CET**
+**Next meeting: 30/11/2026 13:00 CET**
 
 *Agenda*:
 * Link: https://meet.jit.si/opam-dev-meeting - **Please let us know before joining**
@@ -10,6 +10,31 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
+
+## 2026-11-23
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Pierre ([@Halbaroth](https://github.com/Halbaroth))
+
+Ongoing works discussion
+
+### Backlog
+  * [#7232](https://github.com/ocaml/opam/issues/7232) - **Add macOS 27 support to 'make cold' (upgrade OCaml to 4.14.5)**:
+    * [comment #72372](https://github.com/ocaml/opam/pull/7232#issuecomment-7170818889)
+    * On Linux CI failure, we see at the end of the week if [ocaml/opam-repository#28250](https://github.com/ocaml/opam-repository/issues/28250) is fixed, otherwise we downgrade Ubuntu version to 24
+  * [#7247](https://github.com/ocaml/opam/issues/7247) - **Ensure that opam of the dune workspace is always used in reftests**:
+    * In the end it is a fix for dune 3.25 that changed the behaviour
+    * TODO: rename he commit, the title, update main comment and link the 3.25 dune PR
+    * Remove OPAM environment variable, open an issue #7256
+  * [#7242](https://github.com/ocaml/opam/issues/7242) - **[2.6 backport] Add cli version 2.6 to the supported list**:
+    * Waiting CI fix
+  * [#7246](https://github.com/ocaml/opam/issues/7246) - **Install a package from a given repository"<**:
+    * Good feature to have, not easy to implement
+    * [comment #7346](https://github.com/ocaml/opam/issues/7246#issuecomment-7105748620)
+  * [#7248](https://github.com/ocaml/opam/issues/7248) - **Fix the dead aspcud links in the solver documentation**:
+    * [comment #7248](https://github.com/ocaml/opam/pull/7248#issuecomment-7104527681)
+  * [#7250](https://github.com/ocaml/opam/issues/7250) - **Reinstalling a non-pinned package at the same version can build it from an empty directory**:
+    * This is a #6440 regression, Kate will look at it
+  * [#7251](https://github.com/ocaml/opam/issues/7251) - **docs: fix doc typos**:
+    * Good to go, squash & merge
 
 ## 2026-11-16
 
