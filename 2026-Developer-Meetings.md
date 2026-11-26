@@ -11,6 +11,28 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 
+## 2026-10-19
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+  * [#7204](https://github.com/ocaml/opam/issues/7204) - **Add opam install --fail-fast**:
+    * [comment #7204](https://github.com/ocaml/opam/pull/7204#issuecomment-7170620539)
+  * [#7205](https://github.com/ocaml/opam/issues/7205) - **opam switch create does not create the directory share**:
+    * [comment 7205#](https://github.com/ocaml/opam/pull/7205#issuecomment-7170606452)
+  * [#7210](https://github.com/ocaml/opam/issues/7210) - **Make opamfile deprecated fields a no-op**:
+    * [comment 7210#](https://github.com/ocaml/opam/issues/7210#issuecomment-7170593059)
+  * [#7214](https://github.com/ocaml/opam/issues/7214) - **Slightly speedup unknown package and unknown version detection when displaying conflict messages**:
+    * Raja to review
+  * [#7113](https://github.com/ocaml/opam/issues/7113) - **Opam should have opam-audit integrated**:
+    * [comment #7113](Slightly speedup unknown package and unknown version detection when displaying conflict messages - #7214)
+  * [#7215](https://github.com/ocaml/opam/issues/7215) - **Ask for confirmation before doing any action by default**:
+    * [comment #7215](https://github.com/ocaml/opam/pull/7215#issuecomment-7170569061)
+  * [#5475](https://github.com/ocaml/opam/issues/5475) - **Failing switch reinstall no more drop switch layout**:
+    * Raja to review
+  * [#7213](https://github.com/ocaml/opam/issues/7213) - **Fix a bug that caused a missing depext not to be reported properly**:
+    * Raja to review
+
 ## 2026-10-14
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
