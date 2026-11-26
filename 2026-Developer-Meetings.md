@@ -10,8 +10,47 @@
 * discuss how to handle the `next`/`3.0` branch
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
-* 8+4 months release cycle?
-* meeting notes format
+
+## 2026-10-14
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+  * [#7183](https://github.com/ocaml/opam/issues/7183) - **External commands experiencing failure should print details of why they failed instead of simply the exit code**:
+    * [comment #7183](https://github.com/ocaml/opam/issues/7183#issuecomment-7170523540)
+  * [#7188](https://github.com/ocaml/opam/issues/7188) - **Optimise slightly some of the uses of OpamPackage.Map.filter**:
+    * Raja to look at the [comment](https://github.com/ocaml/opam/pull/7188#discussion_r4188350598)
+  * [#7175](https://github.com/ocaml/opam/issues/7175) - **Optimise OpamSwitchState.filter_available_packages slightly**:
+    * Raja to review
+  * [#7178](https://github.com/ocaml/opam/issues/7178) - **Make switch_state a private type**:
+    * [comment #7178](https://github.com/ocaml/opam/pull/7178#issuecomment-7170545882)
+  * [#7192](https://github.com/ocaml/opam/issues/7192) - **opam switch remove: clear links from linked dirs**:
+    * [comment #7192](https://github.com/ocaml/opam/issues/7192#issuecomment-7195041081)
+  * [#3962](https://github.com/ocaml/opam/issues/3962) - **install.sh don't allow user installation if a system-wide install exists**:
+    * Still hitting
+  * [#7196](https://github.com/ocaml/opam/issues/7196) - **No longer change timestamps when copying files**:
+    * Update main comment to add a test
+  * [#7084](https://github.com/ocaml/opam/issues/7084) - **OpamFilename.parse_patch: change labelled argument name and type**:
+    * Raja to answer
+  * [#7200](https://github.com/ocaml/opam/issues/7200) - **Avoid redundant comparison during opam switch list-available**:
+    * Reviewed in session
+  * [#7201](https://github.com/ocaml/opam/issues/7201) - **https://opam.ocaml.org/install.sh can not be run unattended**:
+    * Documentation needed
+
+## 2026-10-13
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Nathan ([@NathanReb](https://github.com/NathanReb))
+
+### IA.md
+  * Discussion about an IA.md and issue/PR templataes
+
+### 2.7 release plans
+  * Freeze & release an alpha on 1st december
+  * Users can test during december
+  * For next releases, we can see the timing depending on last final release
+
+### Meeting notes format
+  * There is a consensus to keep it as is : listing of reviewed issues/PRs when there is something relevant to note + a comment in the issue/PR linked below
 
 ## 2026-10-05
 
