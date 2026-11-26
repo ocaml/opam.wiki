@@ -13,6 +13,38 @@
 * 8+4 months release cycle?
 * meeting notes format
 
+## 2026-10-05
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+### Backlog
+  * [#7168](https://github.com/ocaml/opam/issues/7168) - **opam pin add <repo> small performance trick**:
+    * [comment #7168](https://github.com/ocaml/opam/issues/7168#issuecomment-5998601875)
+  * [#7169](https://github.com/ocaml/opam/issues/7169) - **Fix --dry-run on pins - #7169**:
+    * [comment #7169](https://github.com/ocaml/opam/pull/7169#issuecomment-5998614908)
+  * [#7166](https://github.com/ocaml/opam/issues/7166) - **Install depexts for new packages instead of all packages in solution - #7166**:
+    * Raja to review
+  * [#7139](https://github.com/ocaml/opam/issues/7139) - **Fail when opam switch show is given a switch that isn't installed - #7139**:
+    * the PR is waiting some IA.md document
+  * [#7172](https://github.com/ocaml/opam/issues/7172) - **Update the "lockfile" with the latest version of checkseum and decompress - #7172**:
+    * reviewed in session
+  * [#7175](https://github.com/ocaml/opam/issues/7175) - **Optimise OpamSwitchState.filter_available_packages slightly - #7175#7175**:
+    * Raja to review
+  * [#7176](https://github.com/ocaml/opam/issues/7176) - **GHA: Remove now unnecessary git config safe.directory from CI**:
+    * [comment #7176](https://github.com/ocaml/opam/pull/7176#issuecomment-5999931410)
+    * [#7186](https://github.com/ocaml/opam/issues/7186) to discuss opam binaries in CI scripts
+    * [#7190](https://github.com/ocaml/opam/issues/7190) to discuss depext jobs reworking
+      * Raja highlighted that it was actually done on purpose to take advantage from Docker image caching steps when these scripts are run locally (for testing, their update, or debug)
+      * Kate highlighted that CI scripts/jobs shouldn't be made to be run locally, a separate scripts could be crafted for that
+      * Raja proposed to have a meta script that is used locally and by CI, each use would add its specific elements (except docker cache, the only diff is mounting point/cloning and working dir, see [script](https://github.com/ocaml/opam/blob/d3b7b4f9d8cef82581258c93303baaf9cfef3b0d/.github/scripts/depexts/generate-actions.sh#L176-L185)
+  * [#7177](https://github.com/ocaml/opam/issues/7177) - **GHA Depends-Linux jobs assume that all project follow the same branch/version scheme as opam-rt**:
+    * [comment #7177](https://github.com/ocaml/opam/issues/7177#issuecomment-5999487300)
+  * [#7178](https://github.com/ocaml/opam/issues/7178) - **Make switch_state a private type**:
+    * [comment #7178](https://github.com/ocaml/opam/pull/7178#issuecomment-5999798226)
+    * New issue [#7184](https://github.com/ocaml/opam/issues/7184) for switch state abstraction & [#7185](https://github.com/ocaml/opam/issues/7185) for repo state
+  * [#7173](https://github.com/ocaml/opam/issues/7173) - **Show git command's output on failure**:
+    * Too much changes for 2.6.1, moving to 2.7
+
 ## 2026-09-28
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
