@@ -11,6 +11,35 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 
+## 2026-11-02
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), David ([@dra27](https://github.com/dra27)), Nathan ([@NathanReb](https://github.com/NathanReb))
+
+Ongoing works discussion & IA policy
+
+### Backlog
+  * [#6868](https://github.com/ocaml/opam/issues/6868) - **Update argument definitions with cmdliner completion functions**:
+    * To close in favor to #6869
+    * If we can have some test, it would be neat!
+  * [#7221](https://github.com/ocaml/opam/issues/7221) - **opam list --depends-on=X --latests-only should not show packages that do not depend on X in their latest version**:
+    * [comment #7221](https://github.com/ocaml/opam/issues/6387#issuecomment-6579467293)
+  * [#7226](https://github.com/ocaml/opam/issues/7226) - **SunOS/Illumos support**:
+    * [comment #7226](https://github.com/ocaml/opam/pull/7226#issuecomment-7170755895)
+  * [#2160](https://github.com/ocaml/opam/issues/2160) - **Solaris 10 patch command doesn't get file to patch** | [#3859](https://github.com/ocaml/opam/issues/3859) - **diff doesn't have -a on Solaris**:
+    * [comment #2160](https://github.com/ocaml/opam/issues/2160#issuecomment-7170739174)
+
+## 2026-10-26
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
+
+Ongoing works discussion
+
+### Backlog
+  * [#7219](https://github.com/ocaml/opam/issues/7219) - **Do not install pin-depends if they are not required**:
+    * Issue #7255 opened
+  * [#6604](https://github.com/ocaml/opam/issues/6604) - **Disable the use of bash scripts when sh is detected**:
+    * [comment #](https://github.com/ocaml/opam/pull/6604#issuecomment-7170655558)
+
 ## 2026-10-19
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou))
