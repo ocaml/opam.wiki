@@ -11,6 +11,29 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 
+## 2026-11-16
+
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Nathan ([@NathanReb](https://github.com/NathanReb)), Pierre ([@Halbaroth](https://github.com/Halbaroth))
+
+Ongoing works discussion
+
+### Backlog
+  * [#7229](https://github.com/ocaml/opam/issues/7229) - **Add cli version 2.6 to the supported list**:
+    * It is missing the backport PR to 2.6.2
+  * [#7230](https://github.com/ocaml/opam/issues/7230) - **Fix misleading message from opam upgrade when the switch is as up-to-date as possible**:
+    * On the idea, lgtm, need to polished
+    * Raja to review
+  * [7232](https://github.com/ocaml/opam/issues/7232)  / [#7233](https://github.com/ocaml/opam/issues/7233) - **Add macOS 27 support to 'make cold' (upgrade OCaml to 4.14.5)**:
+    * Good to go
+  * [#7231](https://github.com/ocaml/opam/issues/7231) - **opam ugprade upgrades all the dev pins without updating sources**:
+    * Needs more discussion, open an issue ?
+  * [#7236](https://github.com/ocaml/opam/issues/7236) - **Fix dead links in the documentation**:
+    * Rebase & good to go
+  * [#7235](https://github.com/ocaml/opam/issues/7235) - **Add documentation about sandboxing rules**:
+    * Raja à review
+  * [#7241](https://github.com/ocaml/opam/issues/7241) - **builtin-0install: use -changed in the fixup criteria, as other solvers do**:
+    * Kate to review
+
 ## 2026-11-09
 
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Nathan ([@NathanReb](https://github.com/NathanReb)), Pierre ([@Halbaroth](https://github.com/Halbaroth))
