@@ -11,6 +11,35 @@
 * triage old issues/PRs in the above listed repositories
 * push the latest upstream changes to the [codeberg mirror](https://codeberg.org/ocaml/opam)
 
+## 2026-11-30
+Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Nathan ([@NathanReb](https://github.com/NathanReb))
+
+### Backlog
+  * [#7252](https://github.com/ocaml/opam/issues/7252) - **Update the vendored cmdliner to 2.1.2 - #7252**:
+    * Reviewed in session
+  * [#5475](https://github.com/ocaml/opam/issues/5475) - **Failing switch reinstall no more drop switch layout - #5475**:
+    * Raja to review Kate proposal
+  * [#7215](https://github.com/ocaml/opam/issues/7215) - ****:
+    * no consensus, entre permettre une plus fine granularité et un stop tout le temps
+    * demander dans le post de release si les gen veulent l'option
+  * [#7253](https://github.com/ocaml/opam/issues/7253) - **Fix OpamCompat.List.equal on OCaml 4.11**:
+    * Kate to do a `micro_http` release
+    * Raja to review
+  * [#7246](https://github.com/ocaml/opam/issues/7246) - **Install a package from a given repository**:
+    * Nathan to answer
+  * [#7178](https://github.com/ocaml/opam/issues/7178) - **Make switch_state a private type**:
+    * Raja to answer
+  * [#7256](https://github.com/ocaml/opam/issues/7256) - **reftest: remove OPAM environment variable**:
+    * [comment#7256](https://github.com/ocaml/opam/issues/7256#issuecomment-7959257422)
+  * [#7205](https://github.com/ocaml/opam/issues/7205) - **opam switch create does not create the directory share**:
+    * updated, to review
+  * [#7263](https://github.com/ocaml/opam/issues/7263) - **No longer track .opam-switch in install job**:
+    * Missing a test
+  * [#7267](https://github.com/ocaml/opam/issues/7267) - **GHA: Fix the depexts-nix run**:
+    * Reviewed in session
+  * [#7269](https://github.com/ocaml/opam/issues/7269) - **GHA: Fix macOS runners**:
+    * Reviewed in session
+
 ## 2026-11-23
 Present: Kate ([@kit-ty-kate](https://github.com/kit-ty-kate)), Raja ([@rjbou](https://github.com/rjbou)), Pierre ([@Halbaroth](https://github.com/Halbaroth))
 
